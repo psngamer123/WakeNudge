@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_report">Отчёты</string>
+    <string name="report_title">Отчёты</string>
+    <string name="report_tab_wake">Подъём</string>
+    <string name="report_tab_sleep">Сон</string>
+    <string name="report_tab_habits">Привычки</string>
+    <string name="report_week_this">Эта неделя</string>
+    <string name="report_week_last">Прошлая неделя</string>
+    <string name="report_week_previous">Предыдущая неделя</string>
+    <string name="report_week_next">Следующая неделя</string>
+    <string name="report_week_range">%1$s – %2$s</string>
+    <string name="report_habits_placeholder">Добавьте привычку, чтобы видеть прогресс за неделю.</string>
+    <string name="feature_coming">Скоро.</string>
+    <string name="sleep_track_title">Трекер сна</string>
+    <string name="sleep_track_open">Отслеживать сон</string>
+    <string name="sleep_track_entry_summary">Анализирует сон, пока телефон лежит на кровати</string>
+    <string name="sleep_sounds_title">Звуки для сна</string>
+    <string name="sleep_sounds_entry_summary">Спокойные звуки, затухающие при засыпании</string>
+    <string name="habits_title">Привычки</string>
+    <string name="habits_open">Открыть привычки</string>
+</resources>

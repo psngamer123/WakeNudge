@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">Quel niveau ?</string>
+    <string name="level_easy">Facile</string>
+    <string name="level_normal">Normal</string>
+    <string name="level_hard">Difficile</string>
+    <string name="level_no_mercy">Sans pitié</string>
+    <string name="level_custom">Personnalisé</string>
+    <string name="level_easy_desc">Glisser pour arrêter. Rappel autorisé.</string>
+    <string name="level_normal_desc">Terminez une mission pour arrêter. Jusqu\'à 3 rappels.</string>
+    <string name="level_hard_desc">Sans rappel. Contrôle d\'éveil après arrêt et reprise après redémarrage.</string>
+    <string name="level_no_mercy_desc">Difficile avec deux contrôles et limites maximales.</string>
+    <string name="level_custom_desc">Réglages modifiés dans Plus d\'options.</string>
+    <string name="level_status_done">Protection complète</string>
+    <plurals name="level_status_left">
+        <item quantity="one">Plus que %d étape pour verrouiller l\'alarme</item>
+        <item quantity="other">Plus que %d étapes pour verrouiller l\'alarme</item>
+    </plurals>
+    <string name="level_status_open">Configurer</string>
+    <string name="level_no_mercy_title">Utiliser Sans pitié ?</string>
+    <string name="level_no_mercy_body">Sans rappel, volume maximal, deux contrôles d\'éveil et verrouillage 12 h avant.</string>
+    <string name="level_no_mercy_confirm">Activer Sans pitié</string>
+    <string name="level_moved_normal">Passé à Normal : une mission requiert Normal ou plus.</string>
+    <string name="level_moved_easy">Passé à Facile : aucune mission restante.</string>
+    <string name="level_needs_mission">%1$s exige une mission.</string>
+    <string name="level_easy_removes">Facile met les missions de côté.</string>
+
+    <string name="edit_mission_row">Mission</string>
+    <string name="edit_mission_none">Aucune : glisser pour arrêter</string>
+    <string name="edit_mission_mixed">Variée chaque matin</string>
+    <string name="edit_mission_rotating">%1$s, alterne chaque matin</string>
+    <string name="edit_more_options">Plus d\'options</string>
+    <string name="edit_more_options_hint">Volume, rappel, arrêt, reprise, contrôles et règles</string>
+
+    <string name="opt_phone_volume">Utiliser le volume d\'alarme système</string>
+    <string name="opt_phone_volume_hint">Sonne au volume actuel du téléphone.</string>
+    <string name="opt_how_loud">Intensité sonore</string>
+    <string name="opt_how_loud_hint">Règle le volume pendant la sonnerie puis le rétablit.</string>
+    <string name="opt_fade_in">Fondu d\'entrée</string>
+    <string name="opt_louder">Monter si ignorée</string>
+    <string name="opt_louder_hint">Après 40 secondes sans action, augmente le volume et ajoute un renfort.</string>
+    <string name="opt_calm_progress">Seul l\'avancement de mission calme le son</string>
+    <string name="opt_calm_progress_hint">Toucher l\'écran ne suffit plus une fois intensifié.</string>
+    <string name="opt_floor">Volume minimal imposé</string>
+    <string name="opt_floor_hint">Empêche de baisser le volume pendant la sonnerie.</string>
+    <string name="opt_loudest">Maximum du téléphone</string>
+    <string name="opt_speaker">Toujours via le haut-parleur</string>
+    <string name="opt_speaker_hint">Ignore les écouteurs ou enceintes Bluetooth.</string>
+
+    <string name="cat_stopping">Arrêt</string>
+    <string name="opt_keep_ringing">Sonner jusqu\'à la fin de la mission</string>
+    <string name="opt_keep_ringing_hint">Sans mission : jusqu\'à l\'arrêt ou le rappel.</string>
+    <string name="opt_stop_after">Arrêter après</string>
+    <string name="opt_hold">Maintenir pour arrêter</string>
+    <string name="opt_way_out">Sortie sans mission</string>
+    <string name="opt_way_out_hint">En cas d\'imprévu ; enregistré dans l\'historique.</string>
+    <string name="opt_way_out_hold">Maintenir 10 s</string>
+    <string name="opt_way_out_tasks">Tâches</string>
+    <string name="opt_way_out_none">Aucune</string>
+    <string name="opt_way_out_after">Ouverture après</string>
+    <string name="opt_way_out_now">Tout de suite</string>
+    <string name="opt_way_out_count">Nombre de tâches</string>
+    <string name="opt_fallback">Si le téléphone ne peut pas faire la mission</string>
+    <plurals name="opt_fallback_value">
+        <item quantity="one">%d tâche alternative</item>
+        <item quantity="other">%d tâches alternatives</item>
+    </plurals>
+    <string name="opt_fallback_hint">Remplace automatiquement la mission sans jamais l\'ignorer.</string>
+    <string name="opt_backup">Resonner si arrêtée</string>
+    <string name="opt_backup_hint">Relance plus fort si interrompue.</string>
+    <string name="opt_backup_after">Relance après</string>
+    <string name="opt_backup_times">Répétitions</string>
+
+    <string name="cat_leaving">En cas de contournement</string>
+    <string name="opt_return">Ramener l\'alarme à l\'écran</string>
+    <string name="opt_return_off">Désactivé</string>
+    <string name="opt_return_alert">Alerter</string>
+    <string name="opt_return_force">Forcer le retour</string>
+    <string name="opt_return_hint_off">Permet de quitter l\'écran tout en continuant à sonner.</string>
+    <string name="opt_return_hint_alert">Envoie un rappel toutes les 20 s si vous quittez.</string>
+    <string name="opt_return_hint_force">Rouvre l\'écran après une seconde.</string>
+    <string name="opt_volume_keys">Action des touches de volume</string>
+    <string name="opt_mute">Silence pendant une mission</string>
+    <plurals name="opt_mute_times">
+        <item quantity="one">%d fois</item>
+        <item quantity="other">%d fois</item>
+    </plurals>
+    <string name="opt_mute_off">Jamais</string>
+    <string name="opt_mute_length">Durée de chaque silence</string>
+    <string name="opt_restart">Reprendre après redémarrage pendant</string>
+    <string name="opt_restart_hint">Relance au volume maximal après un redémarrage.</string>
+    <string name="opt_restart_times">Redémarrages récupérés</string>
+    <string name="opt_lock">Verrouiller les modifications avant</string>
+    <string name="opt_lock_hint">Empêche de désactiver ou modifier à la dernière minute.</string>
+    <string name="opt_lock_mission">Déverrouiller avec sa mission</string>
+    <string name="opt_lock_mission_hint">Au lieu des calculs rapides.</string>
+
+    <string name="cat_light">Voix et lumière</string>
+    <string name="opt_say_time">Annoncer l\'heure à voix haute</string>
+    <string name="opt_glow">Éclairage progressif avant l\'alarme</string>
+    <string name="opt_bright">Luminosité maximale pendant la sonnerie</string>
+
+    <string name="cat_still_up">Toujours debout ?</string>
+    <string name="opt_check">Vérifier mon éveil</string>
+    <string name="opt_check_after">Demander après</string>
+    <string name="opt_check_hint">Vérifie quelques minutes après l\'arrêt.</string>
+    <string name="opt_check_proof">Exiger une preuve</string>
+    <string name="opt_check_proof_hint">Une manche de Focus Tap ou 30 pas.</string>
+
+    <string name="levels_card_title">Nouveau : choisissez la difficulté</string>
+    <string name="levels_card_body">Ouvrez une alarme et choisissez Facile, Normal, Difficile ou Sans pitié.</string>
+    <string name="levels_card_dismiss">Compris</string>
+    <string name="alarms_ready">Prête</string>
+    <string name="alarms_problem">Vérifier : %1$s</string>
+
+    <string name="opt_torch">Clignoter le flash si ignorée</string>
+    <string name="opt_torch_hint">Clignote une fois par seconde lorsque l\'alarme monte.</string>
+    <string name="opt_torch_none">Pas de flash sur ce téléphone.</string>
+    <string name="settings_no_timed">Missions physiques ou chronométrées impossibles</string>
+    <string name="settings_no_timed_hint">Masque les missions exigeant mouvement ou chrono rapide.</string>
+    <string name="mission_photo_torch_hint">Pas encore trouvé. Plus de lumière peut aider.</string>
+    <string name="mission_photo_torch_action">Allumer le flash</string>
+
+    <string name="morning_how_title">Bilan</string>
+    <string name="morning_how_today">Ce matin</string>
+    <string name="morning_how_week">7 derniers jours</string>
+    <string name="morning_how_clean">Réveil net : aucun secours, sortie, pause, redémarrage ni silence.</string>
+    <string name="morning_how_local">Calculé localement sur ce téléphone.</string>
+    <plurals name="morning_how_rings">
+        <item quantity="one">%d alarme</item>
+        <item quantity="other">%d alarmes</item>
+    </plurals>
+    <plurals name="morning_how_backup_mission">
+        <item quantity="one">Mission de secours %d fois</item>
+        <item quantity="other">Mission de secours %d fois</item>
+    </plurals>
+    <plurals name="morning_how_way_out">
+        <item quantity="one">Sortie utilisée %d fois</item>
+        <item quantity="other">Sortie utilisée %d fois</item>
+    </plurals>
+    <plurals name="morning_how_missed">
+        <item quantity="one">Manquée %d fois</item>
+        <item quantity="other">Manquée %d fois</item>
+    </plurals>
+    <plurals name="morning_how_pauses">
+        <item quantity="one">%d pause urgence</item>
+        <item quantity="other">%d pauses urgence</item>
+    </plurals>
+    <plurals name="morning_how_resumes">
+        <item quantity="one">Reprise après %d redémarrage</item>
+        <item quantity="other">Reprise après %d redémarrages</item>
+    </plurals>
+    <plurals name="morning_how_pull_backs">
+        <item quantity="one">Ramené à l\'alarme %d fois</item>
+        <item quantity="other">Ramené à l\'alarme %d fois</item>
+    </plurals>
+    <plurals name="morning_how_mutes">
+        <item quantity="one">Silence %d fois en mission</item>
+        <item quantity="other">Silence %d fois en mission</item>
+    </plurals>
+    <string name="morning_badge_backup_mission">Secours</string>
+    <plurals name="morning_badge_pauses">
+        <item quantity="one">%d pause</item>
+        <item quantity="other">%d pauses</item>
+    </plurals>
+    <plurals name="morning_badge_resumes">
+        <item quantity="one">%d redémarrage</item>
+        <item quantity="other">%d redémarrages</item>
+    </plurals>
+    <plurals name="morning_badge_pull_backs">
+        <item quantity="one">ramené %d fois</item>
+        <item quantity="other">ramené %d fois</item>
+    </plurals>
+    <plurals name="morning_badge_mutes">
+        <item quantity="one">%d silence</item>
+        <item quantity="other">%d silences</item>
+    </plurals>
+
+    <string name="defaults_vibration_owned">Toujours active dès Normal.</string>
+</resources>

@@ -1,0 +1,36 @@
+<resources>
+    <string name="sounds_intro">Prepara una serata tranquilla. Scegli fino a tre suoni.</string>
+    <string name="sounds_added">Nel mix</string>
+    <string name="sounds_not_added">Non nel mix</string>
+    <string name="sounds_white">Rumore bianco</string>
+    <string name="sounds_pink">Rumore rosa</string>
+    <string name="sounds_brown">Rumore marrone</string>
+    <string name="sounds_rain">Pioggia</string>
+    <string name="sounds_ocean">Onde del mare</string>
+    <string name="sounds_wind">Vento</string>
+    <string name="sounds_stream">Ruscello</string>
+    <string name="sounds_fan">Ventilatore</string>
+    <string name="sounds_fire">Fuoco scoppiettante</string>
+    <string name="sounds_volume">Volume %1$s</string>
+    <string name="sounds_add_file">Aggiungi file audio</string>
+    <string name="sounds_replace_file">Sostituisci file audio</string>
+    <string name="sounds_file">Il tuo file audio</string>
+    <string name="sounds_file_volume">Volume file</string>
+    <string name="sounds_remove_file">Rimuovi file</string>
+    <string name="sounds_timer">Timer sonno: %1$d min</string>
+    <string name="sounds_next_alarm">Fino alla prossima sveglia</string>
+    <string name="sounds_remaining">%1$d min rimasti</string>
+    <string name="sounds_stop">Ferma suoni</string>
+    <string name="sounds_play">Riproduci mix</string>
+    <string name="sounds_error">Impossibile riprodurre. Controlla file e uscita audio.</string>
+    <string name="sounds_footer">Sfuma negli ultimi 30 secondi e si ferma con la sveglia.</string>
+    <string name="sounds_music">Musica</string>
+    <string name="tone_music_piano">Tasti dell\'alba</string>
+    <string name="tone_music_lofi">Ritmo leggero</string>
+    <string name="tone_music_marimba">Danza nel bosco</string>
+    <string name="tone_music_synth">Orizzonte chiaro</string>
+    <string name="tone_music_guitar">Corde del mattino</string>
+    <string name="tone_music_choir">Aria del mattino</string>
+    <string name="tone_music_brass">Cielo aperto</string>
+    <string name="tone_music_box">Piccola costellazione</string>
+</resources>

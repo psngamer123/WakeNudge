@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_expressive_title">Expressive 3 配色方案</string>
+    <string name="theme_preset_default">经典鼠尾草</string>
+    <string name="theme_preset_sunrise">日出珊瑚</string>
+    <string name="theme_preset_aurora">极光紫罗兰</string>
+    <string name="theme_preset_ocean">深海青绿</string>
+    <string name="theme_preset_emerald">森林翡翠</string>
+    <string name="theme_preset_crimson">绯红余烬</string>
+
+    <string name="settings_language">语言</string>
+    <string name="settings_language_hint">无需更改手机系统设置，即可立即切换应用语言。</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <string name="quick_alarms_title">快速闹钟</string>
+    <string name="quick_alarms_minutes_chip">+%1$d 分钟</string>
+    <string name="quick_alarms_custom">自定义</string>
+    <string name="quick_alarms_custom_title">多少分钟后响铃…</string>
+    <string name="quick_alarms_minutes_hint">分钟数 (1–720)</string>
+    <string name="quick_alarms_label_default">快速闹钟 (%1$d 分钟)</string>
+    <string name="quick_alarms_created">已设定 %1$s 的快速闹钟</string>
+
+    <string name="mission_cat_all">全部</string>
+    <string name="mission_cat_brain">脑力</string>
+    <string name="mission_cat_body">体能</string>
+    <string name="mission_cat_camera">房间与相机</string>
+    <string name="mission_lab_title">任务实验室</string>
+    <string name="mission_lab_subtitle">提前测试和练习任何起床任务，确保早晨顺利完成。</string>
+    <string name="mission_lab_open">测试任务</string>
+    <string name="mission_lab_try">练习</string>
+    <string name="edit_missions_count_rhythm">回合数</string>
+
+    <string name="protection_antisabotage_title">防作弊防护矩阵</string>
+    <string name="protection_antisabotage_body">• 编辑锁定：阻止临近响铃前关闭或跳过闹钟。\n• 音量底线：调低音量时自动恢复。\n• 任务期间静音：仅在持续操作任务时短暂静音。\n• 重启恢复：手机重启后立即恢复响铃。\n• 设备管理器：防止半梦半醒时强行停止或卸载。</string>
+    <string name="protection_power_off_honest">硬件电源键限制：出于安全原因，Android 不允许任何应用屏蔽物理电源键或关机菜单。若在响铃时重启，WakeNudge 会在开机后以最大音量无贪睡自动续响。</string>
+
+    <string name="morning_motivation_title">早安简报</string>
+    <string name="morning_motivation_streak">连胜保持中：已连续 %1$d 天！起床习惯正在稳固。</string>
+    <string name="morning_motivation_fresh">崭新清晨就在眼前。干净完成今日任务，开启全新连胜。</string>
+    <string name="morning_motivation_comeback">每天早晨都是新起点。减少贪睡次数，超越昨天的起床速度。</string>
+    <string name="morning_optimizer_title">闹钟优化建议</string>
+    <string name="morning_opt_snooze_tip">平均贪睡 %.1f 次。开启递减贪睡或「解题后贪睡」来打破拖延。</string>
+    <string name="morning_opt_backup_tip">近期触发了备用任务。建议打开任务实验室测试传感器和相机。</string>
+    <string name="morning_opt_wayout_tip">本周使用了紧急退出。建议调整任务难度或尝试节奏唤醒。</string>
+    <string name="morning_opt_clean_tip">表现出色！您的任务设置、音量保护和起床速度都很平衡。</string>
+    <string name="morning_opt_sleep_sounds">助眠音效</string>
+    <string name="morning_opt_smart_bulb">智能灯泡</string>
+
+    <string name="bulb_title">智能灯泡桥接</string>
+    <string name="bulb_settings_summary">Cosy Life / Tuya / Home Assistant HTTPS 灯光联动</string>
+    <string name="bulb_enable">启用自动灯光控制</string>
+    <string name="bulb_enable_hint">在日出唤醒、闹钟响铃、嗜睡复检和起床完成时自动触发智能灯泡。</string>
+    <string name="bulb_simulator_title">实时灯泡模拟器</string>
+    <string name="bulb_phase_off">关闭</string>
+    <string name="bulb_phase_sunrise">日出</string>
+    <string name="bulb_phase_ringing">响铃中</string>
+    <string name="bulb_phase_drowsy">困倦警报</string>
+    <string name="bulb_phase_awake">已清醒</string>
+    <string name="bulb_webhook_url">HTTPS Webhook 地址</string>
+    <string name="bulb_webhook_hint">https://home.example/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Bearer 令牌（可选）</string>
+    <string name="bulb_auth_hint">可选 Authorization Bearer 密钥</string>
+    <string name="bulb_brightness">目标亮度：%1$d%%</string>
+    <string name="bulb_colors_title">各阶段灯光颜色</string>
+    <string name="bulb_test_webhook">立即测试 Webhook</string>
+    <string name="bulb_testing">正在发送…</string>
+    <string name="bulb_status_idle">可进行模拟预览或发送 HTTPS POST JSON。</string>
+    <string name="bulb_status_ok">Webhook 已送达 (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">输入 HTTPS Webhook 地址以发送真实指令（模拟器可离线使用）。</string>
+    <string name="bulb_status_https_only">仅允许安全的 https:// Webhook 地址。</string>
+    <string name="bulb_status_error">发送失败：%1$s</string>
+    <string name="bulb_cosy_life_guide">桥接说明：Cosy Life / Tuya 等 Wi-Fi 智能灯泡通常通过云端或本地网关 Webhook 控制。将此 HTTPS 地址指向 Home Assistant、IFTTT 或本地 TLS 中继，WakeNudge 会自动发送 event、power、colorHex 与 brightness JSON。</string>
+</resources>

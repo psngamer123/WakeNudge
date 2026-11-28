@@ -1,0 +1,36 @@
+<resources>
+    <string name="sounds_intro">Composez une soirée apaisante. Choisissez jusqu\'à trois sons.</string>
+    <string name="sounds_added">Dans votre mix</string>
+    <string name="sounds_not_added">Hors mix</string>
+    <string name="sounds_white">Bruit blanc</string>
+    <string name="sounds_pink">Bruit rose</string>
+    <string name="sounds_brown">Bruit brun</string>
+    <string name="sounds_rain">Pluie</string>
+    <string name="sounds_ocean">Vagues</string>
+    <string name="sounds_wind">Vent</string>
+    <string name="sounds_stream">Ruisseau</string>
+    <string name="sounds_fan">Ventilateur</string>
+    <string name="sounds_fire">Feu de cheminée</string>
+    <string name="sounds_volume">Volume %1$s</string>
+    <string name="sounds_add_file">Ajouter un fichier audio</string>
+    <string name="sounds_replace_file">Remplacer le fichier</string>
+    <string name="sounds_file">Votre fichier audio</string>
+    <string name="sounds_file_volume">Volume du fichier</string>
+    <string name="sounds_remove_file">Retirer le fichier</string>
+    <string name="sounds_timer">Minuteur sommeil : %1$d min</string>
+    <string name="sounds_next_alarm">Jusqu\'à la prochaine alarme</string>
+    <string name="sounds_remaining">Reste %1$d min</string>
+    <string name="sounds_stop">Arrêter les sons</string>
+    <string name="sounds_play">Lire le mix</string>
+    <string name="sounds_error">Lecture impossible. Vérifiez votre fichier ou la sortie audio.</string>
+    <string name="sounds_footer">Diminue sur les 30 dernières secondes et s\'arrête à l\'alarme.</string>
+    <string name="sounds_music">Musique</string>
+    <string name="tone_music_piano">Clavier de l\'aube</string>
+    <string name="tone_music_lofi">Doux tempo</string>
+    <string name="tone_music_marimba">Danse boisée</string>
+    <string name="tone_music_synth">Horizon clair</string>
+    <string name="tone_music_guitar">Cordes du matin</string>
+    <string name="tone_music_choir">Air matinal</string>
+    <string name="tone_music_brass">Ciel ouvert</string>
+    <string name="tone_music_box">Petite constellation</string>
+</resources>

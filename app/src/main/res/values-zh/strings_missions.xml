@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mission_title_math">算术</string>
+    <string name="mission_title_memory">记忆翻牌</string>
+    <string name="mission_title_typing">打字输入</string>
+    <string name="mission_title_qr">二维码或条形码</string>
+    <string name="mission_title_nfc">NFC 标签</string>
+    <string name="mission_title_shake">摇一摇</string>
+    <string name="mission_title_steps">步数</string>
+    <string name="mission_title_squats">深蹲</string>
+    <string name="mission_title_puzzle">益智拼图</string>
+    <string name="mission_title_photo">拍照对比</string>
+
+    <string name="mission_desc_math">在大按键键盘上解答算术题。</string>
+    <string name="mission_desc_memory">观察亮起的方块并依次重复。</string>
+    <string name="mission_desc_typing">准确输入屏幕上显示的句子。</string>
+    <string name="mission_desc_qr">扫描放在床外远处的二维码或条形码。</string>
+    <string name="mission_desc_nfc">用手机触碰放在床外远处的 NFC 标签。</string>
+    <string name="mission_desc_shake">用力摇晃手机直到进度条满格。</string>
+    <string name="mission_desc_steps">拿着手机走够设定步数。</string>
+    <string name="mission_desc_squats">将手机贴近胸口完成深蹲动作。</string>
+    <string name="mission_desc_puzzle">还原滑块、按序点击数字或连接图案。</string>
+    <string name="mission_desc_photo">走到预设地点并将相机对准目标物体。</string>
+
+    <string name="mission_unsupported_camera">此手机没有相机，无法使用该任务。</string>
+    <string name="mission_unsupported_nfc">此手机不支持 NFC。</string>
+    <string name="mission_unsupported_motion">此手机缺少运动传感器。</string>
+    <string name="mission_unsupported_generic">此设备不支持该任务。</string>
+
+    <string name="mission_step_of">任务 %1$d / %2$d</string>
+    <string name="mission_preview_label">预览</string>
+    <string name="mission_skip">跳过</string>
+    <string name="mission_close_preview">关闭预览</string>
+    <string name="mission_all_done">全部完成！</string>
+    <string name="mission_chip_done">已完成</string>
+    <string name="mission_chip_current">进行中</string>
+    <string name="mission_chip_upcoming">下一项</string>
+    <string name="mission_not_set_up_title">尚未设置</string>
+    <string name="mission_not_set_up_body">%1$s 需要先在闹钟设置中完成一次性配置。</string>
+    <string name="mission_counter_description">%1$d / %2$d</string>
+
+    <string name="mission_backup_title">备用任务</string>
+    <string name="mission_backup_why_not_set_up">尚未设置 %1$s。</string>
+    <string name="mission_backup_why_broken">%1$s 的保存数据无法读取。</string>
+    <string name="mission_backup_why_camera">相机无法启动。</string>
+    <string name="mission_backup_why_dark">即使开启手电筒画面仍全黑。</string>
+    <string name="mission_backup_why_sensor">运动传感器未响应。</string>
+    <string name="mission_backup_why_permission">%1$s 缺少必要权限。</string>
+    <string name="mission_backup_why_nfc">NFC 已关闭。</string>
+    <plurals name="mission_backup_steps">
+        <item quantity="other">请改为完成这 %d 项备用步骤。</item>
+    </plurals>
+    <plurals name="mission_backup_instead">
+        <item quantity="other">改为完成 %d 项备用步骤</item>
+    </plurals>
+
+    <string name="mission_allow_access">允许访问</string>
+    <string name="mission_open_app_settings">打开应用设置</string>
+    <string name="mission_permission_denied_forever">%1$s\n\n权限已被永久拒绝，请在系统应用设置中开启。</string>
+    <string name="mission_camera_permission_title">需要相机权限</string>
+    <string name="mission_camera_permission_scan">仅在本地使用相机识别条码。</string>
+    <string name="mission_camera_permission_photo">仅在本地对比参考照片。</string>
+    <string name="mission_camera_failed_title">相机不可用</string>
+    <string name="mission_camera_failed_body">请关闭其他占用相机的应用后重试。</string>
+    <string name="mission_torch_on">打开手电筒</string>
+    <string name="mission_torch_off">关闭手电筒</string>
+
+    <string name="mission_math_progress">第 %1$d / %2$d 题</string>
+    <string name="mission_math_answer_hint">输入答案</string>
+    <string name="mission_math_wrong">不对，再试一次</string>
+    <string name="mission_math_delete">删除</string>
+    <string name="mission_math_submit">提交</string>
+    <string name="mission_math_example_easy">例如 7 + 5 或 9 − 4</string>
+    <string name="mission_math_example_medium">例如 27 + 6 或 7 × 4</string>
+    <string name="mission_math_example_hard">例如 38 + 47 或 7 × 8 + 23</string>
+
+    <string name="mission_memory_progress">第 %1$d / %2$d 回合</string>
+    <string name="mission_memory_watch">记住亮起顺序</string>
+    <string name="mission_memory_your_turn">轮到您：第 %1$d / %2$d 个</string>
+    <string name="mission_memory_done">顺序正确</string>
+    <string name="mission_memory_tile">方块 %1$d</string>
+    <string name="mission_memory_tile_lit">亮起</string>
+
+    <string name="mission_typing_progress">第 %1$d / %2$d 句</string>
+    <string name="mission_typing_field_label">请输入上方句子</string>
+    <string name="mission_typing_start">开始输入</string>
+    <string name="mission_typing_on_track">输入正确</string>
+    <string name="mission_typing_mistake">请检查第 %1$d 个字符</string>
+
+    <string name="mission_scan_prompt">扫描您的条码</string>
+    <string name="mission_scan_target">目标：%1$s</string>
+    <string name="mission_scan_target_unknown">请扫描已注册的条码。</string>
+    <string name="mission_scan_progress">扫描 %1$d / %2$d</string>
+    <string name="mission_scan_searching">将相机对准条码</string>
+    <string name="mission_scan_found">已识别！</string>
+    <string name="mission_scan_wrong">条码不匹配，请寻找已注册的条码。</string>
+    <string name="mission_setup_qr_title">注册条码</string>
+    <string name="mission_setup_qr_prompt">扫描要绑定的条码</string>
+    <string name="mission_setup_qr_hint">请将条码放在远离床铺的地方。</string>
+    <string name="mission_setup_qr_found">已识别 %1$s</string>
+    <string name="mission_setup_qr_found_body">内容：%1$s</string>
+    <string name="mission_setup_use_code">使用此条码</string>
+    <string name="mission_setup_scan_another">重扫</string>
+
+    <string name="mission_nfc_prompt">轻触您的 NFC 标签</string>
+    <string name="mission_nfc_hint">将手机背面贴近 NFC 标签。</string>
+    <string name="mission_nfc_progress">读取 %1$d / %2$d</string>
+    <string name="mission_nfc_waiting">等待感应标签…</string>
+    <string name="mission_nfc_found">标签已匹配！</string>
+    <string name="mission_nfc_wrong">标签不符，请寻找已绑定的标签。</string>
+    <string name="mission_nfc_missing_title">设备无 NFC</string>
+    <string name="mission_nfc_off_title">NFC 已关闭</string>
+    <string name="mission_nfc_off_body">请在快捷设置中开启 NFC。</string>
+    <string name="mission_nfc_open_settings">NFC 设置</string>
+    <string name="mission_nfc_locked_title">刷卡没反应？</string>
+    <string name="mission_nfc_locked_body">若锁屏禁用了 NFC，请先解锁手机再刷标签。</string>
+    <string name="mission_nfc_unlock">解锁手机</string>
+    <string name="mission_setup_nfc_title">注册 NFC 标签</string>
+    <string name="mission_setup_nfc_prompt">轻触要绑定的标签</string>
+    <string name="mission_setup_nfc_hint">将标签贴在另一个房间。</string>
+    <string name="mission_setup_nfc_found">已读取标签</string>
+    <string name="mission_setup_nfc_found_body">标签 ID %1$s</string>
+    <string name="mission_setup_nfc_use">使用此标签</string>
+    <string name="mission_setup_nfc_try_another">换一个</string>
+    <string name="mission_setup_nfc_random_title">无法使用此标签</string>
+    <string name="mission_setup_nfc_random_body">该标签每次发送随机 ID，无法重复识别。</string>
+
+    <string name="mission_shake_prompt">摇晃手机！</string>
+    <string name="mission_shake_hint">需要有力晃动，轻微抖动不计数。</string>
+    <plurals name="mission_shake_caption">
+        <item quantity="other">/ %1$d 次摇晃</item>
+    </plurals>
+    <plurals name="mission_steps_prompt">
+        <item quantity="other">走 %1$d 步</item>
+    </plurals>
+    <plurals name="mission_steps_caption">
+        <item quantity="other">/ %1$d 步</item>
+    </plurals>
+    <plurals name="mission_squats_caption">
+        <item quantity="other">/ %1$d 次深蹲</item>
+    </plurals>
+    <string name="mission_steps_source_counter">使用手机计步器统计。</string>
+    <string name="mission_steps_source_detector">使用步态传感器统计。</string>
+    <string name="mission_steps_source_motion">使用运动传感器统计，请正常走动。</string>
+    <string name="mission_steps_permission_title">允许计步</string>
+    <string name="mission_steps_permission_rationale">需要健身运动权限以读取系统步数。</string>
+    <string name="mission_steps_use_motion">改用运动传感器</string>
+    <string name="mission_squats_prompt">蹲下再站起</string>
+    <string name="mission_squats_hint">双手握住手机贴近胸口，平稳完成深蹲。</string>
+    <string name="mission_squats_cue_ready">准备…</string>
+    <string name="mission_squats_cue_down">蹲下</string>
+    <string name="mission_squats_cue_up">站起</string>
+    <string name="mission_squats_cue_done">干得漂亮</string>
+
+    <string name="mission_puzzle_progress">拼图 %1$d / %2$d</string>
+    <string name="mission_puzzle_sliding_prompt">将方块按顺序排好</string>
+    <string name="mission_puzzle_sliding_hint">点击或滑动方块至空格处。</string>
+    <string name="mission_puzzle_tile">方块 %1$d</string>
+    <string name="mission_puzzle_tiles_placed">%1$d / %2$d 已归位</string>
+    <string name="mission_puzzle_grid_prompt">寻找 %1$d</string>
+    <string name="mission_puzzle_grid_done">全部找到！</string>
+    <string name="mission_puzzle_grid_hint">按顺序点击 1 到 %1$d。</string>
+    <string name="mission_puzzle_grid_progress">已找到 %1$d / %2$d</string>
+    <string name="mission_puzzle_number">数字 %1$d</string>
+    <string name="mission_puzzle_pattern_prompt">连接图案</string>
+    <string name="mission_puzzle_pattern_hint">从 1 开始按序号划过各点。</string>
+    <string name="mission_puzzle_pattern_progress">%1$d / %2$d 个点</string>
+    <string name="mission_puzzle_pattern_description">按以下顺序连接：%1$s</string>
+    <string name="mission_puzzle_dot_connected">已连接</string>
+    <string-array name="mission_dot_names">
+        <item>左上</item>
+        <item>中上</item>
+        <item>右上</item>
+        <item>左中</item>
+        <item>中心</item>
+        <item>右中</item>
+        <item>左下</item>
+        <item>中下</item>
+        <item>右下</item>
+    </string-array>
+
+    <string name="mission_photo_prompt">寻找目标位置</string>
+    <string name="mission_photo_hint">从相同角度将相机对准参考地点。</string>
+    <string name="mission_photo_progress">地点 %1$d / %2$d</string>
+    <string name="mission_photo_searching">继续寻找…</string>
+    <string name="mission_photo_hold">保持稳定…</string>
+    <string name="mission_photo_matched">匹配成功！</string>
+    <string name="mission_photo_percent">%1$d%%</string>
+    <string name="mission_photo_needed">需 %1$d%%</string>
+    <string name="mission_photo_meter_description">匹配度 %1$d%%，需要 %2$d%%。%3$s</string>
+    <string name="mission_photo_reference_description">参考照片</string>
+    <string name="mission_photo_broken_title">参考照片损坏</string>
+    <string name="mission_photo_broken_body">请打开闹钟设置重新拍摄参考照片。</string>
+    <string name="mission_setup_photo_title">拍摄参考照片</string>
+    <string name="mission_setup_photo_prompt">取景目标位置</string>
+    <string name="mission_setup_photo_hint">选择床铺以外的位置，如洗手台或咖啡机。</string>
+    <string name="mission_setup_photo_tip">按早晨拿手机的姿势拍摄。</string>
+    <string name="mission_setup_photo_too_plain">画面过暗或缺乏纹理，请开灯或换个更有细节的角度。</string>
+    <string name="mission_setup_photo_capture">拍摄照片</string>
+    <string name="mission_setup_photo_review">使用这张照片？</string>
+    <string name="mission_setup_photo_review_hint">仅在本地保存轻量特征指纹。</string>
+    <string name="mission_setup_photo_use">使用</string>
+    <string name="mission_setup_photo_retake">重拍</string>
+    <string name="mission_setup_cancel">取消</string>
+
+    <string-array name="mission_phrases_easy">
+        <item>good morning sunshine</item>
+        <item>the sun is up today</item>
+        <item>time to start the day</item>
+        <item>coffee smells wonderful</item>
+        <item>a fresh new morning</item>
+        <item>drink a glass of water</item>
+    </string-array>
+    <string-array name="mission_phrases_medium">
+        <item>every morning is a fresh start</item>
+        <item>a glass of water will help you wake</item>
+        <item>today starts with one simple step</item>
+        <item>open the curtains and let light in</item>
+    </string-array>
+    <string-array name="mission_phrases_hard">
+        <item>Good morning! The coffee is brewing and the day has begun.</item>
+        <item>Take three deep breaths, stretch, and step into the light.</item>
+        <item>A journey of a thousand miles begins with one step out of bed.</item>
+    </string-array>
+
+    <string name="mission_title_focus">专注点击</string>
+    <string name="mission_desc_focus">只点击指定的图形，点错将重新开始本轮。</string>
+    <string name="mission_focus_prompt">只点击：%1$s</string>
+    <string name="mission_focus_progress">第 %1$d / %2$d 轮</string>
+    <string name="mission_focus_hits">%1$d / %2$d</string>
+    <string name="mission_focus_wrong">点错了，本轮重新开始。</string>
+    <string name="mission_focus_now">当前：%1$s</string>
+    <string name="mission_focus_its_it">正确</string>
+    <string name="mission_focus_not_it">不是它</string>
+    <string name="mission_focus_done">完成</string>
+    <string name="mission_focus_blue_circle">蓝色圆形</string>
+    <string name="mission_focus_blue_square">蓝色方形</string>
+    <string name="mission_focus_blue_triangle">蓝色三角</string>
+    <string name="mission_focus_blue_diamond">蓝色菱形</string>
+    <string name="mission_focus_orange_circle">橙色圆形</string>
+    <string name="mission_focus_orange_square">橙色方形</string>
+    <string name="mission_focus_orange_triangle">橙色三角</string>
+    <string name="mission_focus_orange_diamond">橙色菱形</string>
+
+    <string name="mission_note_qr">最有效：将条码贴在另一个房间。</string>
+    <string name="mission_note_math">半梦半醒也能算。</string>
+    <string name="mission_note_photo">容易受光线变化影响。</string>
+    <string name="mission_note_steps">摇晃可能作弊。</string>
+
+    <string name="mission_title_rhythm">节奏唤醒</string>
+    <string name="mission_desc_rhythm">记住 4 个声光节拍键的节奏，并按节拍点击复现。</string>
+    <string name="mission_rhythm_prompt">重复节奏</string>
+    <string name="mission_rhythm_watch">倾听并观察…</string>
+    <string name="mission_rhythm_your_turn">轮到您 — 点击 %1$d 拍</string>
+    <string name="mission_rhythm_wrong">节奏错了！请重新观看。</string>
+    <string name="mission_rhythm_round">第 %1$d / %2$d 轮</string>
+    <string name="mission_rhythm_pad_named">节拍键 %1$d</string>
+
+    <string name="mission_anticheat_mechanical">检测到机械重复动作 — 请保持自然、有节奏变化地移动。</string>
+    <string name="mission_anticheat_dark_lens">镜头被遮挡或过暗 — 请移开遮挡或打开灯光。</string>
+    <string name="mission_anticheat_squat_depth">需要完整深蹲幅度：请将手机贴胸平稳屈膝。</string>
+</resources>

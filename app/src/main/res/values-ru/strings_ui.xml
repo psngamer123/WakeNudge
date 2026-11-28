@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_ok">ОК</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_check">Проверить</string>
+    <string name="state_on">Вкл.</string>
+    <string name="state_off">Выкл.</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_more_options">Ещё параметры</string>
+    <string name="cd_remove_named">Удалить %1$s</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_sleep_planner">Планировщик сна</string>
+    <string name="cd_alarm_health">Проверка будильников</string>
+    <string name="cd_preview_sound">Воспроизвести или остановить</string>
+
+    <string name="unit_seconds">%1$d с</string>
+    <string name="unit_minutes">%1$d мин</string>
+    <string name="unit_min_sec">%1$d мин %2$d с</string>
+    <string name="fade_instant">Мгновенно</string>
+    <string name="until_less_than_minute">Меньше минуты</string>
+    <string name="until_minutes">Через %1$d мин</string>
+    <string name="until_hours_minutes">Через %1$d ч %2$d мин</string>
+    <string name="until_days_hours">Через %1$d д %2$d ч</string>
+    <string name="day_today">Сегодня</string>
+    <string name="day_tomorrow">Завтра</string>
+    <string name="day_yesterday">Вчера</string>
+    <string name="repeat_once">Один раз</string>
+    <string name="repeat_every_day">Каждый день</string>
+    <string name="repeat_weekdays">По будням</string>
+    <string name="repeat_weekends">По выходным</string>
+
+    <string name="nav_alarms">Будильники</string>
+    <string name="nav_clock">Часы</string>
+    <string name="nav_timer">Таймер</string>
+    <string name="nav_stopwatch">Секунд.</string>
+
+    <string name="alarms_title">Будильники</string>
+    <string name="alarms_add">Добавить</string>
+    <string name="alarms_next_title">Следующий будильник</string>
+    <string name="alarms_none">Нет активных будильников</string>
+    <string name="alarms_none_hint">Нажмите +, чтобы создать. Зазвонит даже в беззвучном режиме.</string>
+    <string name="alarms_pause_all">Приостановить все</string>
+    <string name="alarms_resume">Возобновить</string>
+    <string name="alarms_vacation_on">Режим отпуска</string>
+    <string name="alarms_vacation_until">Будильники на паузе до %1$s.</string>
+    <string name="alarms_vacation_indefinite">Будильники на паузе до включения.</string>
+    <string name="empty_alarms_title">Пока пусто</string>
+    <string name="empty_alarms_body">Создайте будильник с миссией, чтобы точно проснуться.</string>
+    <string name="empty_group_title">Профиль пуст</string>
+    <string name="empty_group_body">Назначьте будильники в редакторе.</string>
+    <string name="filter_all">Все</string>
+    <string name="group_none">Нет</string>
+    <string name="group_only_this">Только этот</string>
+    <string name="groups_manage">Профили</string>
+    <string name="groups_create_hint">Группируйте будильники: Работа или Выходные</string>
+    <plurals name="group_alarm_count">
+        <item quantity="one">%1$d будильник</item>
+        <item quantity="few">%1$d будильника</item>
+        <item quantity="many">%1$d будильников</item>
+        <item quantity="other">%1$d будильников</item>
+    </plurals>
+    <string name="cd_alarm_summary">Будильник на %1$s, %2$s</string>
+    <string name="cd_alarm_switch">Будильник на %1$s</string>
+    <string name="cd_decrease">Уменьшить %1$s</string>
+    <string name="cd_increase">Увеличить %1$s</string>
+    <string name="cd_rhythm_record">Нажмите для записи ритма</string>
+    <string name="stopwatch_fastest">Быстрейший</string>
+    <string name="stopwatch_slowest">Медленнейший</string>
+    <string name="timer_unit_h">ч</string>
+    <string name="timer_unit_m">м</string>
+    <string name="timer_unit_s">с</string>
+    <string name="timer_delete_title">Удалить таймер?</string>
+    <string name="timer_delete_body">Осталось %1$s.</string>
+    <plurals name="spoken_hours">
+        <item quantity="one">%d час</item>
+        <item quantity="few">%d часа</item>
+        <item quantity="many">%d часов</item>
+        <item quantity="other">%d часов</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
+    <string name="cd_edit_alarm">Изменить будильник</string>
+    <string name="card_locked">Защита ещё %1$s</string>
+    <string name="card_locked_ringing">Защита до окончания звонка</string>
+    <string name="card_group_off">Профиль «%1$s» выкл.</string>
+    <string name="card_skipping">Пропуск %1$s</string>
+    <string name="card_holiday_skip">Праздник: пропуск %1$s</string>
+    <string name="card_vacation">Пауза (отпуск)</string>
+    <string name="card_never_rings">Не зазвонит</string>
+    <string name="menu_skip_next">Пропустить следующий</string>
+    <string name="menu_clear_skip">Не пропускать</string>
+    <string name="menu_duplicate">Дублировать</string>
+    <plurals name="badge_missions">
+        <item quantity="one">%1$d миссия</item>
+        <item quantity="few">%1$d миссии</item>
+        <item quantity="many">%1$d миссий</item>
+        <item quantity="other">%1$d миссий</item>
+    </plurals>
+    <string name="badge_wake_check">Проверка бодрости</string>
+    <string name="badge_extra_loud">Сверхгромко</string>
+    <string name="badge_sunrise">Рассвет</string>
+    <string name="snackbar_deleted">Будильник удалён</string>
+    <string name="snackbar_profile_only">Включён только «%1$s»</string>
+    <string name="snackbar_duplicated">Копия добавлена</string>
+    <string name="snackbar_edit">Изменить</string>
+    <string name="snackbar_undo">Отменить</string>
+    <string name="snackbar_skipped">Следующий звонок будет пропущен</string>
+    <string name="snackbar_switched_off">Будильник выключен</string>
+    <string name="snackbar_paused">Все будильники на паузе</string>
+    <string name="snackbar_on">Включён. Зазвонит %1$s.</string>
+    <string name="snackbar_on_with_group">Включён (%1$s). Профиль «%2$s» тоже активен.</string>
+
+    <string name="edit_title_new">Новый будильник</string>
+    <string name="edit_title">Изменить будильник</string>
+    <string name="edit_label">Название</string>
+    <string name="edit_group">Профиль</string>
+    <string name="edit_repeat">Повтор</string>
+    <string name="edit_date">Дата</string>
+    <string name="edit_date_next">В ближайший раз</string>
+    <string name="edit_date_clear">Без даты</string>
+    <string name="edit_never_rings">Этот будильник не сработает</string>
+    <string name="edit_discard_title">Отменить изменения?</string>
+    <string name="edit_discard_body">Изменения не сохранены.</string>
+    <string name="edit_alarm_gone">Этот будильник был удалён во время редактирования.</string>
+    <string name="edit_save_as_new">Сохранить как новый</string>
+    <string name="edit_discard">Отменить</string>
+    <string name="edit_delete_title">Удалить будильник?</string>
+    <string name="edit_delete_body">Будильник будет удалён с возможностью отмены.</string>
+    <string name="picker_hour">Час</string>
+    <string name="picker_minute">Минута</string>
+    <string name="picker_am_pm">AM или PM</string>
+    <string name="picker_type_time">Ввести время</string>
+    <string name="lock_banner_title">Защита от поздних правок</string>
+    <string name="lock_banner_body">Скоро звонок — редактирование закрыто ещё на %1$s.</string>
+    <string name="lock_banner_body_ringing">Будильник звонит или отложен — изменение недоступно.</string>
+    <string name="lock_banner_unlock">Разблокировать</string>
+    <string name="lock_override_title">Докажите, что вы не спите</string>
+    <string name="lock_override_body">Решите %2$d простых примеров для разблокировки. Пример %1$d из %2$d:</string>
+    <string name="lock_override_wrong">Неверно — попробуйте снова</string>
+
+    <string name="section_vibration">Вибрация</string>
+    <string name="section_snooze">Отсрочка</string>
+
+    <string name="sound_title">Звук будильника</string>
+    <string name="sound_mode">Режим</string>
+    <string name="sound_mode_single">Один звук</string>
+    <string name="sound_mode_random_bundled">Сюрприз (меняется каждое утро)</string>
+    <string name="sound_mode_random_custom">Случайно из моей музыки</string>
+    <string name="tone_group_gentle">Мягкие</string>
+    <string name="tone_group_standard">Стандартные</string>
+    <string name="tone_group_loud">Громкие</string>
+    <string name="sound_more">Другие звуки</string>
+    <string name="sound_system_sounds">Системные звуки…</string>
+    <string name="sound_system_picker_title">Звук будильника</string>
+    <string name="sound_my_audio">Файл с устройства…</string>
+    <string name="sound_current">Выбрано: %1$s</string>
+    <plurals name="sound_random_bundled_summary">
+        <item quantity="one">Сюрприз, %1$d мелодия</item>
+        <item quantity="few">Сюрприз, %1$d мелодии</item>
+        <item quantity="many">Сюрприз, %1$d мелодий</item>
+        <item quantity="other">Сюрприз, %1$d мелодий</item>
+    </plurals>
+    <plurals name="sound_random_custom_summary">
+        <item quantity="one">Случайно из %1$d трека</item>
+        <item quantity="few">Случайно из %1$d треков</item>
+        <item quantity="many">Случайно из %1$d треков</item>
+        <item quantity="other">Случайно из %1$d треков</item>
+    </plurals>
+    <string name="sound_random_custom_empty">Треков нет — прозвучит встроенный сигнал</string>
+    <string name="sound_custom_fallback">Ваш звук</string>
+    <string name="sound_random_bundled_hint">Новая мелодия каждое утро.</string>
+    <string name="sound_random_custom_hint">Играет случайный трек из вашей музыки.</string>
+    <string name="sound_add_songs">Добавить треки…</string>
+
+    <string name="voice_subtitle">Произносит время офлайн-голосом телефона.</string>
+    <string name="voice_announce_time">Озвучивать время</string>
+    <string name="voice_announce_label">Озвучивать название</string>
+    <string name="voice_repeat">Повтор каждые</string>
+
+    <string name="volume_start">Начальная громкость</string>
+    <string name="volume_extra_loud">Сверхгромко</string>
+    <string name="volume_extra_loud_hint">Дополнительное усиление звука. Не действует в наушниках при защите слуха.</string>
+    <string name="volume_use_max_hint">Всегда использовать максимальную громкость телефона.</string>
+    <string name="volume_safety_note">В наушниках громкость ограничена для защиты слуха.</string>
+
+    <string name="vibration_title">Вибрация</string>
+    <string name="vibration_unavailable">В устройстве нет вибромотора.</string>
+    <string name="vibration_pattern">Рисунок</string>
+    <string name="vibration_strength">Сила</string>
+    <string name="vibration_no_amplitude">Мотор поддерживает только полную мощность.</string>
+    <string name="vibration_custom">Свой ритм</string>
+    <string name="vibration_custom_empty">Нажмите для записи ритма</string>
+    <plurals name="vibration_custom_set">
+        <item quantity="one">%1$d касание · перезаписать</item>
+        <item quantity="few">%1$d касания · перезаписать</item>
+        <item quantity="many">%1$d касаний · перезаписать</item>
+        <item quantity="other">%1$d касаний · перезаписать</item>
+    </plurals>
+    <string name="vibration_try">Проверить</string>
+    <string name="vib_classic">Классика</string>
+    <string name="vib_pulse">Пульс</string>
+    <string name="vib_heartbeat">Сердцебиение</string>
+    <string name="vib_sos">SOS</string>
+    <string name="vib_wave">Волна</string>
+    <string name="vib_strong">Непрерывно</string>
+    <string name="vib_escalating">Нарастающе</string>
+    <string name="vib_custom">Мой ритм</string>
+    <string name="rhythm_title">Запись ритма</string>
+    <string name="rhythm_hint">Нажимайте на панель в нужном ритме.</string>
+    <plurals name="rhythm_taps">
+        <item quantity="one">Записано %1$d нажатие</item>
+        <item quantity="few">Записано %1$d нажатия</item>
+        <item quantity="many">Записано %1$d нажатий</item>
+        <item quantity="other">Записано %1$d нажатий</item>
+    </plurals>
+
+    <string name="snooze_title">Разрешить повтор</string>
+    <string name="snooze_length">Длительность</string>
+    <string name="snooze_limit">Лимит повторов</string>
+    <string name="snooze_limit_hint">После лимита будильник можно только выключить.</string>
+    <string name="snooze_unlimited">Без лимита</string>
+    <string name="snooze_decreasing">Короче каждый раз</string>
+    <string name="snooze_decreasing_hint">Каждый повтор короче предыдущего.</string>
+    <string name="snooze_decrease_step">Уменьшать на</string>
+
+    <string name="wake_check_response">Время ответа</string>
+    <string name="wake_check_response_hint">Без ответа будильник зазвонит снова.</string>
+    <string name="wake_check_count">Число проверок</string>
+    <string name="wake_check_count_hint">Сколько раз подряд спрашивать.</string>
+    <string name="wake_check_rerings">Лимит перезвонов</string>
+    <string name="wake_check_rerings_hint">Сколько раз может позвонить повторно.</string>
+
+    <string name="ao_hold_hint">Защита от случайного нажатия: кнопку нужно удерживать.</string>
+    <string name="ao_emergency_note">Любое ограничение обратимо. Кнопка Экстренно всегда доступна для звонков.</string>
+
+    <string name="sunrise_hint">Экран плавно разгорается перед сигналом.</string>
+    <string name="sunrise_lead">За сколько начать</string>
+
+    <string name="extras_respect_exceptions">Пропускать праздники</string>
+    <string name="extras_respect_exceptions_hint">Молчит в праздничные и исключённые дни.</string>
+    <string name="extras_ignore_vacation">Звонить в отпуске</string>
+    <string name="extras_ignore_vacation_hint">Сработает даже при общей паузе.</string>
+    <string name="extras_upcoming">Предупреждать заранее</string>
+    <string name="extras_upcoming_hint">Показывает уведомление с кнопкой пропуска.</string>
+    <string name="extras_delete_after">Удалить после звонка</string>
+    <string name="extras_delete_after_hint">Удаляет разовый будильник после выключения.</string>
+
+    <string name="clock_same_time">То же время</string>
+    <string name="clock_offset_h">%1$s%2$d ч</string>
+    <string name="clock_offset_hm">%1$s%2$d ч %3$d мин</string>
+
+    <string name="action_back">Назад</string>
+    <string name="ring_badge_test">Тестовый звонок</string>
+    <string name="ring_badge_backup">Запасной сигнал</string>
+    <string name="ring_badge_recheck">Вы не ответили</string>
+    <plurals name="ring_badge_snoozed">
+        <item quantity="one">Отложен %1$d раз</item>
+        <item quantity="few">Отложен %1$d раза</item>
+        <item quantity="many">Отложен %1$d раз</item>
+        <item quantity="other">Отложен %1$d раз</item>
+    </plurals>
+    <string name="ring_sunrise">Рассвет</string>
+    <string name="ring_sunrise_hide">Скрыть</string>
+    <string name="ring_timer_done">Время вышло</string>
+    <string name="ring_snooze_minutes">Отложить · %1$d мин</string>
+    <string name="ring_solve_to_snooze">Решите для отсрочки</string>
+    <plurals name="ring_snoozes_left">
+        <item quantity="one">Остался %1$d повтор</item>
+        <item quantity="few">Осталось %1$d повтора</item>
+        <item quantity="many">Осталось %1$d повторов</item>
+        <item quantity="other">Осталось %1$d повторов</item>
+    </plurals>
+    <string name="ring_no_more_snoozes">Повторы закончились — пора вставать!</string>
+    <string name="ring_solve_to_dismiss">Решите, чтобы выключить</string>
+    <string name="ring_hold_to_dismiss">Удерживайте %1$d с</string>
+    <string name="ring_slide_dismiss">Сдвиньте для выключения</string>
+    <string name="ring_slide_stop">Сдвиньте для остановки</string>
+    <string name="ring_dismiss_alarm">Выключить будильник</string>
+    <string name="ring_stop_timer">Остановить таймер</string>
+    <string name="ring_missions_dismiss">Выполните, чтобы выключить</string>
+    <string name="ring_missions_snooze">Выполните, чтобы отложить</string>
+    <string name="ring_way_out">Выйти без миссии</string>
+    <string name="ring_way_out_hint">Удерживайте %1$d с. Запишется как экстренная остановка.</string>
+    <string name="ring_way_out_hold">Выход · держите %1$d с</string>
+    <string name="ring_way_out_confirm_title">Остановить без миссии?</string>
+    <string name="ring_way_out_confirm_body">Миссия будет пропущена и отмечена в истории.</string>
+    <string name="ring_way_out_confirm">Выключить</string>
+    <string name="ring_way_out_in">Выход откроется через %1$s</string>
+    <plurals name="ring_way_out_tasks">
+        <item quantity="one">Выход: %d задача</item>
+        <item quantity="few">Выход: %d задачи</item>
+        <item quantity="many">Выход: %d задач</item>
+        <item quantity="other">Выход: %d задач</item>
+    </plurals>
+    <string name="ring_way_out_progress">Выход: %1$d из %2$d</string>
+    <string name="ring_way_out_purpose">Выйти без миссии</string>
+    <string name="ring_muted_for">Тишина · %1$s</string>
+    <plurals name="ring_mute_left">
+        <item quantity="one">Тишина %1$d с · остался %2$d</item>
+        <item quantity="few">Тишина %1$d с · осталось %2$d</item>
+        <item quantity="many">Тишина %1$d с · осталось %2$d</item>
+        <item quantity="other">Тишина %1$d с · осталось %2$d</item>
+    </plurals>
+    <string name="ring_no_mutes_left">Паузы исчерпаны: звук остаётся включённым</string>
+    <string name="ring_youre_up">Вы проснулись.</string>
+    <string name="ring_youre_up_check">Через несколько минут пройдёт проверка бодрости.</string>
+    <string name="ring_emergency">Экстренно</string>
+    <string name="safe_ring_note">Возник сбой экрана. Решите примеры, чтобы остановить будильник.</string>
+    <string name="ring_emergency_body">Звук стихнет на 3 минуты для звонка, но будильник не выключится.</string>
+    <string name="ring_emergency_body_loud">После двух пауз звук продолжит играть вне звонка.</string>
+    <string name="ring_emergency_call">Позвонить или открыть телефон</string>
+
+    <string name="wake_check_screen_title">Вы ещё не спите?</string>
+    <string name="wake_check_screen_body">Нажмите для подтверждения, иначе будильник зазвонит снова.</string>
+
+    <string name="edit_missions_title">Миссии пробуждения</string>
+    <string name="edit_missions_hint">Выполните их по порядку, чтобы выключить сигнал.</string>
+    <string name="edit_missions_snooze_title">Решить для отсрочки</string>
+    <string name="edit_missions_snooze_hint">Требовать короткую миссию перед повтором.</string>
+    <string name="edit_missions_add">Добавить миссию</string>
+    <string name="edit_missions_pick_title">Выберите миссию</string>
+    <string name="edit_missions_move_up_named">Поднять %1$s</string>
+    <string name="edit_missions_move_down_named">Опустить %1$s</string>
+    <string name="edit_missions_removed">%1$s удалена</string>
+    <string name="edit_missions_difficulty">Сложность</string>
+    <string name="edit_missions_puzzle_kind">Головоломка</string>
+    <string name="edit_missions_needs_setup">Требуется настройка</string>
+    <string name="edit_missions_setup_done">Готово: %1$s</string>
+    <string name="edit_missions_set_up">Настроить</string>
+    <string name="edit_missions_change">Изменить</string>
+    <string name="edit_missions_preview">Проверить</string>
+    <string name="edit_missions_code_registered">Код сохранён</string>
+    <string name="edit_missions_tag_registered">Метка сохранена</string>
+    <string name="edit_missions_photo_saved">Эталонное фото сохранено</string>
+    <string name="edit_missions_count_math">Примеры</string>
+    <string name="edit_missions_count_memory">Раунды</string>
+    <string name="edit_missions_count_typing">Фразы</string>
+    <string name="edit_missions_count_shake">Встряски</string>
+    <string name="edit_missions_count_steps">Шаги</string>
+    <string name="edit_missions_count_squats">Приседания</string>
+    <string name="edit_missions_count_times">Раз</string>
+    <string name="difficulty_easy">Лёгкий</string>
+    <string name="difficulty_medium">Средний</string>
+    <string name="difficulty_hard">Сложный</string>
+    <string name="puzzle_sliding">Пятнашки</string>
+    <string name="puzzle_number_grid">Сетка чисел</string>
+    <string name="puzzle_pattern">Узор</string>
+
+    <string name="ao_emergency_note_off">Строгий будильник. Невыполнимая миссия заменяется запасной и не пропускается.</string>
+
+    <string name="edit_missions_count_rounds">Раунды</string>
+    <string name="edit_missions_rotate">Менять миссию каждое утро</string>
+    <string name="edit_missions_rotate_hint">Чередует миссии по утрам, чтобы не привыкать.</string>
+    <string name="ring_today_mission">Сегодня: %1$s</string>
+    <string name="lock_message_window">Защита правок: звонок через %1$s.</string>
+    <string name="lock_message_ringing">Будильник активен — изменения запрещены.</string>
+    <string name="lock_duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="lock_duration_hours">%1$d ч</string>
+    <string name="lock_banner_unlock_mission">Пройти миссию</string>
+    <string name="lock_override_mission_title">Выполните миссию для разблокировки</string>
+    <string name="notif_wake_check_text_proof">Откройте и подтвердите бодрость, иначе зазвонит снова.</string>
+    <string name="wake_check_proof_body">Пройдите один раунд Focus Tap для подтверждения.</string>
+    <string name="wake_check_proof_body_sums">Решите три примера для подтверждения.</string>
+</resources>

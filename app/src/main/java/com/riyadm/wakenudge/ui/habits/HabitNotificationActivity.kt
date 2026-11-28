@@ -1,5 +1,6 @@
 package com.riyadm.wakenudge.ui.habits
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import com.riyadm.wakenudge.core.LocaleHelper
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
 import com.riyadm.wakenudge.ui.theme.WakeNudgeTheme
@@ -19,6 +21,10 @@ import javax.inject.Inject
 class HabitNotificationActivity : ComponentActivity() {
     @Inject lateinit var settings: SettingsRepository
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,7 +33,12 @@ class HabitNotificationActivity : ComponentActivity() {
                 settings.settings.collect { value = it }
             }
             val value = current ?: return@setContent
-            WakeNudgeTheme(themeMode = value.themeMode, dynamicColor = value.dynamicColor, haptics = value.haptics) {
+            WakeNudgeTheme(
+                themeMode = value.themeMode,
+                dynamicColor = value.dynamicColor,
+                expressiveTheme = value.expressiveTheme,
+                haptics = value.haptics,
+            ) {
                 Surface(Modifier.fillMaxSize()) {
                     HabitsScreen(onBack = { finish() })
                 }

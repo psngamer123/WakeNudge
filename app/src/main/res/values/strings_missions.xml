@@ -299,4 +299,19 @@
     <string name="mission_note_math">Easy to do half asleep.</string>
     <string name="mission_note_photo">Can wear off, and light changes can fail it.</string>
     <string name="mission_note_steps">Can be faked by shaking.</string>
+
+    <!-- Rhythm Wake -->
+    <string name="mission_title_rhythm">Rhythm wake</string>
+    <string name="mission_desc_rhythm">Watch and hear a 4-pad tempo pattern, then tap it back in rhythm.</string>
+    <string name="mission_rhythm_prompt">Repeat the beat</string>
+    <string name="mission_rhythm_watch">Listen &amp; watch…</string>
+    <string name="mission_rhythm_your_turn">Your turn — tap the %1$d beats</string>
+    <string name="mission_rhythm_wrong">Off beat! Watch the rhythm again.</string>
+    <string name="mission_rhythm_round">Round %1$d of %2$d</string>
+    <string name="mission_rhythm_pad_named">Beat pad %1$d</string>
+
+    <!-- Anti-cheat cues -->
+    <string name="mission_anticheat_mechanical">Repetitive mechanical motion detected — move naturally with varied pace.</string>
+    <string name="mission_anticheat_dark_lens">Lens covered or too dark — uncover the camera or turn on a light.</string>
+    <string name="mission_anticheat_squat_depth">Full squat depth required: hold phone at chest and bend knees steadily.</string>
 </resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Expressive 3 themes -->
+    <string name="theme_expressive_title">Expressive 3 palette</string>
+    <string name="theme_preset_default">Classic Sage</string>
+    <string name="theme_preset_sunrise">Sunrise Coral</string>
+    <string name="theme_preset_aurora">Aurora Violet</string>
+    <string name="theme_preset_ocean">Ocean Teal</string>
+    <string name="theme_preset_emerald">Forest Emerald</string>
+    <string name="theme_preset_crimson">Crimson Ember</string>
+
+    <!-- Language switcher -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_hint">Choose the app language immediately without changing your phone settings.</string>
+    <string name="lang_system">System</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <!-- Quick alarms -->
+    <string name="quick_alarms_title">Quick alarms</string>
+    <string name="quick_alarms_minutes_chip">+%1$d min</string>
+    <string name="quick_alarms_custom">Custom</string>
+    <string name="quick_alarms_custom_title">Quick alarm in…</string>
+    <string name="quick_alarms_minutes_hint">Minutes (1–720)</string>
+    <string name="quick_alarms_label_default">Quick alarm (%1$d min)</string>
+    <string name="quick_alarms_created">Quick alarm set for %1$s</string>
+
+    <!-- Mission categories & Mission Lab -->
+    <string name="mission_cat_all">All</string>
+    <string name="mission_cat_brain">Brain</string>
+    <string name="mission_cat_body">Body</string>
+    <string name="mission_cat_camera">Room &amp; Camera</string>
+    <string name="mission_lab_title">Mission lab</string>
+    <string name="mission_lab_subtitle">Test and practice any wake-up mission before relying on it in the morning.</string>
+    <string name="mission_lab_open">Test missions</string>
+    <string name="mission_lab_try">Practice</string>
+    <string name="edit_missions_count_rhythm">Rounds</string>
+
+    <!-- Anti-sabotage matrix -->
+    <string name="protection_antisabotage_title">Anti-sabotage defense matrix</string>
+    <string name="protection_antisabotage_body">• Edit Lock blocks late alarm edits or skips before ringing.\n• Volume Floor restores alarm volume if lowered.\n• Temporary Mission Mute pauses audio briefly only while you actively progress.\n• Reboot Recovery immediately re-arms and resumes interrupted alarms.\n• Device Admin blocks half-asleep force-stop and uninstall.</string>
+    <string name="protection_power_off_honest">Hardware power-off limit: Android does not allow any app to block the physical power button or power menu for safety reasons. If restarted mid-ring, WakeNudge automatically resumes at full volume with no snooze.</string>
+
+    <!-- Morning briefing & optimizer -->
+    <string name="morning_motivation_title">Morning briefing</string>
+    <string name="morning_motivation_streak">Momentum active: %1$d-day streak! Your wake-up habit is locking in.</string>
+    <string name="morning_motivation_fresh">Fresh morning ahead. Complete today\'s mission cleanly to start a new streak.</string>
+    <string name="morning_motivation_comeback">Every morning is a reset. Trim snoozes today and beat yesterday\'s wake speed.</string>
+    <string name="morning_optimizer_title">Alarm optimizer</string>
+    <string name="morning_opt_snooze_tip">You average %.1f snoozes. Enable decreasing snooze or solve-to-snooze to break snooze loops.</string>
+    <string name="morning_opt_backup_tip">A mission fell back to backup recently. Open Mission Lab to test sensors and camera in daylight.</string>
+    <string name="morning_opt_wayout_tip">Emergency way-out was used this week. Consider raising mission comfort or trying Rhythm Wake.</string>
+    <string name="morning_opt_clean_tip">Clean performance! Your missions, volume guard, and wake speed are well balanced.</string>
+    <string name="morning_opt_sleep_sounds">Sleep sounds</string>
+    <string name="morning_opt_smart_bulb">Smart bulb</string>
+
+    <!-- Smart Bulb Studio (Cosy Life bridge) -->
+    <string name="bulb_title">Smart bulb bridge</string>
+    <string name="bulb_settings_summary">Cosy Life / Tuya / Home Assistant HTTPS light automation</string>
+    <string name="bulb_enable">Enable automatic lighting</string>
+    <string name="bulb_enable_hint">Triggers your smart bulb on sunrise glow, ringing, drowsy wake-check, and wake completion.</string>
+    <string name="bulb_simulator_title">Live bulb simulator</string>
+    <string name="bulb_phase_off">Off</string>
+    <string name="bulb_phase_sunrise">Sunrise</string>
+    <string name="bulb_phase_ringing">Ringing</string>
+    <string name="bulb_phase_drowsy">Drowsy alert</string>
+    <string name="bulb_phase_awake">Awake</string>
+    <string name="bulb_webhook_url">HTTPS webhook URL</string>
+    <string name="bulb_webhook_hint">https://home.example/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Bearer token (optional)</string>
+    <string name="bulb_auth_hint">Optional Authorization Bearer secret</string>
+    <string name="bulb_brightness">Target brightness: %1$d%%</string>
+    <string name="bulb_colors_title">Phase colors</string>
+    <string name="bulb_test_webhook">Test webhook now</string>
+    <string name="bulb_testing">Sending…</string>
+    <string name="bulb_status_idle">Ready to simulate or dispatch HTTPS POST JSON.</string>
+    <string name="bulb_status_ok">Webhook delivered (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">Enter an HTTPS webhook URL to send real commands (simulator works offline).</string>
+    <string name="bulb_status_https_only">Only secure https:// webhook URLs are permitted.</string>
+    <string name="bulb_status_error">Dispatch failed: %1$s</string>
+    <string name="bulb_cosy_life_guide">Bridge note: Wi-Fi bulbs (such as Cosy Life / Tuya) use cloud or local hub webhooks. Point this HTTPS endpoint to Home Assistant, IFTTT, or a local TLS relay; WakeNudge sends event, power, colorHex, and brightness JSON automatically.</string>
+</resources>

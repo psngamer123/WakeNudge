@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">Quanto severa?</string>
+    <string name="level_easy">Facile</string>
+    <string name="level_normal">Normale</string>
+    <string name="level_hard">Difficile</string>
+    <string name="level_no_mercy">Senza pietà</string>
+    <string name="level_custom">Personalizzata</string>
+    <string name="level_easy_desc">Scorri per fermare. Puoi rinviare.</string>
+    <string name="level_normal_desc">Completa una missione per fermare. Fino a 3 rinvii.</string>
+    <string name="level_hard_desc">Nessun rinvio. Controllo risveglio e ripresa dopo riavvio.</string>
+    <string name="level_no_mercy_desc">Difficile, con due controlli e limiti massimi.</string>
+    <string name="level_custom_desc">Impostazioni personalizzate in Altre opzioni.</string>
+    <string name="level_status_done">Completamente protetta</string>
+    <plurals name="level_status_left">
+        <item quantity="one">Manca %d passaggio per bloccare l\'uscita</item>
+        <item quantity="other">Mancano %d passaggi per bloccare l\'uscita</item>
+    </plurals>
+    <string name="level_status_open">Apri configurazione</string>
+    <string name="level_no_mercy_title">Usare Senza pietà?</string>
+    <string name="level_no_mercy_body">Nessun rinvio, volume massimo, due controlli e blocco 12 ore prima.</string>
+    <string name="level_no_mercy_confirm">Usa Senza pietà</string>
+    <string name="level_moved_normal">Passata a Normale: richiede almeno una missione.</string>
+    <string name="level_moved_easy">Passata a Facile: nessuna missione rimasta.</string>
+    <string name="level_needs_mission">%1$s richiede una missione.</string>
+    <string name="level_easy_removes">Facile mette da parte le missioni.</string>
+
+    <string name="edit_mission_row">Missione</string>
+    <string name="edit_mission_none">Nessuna: scorri per fermare</string>
+    <string name="edit_mission_mixed">Mista ogni mattina</string>
+    <string name="edit_mission_rotating">%1$s, cambia ogni mattina</string>
+    <string name="edit_more_options">Altre opzioni</string>
+    <string name="edit_more_options_hint">Volume, rinvio, arresto, ripresa, controlli e regole</string>
+
+    <string name="opt_phone_volume">Usa volume sveglia del telefono</string>
+    <string name="opt_phone_volume_hint">Suona al livello attuale del sistema.</string>
+    <string name="opt_how_loud">Volume</string>
+    <string name="opt_how_loud_hint">Imposta il volume mentre suona e poi lo ripristina.</string>
+    <string name="opt_fade_in">Dissolvenza in ingresso</string>
+    <string name="opt_louder">Alza se ignorata</string>
+    <string name="opt_louder_hint">Dopo 40 secondi senza risposta aggiunge intensità.</string>
+    <string name="opt_calm_progress">Solo il progresso missione la calma</string>
+    <string name="opt_calm_progress_hint">Toccare lo schermo non basta più dopo l\'aumento.</string>
+    <string name="opt_floor">Non scendere sotto il volume</string>
+    <string name="opt_floor_hint">Abbassare il volume mentre suona non resta.</string>
+    <string name="opt_loudest">Massimo del telefono</string>
+    <string name="opt_speaker">Sempre dall\'altoparlante</string>
+    <string name="opt_speaker_hint">Evita cuffie o casse Bluetooth.</string>
+
+    <string name="cat_stopping">Spegnimento</string>
+    <string name="opt_keep_ringing">Suona fino a missione completata</string>
+    <string name="opt_keep_ringing_hint">Senza missione: finché non la fermi o rinvii.</string>
+    <string name="opt_stop_after">Ferma dopo</string>
+    <string name="opt_hold">Tieni premuto per fermare</string>
+    <string name="opt_way_out">Uscita senza missione</string>
+    <string name="opt_way_out_hint">Per imprevisti; registrata nella cronologia.</string>
+    <string name="opt_way_out_hold">Tieni 10 s</string>
+    <string name="opt_way_out_tasks">Prove</string>
+    <string name="opt_way_out_none">Nessuna</string>
+    <string name="opt_way_out_after">Si apre dopo</string>
+    <string name="opt_way_out_now">Subito</string>
+    <string name="opt_way_out_count">Numero di prove</string>
+    <string name="opt_fallback">Se il telefono non può fare la missione</string>
+    <plurals name="opt_fallback_value">
+        <item quantity="one">%d prova alternativa</item>
+        <item quantity="other">%d prove alternative</item>
+    </plurals>
+    <string name="opt_fallback_hint">Sostituisce automaticamente la missione senza saltarla.</string>
+    <string name="opt_backup">Risuona se interrotta</string>
+    <string name="opt_backup_hint">Risuona più forte se fermata.</string>
+    <string name="opt_backup_after">Risuona dopo</string>
+    <string name="opt_backup_times">Quante volte</string>
+
+    <string name="cat_leaving">Se provo a uscire</string>
+    <string name="opt_return">Riporta la sveglia sullo schermo</string>
+    <string name="opt_return_off">Disattivo</string>
+    <string name="opt_return_alert">Avvisa</string>
+    <string name="opt_return_force">Riporta subito</string>
+    <string name="opt_return_hint_off">Permette di uscire mentre continua a suonare.</string>
+    <string name="opt_return_hint_alert">Avvisa ogni 20 s se lasci la schermata.</string>
+    <string name="opt_return_hint_force">Riapre la sveglia dopo un secondo.</string>
+    <string name="opt_volume_keys">Tasti volume fanno</string>
+    <string name="opt_mute">Silenzia durante la missione</string>
+    <plurals name="opt_mute_times">
+        <item quantity="one">%d volta</item>
+        <item quantity="other">%d volte</item>
+    </plurals>
+    <string name="opt_mute_off">Mai</string>
+    <string name="opt_mute_length">Durata silenzio</string>
+    <string name="opt_restart">Risuona dopo riavvio fino a</string>
+    <string name="opt_restart_hint">Riprende al massimo volume dopo un riavvio.</string>
+    <string name="opt_restart_times">Riavvii gestiti</string>
+    <string name="opt_lock">Blocca modifiche negli ultimi</string>
+    <string name="opt_lock_hint">Impedisce di spegnere o modificare prima dello squillo.</string>
+    <string name="opt_lock_mission">Sblocca con la sua missione</string>
+    <string name="opt_lock_mission_hint">Invece delle somme rapide.</string>
+
+    <string name="cat_light">Voce e luce</string>
+    <string name="opt_say_time">Annuncia l\'ora ad alta voce</string>
+    <string name="opt_glow">Illumina lo schermo prima della sveglia</string>
+    <string name="opt_bright">Luminosità massima mentre suona</string>
+
+    <string name="cat_still_up">Ancora sveglio?</string>
+    <string name="opt_check">Verifica che sia sveglio</string>
+    <string name="opt_check_after">Chiedi dopo</string>
+    <string name="opt_check_hint">Verifica qualche minuto dopo aver fermato la sveglia.</string>
+    <string name="opt_check_proof">Chiedi una prova</string>
+    <string name="opt_check_proof_hint">Un round di Focus Tap o 30 passi.</string>
+
+    <string name="levels_card_title">Novità: scegli la severità</string>
+    <string name="levels_card_body">Apri una sveglia e scegli Facile, Normale, Difficile o Senza pietà.</string>
+    <string name="levels_card_dismiss">Capito</string>
+    <string name="alarms_ready">Pronta</string>
+    <string name="alarms_problem">Controlla: %1$s</string>
+
+    <string name="opt_torch">Lampeggia torcia se ignorata</string>
+    <string name="opt_torch_hint">Lampeggia una volta al secondo quando sale di volume.</string>
+    <string name="opt_torch_none">Questo telefono non ha torcia.</string>
+    <string name="settings_no_timed">Non posso fare missioni fisiche o a tempo</string>
+    <string name="settings_no_timed_hint">Nasconde missioni con movimento o timer rapido.</string>
+    <string name="mission_photo_torch_hint">Ancora nessuna corrispondenza. Più luce può aiutare.</string>
+    <string name="mission_photo_torch_action">Accendi torcia</string>
+
+    <string name="morning_how_title">Com\'è andata</string>
+    <string name="morning_how_today">Stamattina</string>
+    <string name="morning_how_week">Ultimi 7 giorni</string>
+    <string name="morning_how_clean">Risveglio pulito: nessuna riserva, uscita, pausa o riavvio.</string>
+    <string name="morning_how_local">Calcolato solo su questo telefono.</string>
+    <plurals name="morning_how_rings">
+        <item quantity="one">%d sveglia</item>
+        <item quantity="other">%d sveglie</item>
+    </plurals>
+    <plurals name="morning_how_backup_mission">
+        <item quantity="one">Missione di riserva %d volta</item>
+        <item quantity="other">Missione di riserva %d volte</item>
+    </plurals>
+    <plurals name="morning_how_way_out">
+        <item quantity="one">Uscita usata %d volta</item>
+        <item quantity="other">Uscita usata %d volte</item>
+    </plurals>
+    <plurals name="morning_how_missed">
+        <item quantity="one">Persa %d volta</item>
+        <item quantity="other">Perse %d volte</item>
+    </plurals>
+    <plurals name="morning_how_pauses">
+        <item quantity="one">%d pausa d\'emergenza</item>
+        <item quantity="other">%d pause d\'emergenza</item>
+    </plurals>
+    <plurals name="morning_how_resumes">
+        <item quantity="one">Ripresa dopo %d riavvio</item>
+        <item quantity="other">Ripresa dopo %d riavvii</item>
+    </plurals>
+    <plurals name="morning_how_pull_backs">
+        <item quantity="one">Riportato alla sveglia %d volta</item>
+        <item quantity="other">Riportato alla sveglia %d volte</item>
+    </plurals>
+    <plurals name="morning_how_mutes">
+        <item quantity="one">Silenziata %d volta in missione</item>
+        <item quantity="other">Silenziata %d volte in missione</item>
+    </plurals>
+    <string name="morning_badge_backup_mission">Riserva</string>
+    <plurals name="morning_badge_pauses">
+        <item quantity="one">%d pausa</item>
+        <item quantity="other">%d pause</item>
+    </plurals>
+    <plurals name="morning_badge_resumes">
+        <item quantity="one">%d riavvio</item>
+        <item quantity="other">%d riavvii</item>
+    </plurals>
+    <plurals name="morning_badge_pull_backs">
+        <item quantity="one">riportato %d volta</item>
+        <item quantity="other">riportato %d volte</item>
+    </plurals>
+    <plurals name="morning_badge_mutes">
+        <item quantity="one">%d muto</item>
+        <item quantity="other">%d muti</item>
+    </plurals>
+
+    <string name="defaults_vibration_owned">Sempre attiva da Normale in su.</string>
+</resources>

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="action_clear">清除</string>
+    <string name="action_check">检查</string>
+    <string name="state_on">开启</string>
+    <string name="state_off">关闭</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_more_options">更多选项</string>
+    <string name="cd_remove_named">移除 %1$s</string>
+    <string name="cd_settings">设置</string>
+    <string name="cd_sleep_planner">睡眠规划</string>
+    <string name="cd_alarm_health">闹钟健康检查</string>
+    <string name="cd_preview_sound">播放或停止试听</string>
+
+    <string name="unit_seconds">%1$d 秒</string>
+    <string name="unit_minutes">%1$d 分钟</string>
+    <string name="unit_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="fade_instant">立即</string>
+    <string name="until_less_than_minute">不到 1 分钟后</string>
+    <string name="until_minutes">%1$d 分钟后</string>
+    <string name="until_hours_minutes">%1$d 小时 %2$d 分钟后</string>
+    <string name="until_days_hours">%1$d 天 %2$d 小时后</string>
+    <string name="day_today">今天</string>
+    <string name="day_tomorrow">明天</string>
+    <string name="day_yesterday">昨天</string>
+    <string name="repeat_once">仅一次</string>
+    <string name="repeat_every_day">每天</string>
+    <string name="repeat_weekdays">工作日</string>
+    <string name="repeat_weekends">周末</string>
+
+    <string name="nav_alarms">闹钟</string>
+    <string name="nav_clock">时钟</string>
+    <string name="nav_timer">计时器</string>
+    <string name="nav_stopwatch">秒表</string>
+
+    <string name="alarms_title">闹钟</string>
+    <string name="alarms_add">添加闹钟</string>
+    <string name="alarms_next_title">下一个闹钟</string>
+    <string name="alarms_none">暂无即将响铃的闹钟</string>
+    <string name="alarms_none_hint">点击 + 添加闹钟。即使手机静音或锁屏也会响铃。</string>
+    <string name="alarms_pause_all">全部暂停</string>
+    <string name="alarms_resume">恢复闹钟</string>
+    <string name="alarms_vacation_on">假期模式</string>
+    <string name="alarms_vacation_until">闹钟已暂停至 %1$s。</string>
+    <string name="alarms_vacation_indefinite">闹钟已暂停，直到您恢复。</string>
+    <string name="empty_alarms_title">还没有闹钟</string>
+    <string name="empty_alarms_body">创建一个带任务的闹钟，确保您真正起床。</string>
+    <string name="empty_group_title">此分组为空</string>
+    <string name="empty_group_body">可在闹钟编辑页分配到此分组。</string>
+    <string name="filter_all">全部</string>
+    <string name="group_none">无</string>
+    <string name="group_only_this">仅此分组</string>
+    <string name="groups_manage">分组</string>
+    <string name="groups_create_hint">将闹钟分为工作日或周末等分组</string>
+    <plurals name="group_alarm_count">
+        <item quantity="other">%1$d 个闹钟</item>
+    </plurals>
+    <string name="cd_alarm_summary">%1$s 闹钟，%2$s</string>
+    <string name="cd_alarm_switch">%1$s 的闹钟</string>
+    <string name="cd_decrease">减少 %1$s</string>
+    <string name="cd_increase">增加 %1$s</string>
+    <string name="cd_rhythm_record">点击录制节奏</string>
+    <string name="stopwatch_fastest">最快</string>
+    <string name="stopwatch_slowest">最慢</string>
+    <string name="timer_unit_h">时</string>
+    <string name="timer_unit_m">分</string>
+    <string name="timer_unit_s">秒</string>
+    <string name="timer_delete_title">删除此计时器？</string>
+    <string name="timer_delete_body">还剩 %1$s。</string>
+    <plurals name="spoken_hours">
+        <item quantity="other">%d 小时</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="other">%d 秒</item>
+    </plurals>
+    <string name="cd_edit_alarm">编辑闹钟</string>
+    <string name="card_locked">编辑锁定剩余 %1$s</string>
+    <string name="card_locked_ringing">响铃结束前已锁定</string>
+    <string name="card_group_off">分组「%1$s」已关闭</string>
+    <string name="card_skipping">跳过 %1$s</string>
+    <string name="card_holiday_skip">节假日：跳过 %1$s</string>
+    <string name="card_vacation">假期模式暂停中</string>
+    <string name="card_never_rings">不会响铃</string>
+    <string name="menu_skip_next">跳过下一次</string>
+    <string name="menu_clear_skip">取消跳过</string>
+    <string name="menu_duplicate">复制</string>
+    <plurals name="badge_missions">
+        <item quantity="other">%1$d 项任务</item>
+    </plurals>
+    <string name="badge_wake_check">清醒复检</string>
+    <string name="badge_extra_loud">超大音量</string>
+    <string name="badge_sunrise">日出渐亮</string>
+    <string name="snackbar_deleted">已删除闹钟</string>
+    <string name="snackbar_profile_only">当前仅开启「%1$s」</string>
+    <string name="snackbar_duplicated">已添加副本</string>
+    <string name="snackbar_edit">编辑</string>
+    <string name="snackbar_undo">撤销</string>
+    <string name="snackbar_skipped">将跳过下一次响铃</string>
+    <string name="snackbar_switched_off">闹钟已关闭</string>
+    <string name="snackbar_paused">所有闹钟已暂停</string>
+    <string name="snackbar_on">闹钟已开启，将于 %1$s 响铃。</string>
+    <string name="snackbar_on_with_group">闹钟已开启 (%1$s)，分组「%2$s」已重新启用。</string>
+
+    <string name="edit_title_new">新建闹钟</string>
+    <string name="edit_title">编辑闹钟</string>
+    <string name="edit_label">标签</string>
+    <string name="edit_group">分组</string>
+    <string name="edit_repeat">重复</string>
+    <string name="edit_date">日期</string>
+    <string name="edit_date_next">下一次生效</string>
+    <string name="edit_date_clear">无日期</string>
+    <string name="edit_never_rings">此闹钟不会响铃</string>
+    <string name="edit_discard_title">放弃更改？</string>
+    <string name="edit_discard_body">您对此闹钟的修改尚未保存。</string>
+    <string name="edit_alarm_gone">编辑期间此闹钟已被删除。</string>
+    <string name="edit_save_as_new">另存为新闹钟</string>
+    <string name="edit_discard">放弃</string>
+    <string name="edit_delete_title">删除闹钟？</string>
+    <string name="edit_delete_body">此闹钟将被移除，删除后可在列表中撤销。</string>
+    <string name="picker_hour">时</string>
+    <string name="picker_minute">分</string>
+    <string name="picker_am_pm">上午 / 下午</string>
+    <string name="picker_type_time">输入时间</string>
+    <string name="lock_banner_title">防临时修改保护</string>
+    <string name="lock_banner_body">此闹钟即将响铃，锁定编辑还剩 %1$s。</string>
+    <string name="lock_banner_body_ringing">闹钟正在响铃或贪睡，结束前无法更改。</string>
+    <string name="lock_banner_unlock">解锁</string>
+    <string name="lock_override_title">证明您已清醒</string>
+    <string name="lock_override_body">完成 %2$d 道速算题以解锁。第 %1$d / %2$d 题：</string>
+    <string name="lock_override_wrong">不太对 — 请重试</string>
+
+    <string name="section_vibration">振动</string>
+    <string name="section_snooze">贪睡</string>
+
+    <string name="sound_title">闹钟铃声</string>
+    <string name="sound_mode">播放方式</string>
+    <string name="sound_mode_single">单一铃声</string>
+    <string name="sound_mode_random_bundled">随机惊喜（每天不同）</string>
+    <string name="sound_mode_random_custom">从我的音乐随机</string>
+    <string name="tone_group_gentle">柔和</string>
+    <string name="tone_group_standard">标准</string>
+    <string name="tone_group_loud">响亮</string>
+    <string name="sound_more">更多铃声</string>
+    <string name="sound_system_sounds">系统闹钟铃声…</string>
+    <string name="sound_system_picker_title">闹钟铃声</string>
+    <string name="sound_my_audio">本地音频文件…</string>
+    <string name="sound_current">已选：%1$s</string>
+    <plurals name="sound_random_bundled_summary">
+        <item quantity="other">随机惊喜，%1$d 首铃声</item>
+    </plurals>
+    <plurals name="sound_random_custom_summary">
+        <item quantity="other">从 %1$d 首歌曲随机</item>
+    </plurals>
+    <string name="sound_random_custom_empty">暂无歌曲，将使用内置铃声</string>
+    <string name="sound_custom_fallback">自定义铃声</string>
+    <string name="sound_random_bundled_hint">每天早晨切换不同内置铃声。</string>
+    <string name="sound_random_custom_hint">随机播放您的本地音乐。</string>
+    <string name="sound_add_songs">添加歌曲…</string>
+
+    <string name="voice_subtitle">响铃时使用手机离线语音播报时间。</string>
+    <string name="voice_announce_time">播报时间</string>
+    <string name="voice_announce_label">播报标签</string>
+    <string name="voice_repeat">重复间隔</string>
+
+    <string name="volume_start">初始音量</string>
+    <string name="volume_extra_loud">超大音量</string>
+    <string name="volume_extra_loud_hint">额外增强响度。开启耳机听力保护时不生效。</string>
+    <string name="volume_use_max_hint">始终使用手机允许的最大音量。</string>
+    <string name="volume_safety_note">连接耳机时限制音量以保护听力。</string>
+
+    <string name="vibration_title">振动</string>
+    <string name="vibration_unavailable">此设备没有振动马达。</string>
+    <string name="vibration_pattern">振动模式</string>
+    <string name="vibration_strength">振动强度</string>
+    <string name="vibration_no_amplitude">此马达仅支持全强度振动。</string>
+    <string name="vibration_custom">自定义节奏</string>
+    <string name="vibration_custom_empty">点击录制振动节奏</string>
+    <plurals name="vibration_custom_set">
+        <item quantity="other">已录 %1$d 次点击 · 点击重录</item>
+    </plurals>
+    <string name="vibration_try">测试模式</string>
+    <string name="vib_classic">经典</string>
+    <string name="vib_pulse">脉冲</string>
+    <string name="vib_heartbeat">心跳</string>
+    <string name="vib_sos">SOS</string>
+    <string name="vib_wave">波浪</string>
+    <string name="vib_strong">持续</string>
+    <string name="vib_escalating">渐强</string>
+    <string name="vib_custom">我的节奏</string>
+    <string name="rhythm_title">录制节奏</string>
+    <string name="rhythm_hint">按您想要的节奏点击下方区域。</string>
+    <plurals name="rhythm_taps">
+        <item quantity="other">已记录 %1$d 次点击</item>
+    </plurals>
+
+    <string name="snooze_title">允许贪睡</string>
+    <string name="snooze_length">贪睡时长</string>
+    <string name="snooze_limit">次数上限</string>
+    <string name="snooze_limit_hint">达到上限后只能彻底关闭闹钟。</string>
+    <string name="snooze_unlimited">无限制</string>
+    <string name="snooze_decreasing">逐次缩短</string>
+    <string name="snooze_decreasing_hint">每次贪睡时间都比上一次更短。</string>
+    <string name="snooze_decrease_step">每次缩短</string>
+
+    <string name="wake_check_response">响应时间</string>
+    <string name="wake_check_response_hint">超时未确认将再次响铃。</string>
+    <string name="wake_check_count">复检次数</string>
+    <string name="wake_check_count_hint">连续询问确认的次数。</string>
+    <string name="wake_check_rerings">重响上限</string>
+    <string name="wake_check_rerings_hint">放弃前最多再次响铃的次数。</string>
+
+    <string name="ao_hold_hint">防止误触：必须长按按钮。</string>
+    <string name="ao_emergency_note">所有限制都可解除，紧急呼叫按钮始终可用。</string>
+
+    <string name="sunrise_hint">响铃前屏幕会像日出一样逐渐变亮。</string>
+    <string name="sunrise_lead">提前渐亮</string>
+
+    <string name="extras_respect_exceptions">跳过节假日</string>
+    <string name="extras_respect_exceptions_hint">在假期和例外日期不响铃。</string>
+    <string name="extras_ignore_vacation">假期模式仍响铃</string>
+    <string name="extras_ignore_vacation_hint">即使全部闹钟暂停也保留此闹钟。</string>
+    <string name="extras_upcoming">响铃前提前通知</string>
+    <string name="extras_upcoming_hint">显示带有快速跳过按钮的通知。</string>
+    <string name="extras_delete_after">响铃后删除</string>
+    <string name="extras_delete_after_hint">关闭此一次性闹钟后自动移除。</string>
+
+    <string name="clock_same_time">同一时间</string>
+    <string name="clock_offset_h">%1$s%2$d 小时</string>
+    <string name="clock_offset_hm">%1$s%2$d 小时 %3$d 分钟</string>
+
+    <string name="action_back">返回</string>
+    <string name="ring_badge_test">测试闹钟</string>
+    <string name="ring_badge_backup">备用闹钟</string>
+    <string name="ring_badge_recheck">您未及时回应</string>
+    <plurals name="ring_badge_snoozed">
+        <item quantity="other">已贪睡 %1$d 次</item>
+    </plurals>
+    <string name="ring_sunrise">日出</string>
+    <string name="ring_sunrise_hide">隐藏</string>
+    <string name="ring_timer_done">时间到</string>
+    <string name="ring_snooze_minutes">贪睡 · %1$d 分钟</string>
+    <string name="ring_solve_to_snooze">完成任务后贪睡</string>
+    <plurals name="ring_snoozes_left">
+        <item quantity="other">剩余 %1$d 次贪睡</item>
+    </plurals>
+    <string name="ring_no_more_snoozes">无法再贪睡 — 该起床了！</string>
+    <string name="ring_solve_to_dismiss">完成任务关闭</string>
+    <string name="ring_hold_to_dismiss">长按 %1$d 秒关闭</string>
+    <string name="ring_slide_dismiss">滑动关闭</string>
+    <string name="ring_slide_stop">滑动停止</string>
+    <string name="ring_dismiss_alarm">关闭闹钟</string>
+    <string name="ring_stop_timer">停止计时器</string>
+    <string name="ring_missions_dismiss">完成后关闭</string>
+    <string name="ring_missions_snooze">完成后贪睡</string>
+    <string name="ring_way_out">不做任务直接退出</string>
+    <string name="ring_way_out_hint">长按 %1$d 秒，将记录为紧急停止。</string>
+    <string name="ring_way_out_hold">退出 · 长按 %1$d 秒</string>
+    <string name="ring_way_out_confirm_title">跳过任务直接停止？</string>
+    <string name="ring_way_out_confirm_body">将跳过任务并在历史中记录为紧急停止。</string>
+    <string name="ring_way_out_confirm">停止闹钟</string>
+    <string name="ring_way_out_in">紧急退出将在 %1$s 后开启</string>
+    <plurals name="ring_way_out_tasks">
+        <item quantity="other">紧急退出：%d 项任务</item>
+    </plurals>
+    <string name="ring_way_out_progress">紧急退出：已完成 %1$d / %2$d</string>
+    <string name="ring_way_out_purpose">不做任务退出</string>
+    <string name="ring_muted_for">已静音 · %1$s</string>
+    <plurals name="ring_mute_left">
+        <item quantity="other">静音 %1$d 秒 · 剩余 %2$d 次</item>
+    </plurals>
+    <string name="ring_no_mutes_left">静音次数已用完：铃声将持续播放</string>
+    <string name="ring_youre_up">您已起床。</string>
+    <string name="ring_youre_up_check">几分钟后将进行清醒复检。</string>
+    <string name="ring_emergency">紧急情况</string>
+    <string name="safe_ring_note">主响铃界面异常，请通过此简易界面完成算术以停止闹钟。</string>
+    <string name="ring_emergency_body">闹钟将静音避让 3 分钟以便您拨打电话，但不会停止闹钟。</string>
+    <string name="ring_emergency_body_loud">您已暂停两次，本次非通话期间铃声仍将继续播放。</string>
+    <string name="ring_emergency_call">拨打电话或使用手机</string>
+
+    <string name="wake_check_screen_title">还清醒吗？</string>
+    <string name="wake_check_screen_body">点击确认，否则超时后闹钟将重新响铃。</string>
+
+    <string name="edit_missions_title">起床任务</string>
+    <string name="edit_missions_hint">按顺序完成以下任务即可关闭闹钟。</string>
+    <string name="edit_missions_snooze_title">解题后贪睡</string>
+    <string name="edit_missions_snooze_hint">可选：要求先完成简短任务才能贪睡。</string>
+    <string name="edit_missions_add">添加任务</string>
+    <string name="edit_missions_pick_title">选择任务</string>
+    <string name="edit_missions_move_up_named">上移 %1$s</string>
+    <string name="edit_missions_move_down_named">下移 %1$s</string>
+    <string name="edit_missions_removed">已移除 %1$s</string>
+    <string name="edit_missions_difficulty">难度</string>
+    <string name="edit_missions_puzzle_kind">拼图类型</string>
+    <string name="edit_missions_needs_setup">需首次设置</string>
+    <string name="edit_missions_setup_done">已就绪：%1$s</string>
+    <string name="edit_missions_set_up">去设置</string>
+    <string name="edit_missions_change">更改</string>
+    <string name="edit_missions_preview">试玩</string>
+    <string name="edit_missions_code_registered">已录入条码</string>
+    <string name="edit_missions_tag_registered">已录入标签</string>
+    <string name="edit_missions_photo_saved">已保存参考照片</string>
+    <string name="edit_missions_count_math">题数</string>
+    <string name="edit_missions_count_memory">回合</string>
+    <string name="edit_missions_count_typing">句子数</string>
+    <string name="edit_missions_count_shake">摇晃次数</string>
+    <string name="edit_missions_count_steps">步数</string>
+    <string name="edit_missions_count_squats">深蹲次数</string>
+    <string name="edit_missions_count_times">次数</string>
+    <string name="difficulty_easy">简单</string>
+    <string name="difficulty_medium">中等</string>
+    <string name="difficulty_hard">困难</string>
+    <string name="puzzle_sliding">滑块拼图</string>
+    <string name="puzzle_number_grid">数字方阵</string>
+    <string name="puzzle_pattern">图案连线</string>
+
+    <string name="ao_emergency_note_off">严格闹钟：无法完成的任务将由备用任务替代，绝不跳过。</string>
+
+    <string name="edit_missions_count_rounds">回合</string>
+    <string name="edit_missions_rotate">每天轮换任务</string>
+    <string name="edit_missions_rotate_hint">每天早晨轮流执行其中一项，避免形成肌肉记忆。</string>
+    <string name="ring_today_mission">今日任务：%1$s</string>
+    <string name="lock_message_window">防修改保护：闹钟将在 %1$s 后响铃，期间无法关闭或修改。</string>
+    <string name="lock_message_ringing">闹钟正在响铃或贪睡，结束前无法修改。</string>
+    <string name="lock_duration_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="lock_duration_hours">%1$d 小时</string>
+    <string name="lock_banner_unlock_mission">完成任务</string>
+    <string name="lock_override_mission_title">完成此闹钟的任务即可解锁</string>
+    <string name="notif_wake_check_text_proof">打开并证明已清醒，否则闹钟将再次响铃。</string>
+    <string name="wake_check_proof_body">完成一轮专注点击即可确认清醒。</string>
+    <string name="wake_check_proof_body_sums">完成三道算术题即可确认清醒。</string>
+</resources>

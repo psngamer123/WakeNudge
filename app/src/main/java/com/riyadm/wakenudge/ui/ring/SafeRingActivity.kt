@@ -1,6 +1,7 @@
 package com.riyadm.wakenudge.ui.ring
 
 import android.app.AlertDialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
@@ -19,6 +20,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.riyadm.wakenudge.R
+import com.riyadm.wakenudge.core.LocaleHelper
 import com.riyadm.wakenudge.core.TimeSource
 import com.riyadm.wakenudge.domain.model.Difficulty
 import com.riyadm.wakenudge.engine.RingController
@@ -57,6 +59,10 @@ class SafeRingActivity : ComponentActivity() {
     private lateinit var snooze: Button
     private lateinit var dismiss: Button
     private lateinit var keypad: GridLayout
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

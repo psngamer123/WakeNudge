@@ -13,11 +13,15 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -26,8 +30,10 @@ import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.SensorsOff
 import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -146,6 +152,7 @@ internal fun ShakeMission(config: MissionConfig, onInteraction: () -> Unit, onCo
     val total = config.count.coerceAtLeast(1)
     var shakes by rememberSaveable { mutableIntStateOf(0) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var mechanicalWarning by remember { mutableStateOf(false) }
     val detector = remember(config.difficulty) { ShakeDetector.forDifficulty(config.difficulty) }
     val wobble = remember { Animatable(0f) }
     val liveness = rememberSensorLiveness(active = !finished)
@@ -155,7 +162,9 @@ internal fun ShakeMission(config: MissionConfig, onInteraction: () -> Unit, onCo
         val (x, y, z) = event.values
         // Any real movement shows the user is awake and trying, even if it is too gentle to count yet.
         if (abs(sqrt(x * x + y * y + z * z) - STANDARD_GRAVITY) > MOVEMENT_THRESHOLD_MS2) onInteraction()
-        if (detector.onSample(event.timestamp, x, y, z)) {
+        val counted = detector.onSample(event.timestamp, x, y, z)
+        mechanicalWarning = detector.mechanicalRejected
+        if (counted) {
             shakes++
             onInteraction()
             if (shakes >= total) {
@@ -180,6 +189,7 @@ internal fun ShakeMission(config: MissionConfig, onInteraction: () -> Unit, onCo
     MissionScaffold(verticalArrangement = Arrangement.spacedBy(24.dp)) {
         MissionPrompt(stringResource(R.string.mission_shake_prompt), body = stringResource(R.string.mission_shake_hint))
         CounterRing(shakes.coerceAtMost(total), total, pluralStringResource(R.plurals.mission_shake_caption, total, total), Icons.Filled.Vibration, wobble.value)
+        AntiCheatBanner(visible = mechanicalWarning && !finished, text = stringResource(R.string.mission_anticheat_mechanical))
     }
 }
 
@@ -233,6 +243,7 @@ private fun StepsCounting(availability: StepSensorAvailability, config: MissionC
     val tracker = rememberSaveable(saver = TrackerSaver) { StepCounterTracker() }
     var steps by rememberSaveable { mutableIntStateOf(tracker.steps) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var mechanicalWarning by remember { mutableStateOf(false) }
     val accelerometerPedometer = remember { StepDetector() }
     // A step sensor only speaks while someone walks, so it is judged only while the phone moves.
     val gated = source != StepSource.ACCELEROMETER && availability.hasAccelerometer
@@ -264,6 +275,7 @@ private fun StepsCounting(availability: StepSensorAvailability, config: MissionC
     SensorEventsEffect(Sensor.TYPE_ACCELEROMETER, enabled = source == StepSource.ACCELEROMETER && !finished) { event ->
         liveness.onReading()
         val credited = accelerometerPedometer.onSample(event.timestamp, event.values[0], event.values[1], event.values[2])
+        mechanicalWarning = accelerometerPedometer.mechanicalRejected
         if (credited > 0) update(tracker.add(credited))
     }
     LaunchedEffect(finished) {
@@ -285,6 +297,7 @@ private fun StepsCounting(availability: StepSensorAvailability, config: MissionC
             ),
         )
         CounterRing(steps.coerceAtMost(total), total, pluralStringResource(R.plurals.mission_steps_caption, total, total), Icons.AutoMirrored.Filled.DirectionsWalk)
+        AntiCheatBanner(visible = mechanicalWarning && !finished, text = stringResource(R.string.mission_anticheat_mechanical))
     }
 }
 
@@ -380,6 +393,27 @@ internal fun SquatsMission(config: MissionConfig, onInteraction: () -> Unit, onC
                     style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                 )
+            }
+        }
+        AntiCheatBanner(visible = calibrated && !finished, text = stringResource(R.string.mission_anticheat_squat_depth))
+    }
+}
+
+@Composable
+private fun AntiCheatBanner(visible: Boolean, text: String) {
+    AnimatedVisibility(visible = visible) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
             }
         }
     }

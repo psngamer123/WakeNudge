@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mission_title_math">Математика</string>
+    <string name="mission_title_memory">Память</string>
+    <string name="mission_title_typing">Печать текста</string>
+    <string name="mission_title_qr">QR или штрих-код</string>
+    <string name="mission_title_nfc">NFC-метка</string>
+    <string name="mission_title_shake">Встряска</string>
+    <string name="mission_title_steps">Шаги</string>
+    <string name="mission_title_squats">Приседания</string>
+    <string name="mission_title_puzzle">Головоломка</string>
+    <string name="mission_title_photo">Фото</string>
+
+    <string name="mission_desc_math">Решите примеры на крупной клавиатуре.</string>
+    <string name="mission_desc_memory">Запомните загорающиеся плитки и повторите узор.</string>
+    <string name="mission_desc_typing">Введите показанную фразу без ошибок.</string>
+    <string name="mission_desc_qr">Отсканируйте код, размещённый подальше от кровати.</string>
+    <string name="mission_desc_nfc">Приложите телефон к NFC-метке в другой комнате.</string>
+    <string name="mission_desc_shake">Трясите телефон до заполнения шкалы.</string>
+    <string name="mission_desc_steps">Пройдите нужное число шагов.</string>
+    <string name="mission_desc_squats">Приседайте, удерживая телефон у груди.</string>
+    <string name="mission_desc_puzzle">Сложите пятнашки, найдите числа или проведите узор.</string>
+    <string name="mission_desc_photo">Подойдите к нужному месту и наведите камеру.</string>
+
+    <string name="mission_unsupported_camera">На устройстве нет камеры.</string>
+    <string name="mission_unsupported_nfc">На устройстве нет модуля NFC.</string>
+    <string name="mission_unsupported_motion">На устройстве нет датчика движения.</string>
+    <string name="mission_unsupported_generic">Эта миссия недоступна здесь.</string>
+
+    <string name="mission_step_of">Миссия %1$d из %2$d</string>
+    <string name="mission_preview_label">Пробный запуск</string>
+    <string name="mission_skip">Пропустить</string>
+    <string name="mission_close_preview">Закрыть</string>
+    <string name="mission_all_done">Готово!</string>
+    <string name="mission_chip_done">выполнено</string>
+    <string name="mission_chip_current">идёт</string>
+    <string name="mission_chip_upcoming">далее</string>
+    <string name="mission_not_set_up_title">Не настроено</string>
+    <string name="mission_not_set_up_body">Сначала настройте миссию «%1$s» в редакторе будильника.</string>
+    <string name="mission_counter_description">%1$d из %2$d</string>
+
+    <string name="mission_backup_title">Запасная миссия</string>
+    <string name="mission_backup_why_not_set_up">%1$s не была настроена.</string>
+    <string name="mission_backup_why_broken">Данные %1$s повреждены.</string>
+    <string name="mission_backup_why_camera">Не удалось запустить камеру.</string>
+    <string name="mission_backup_why_dark">Камера ничего не видит даже со вспышкой.</string>
+    <string name="mission_backup_why_sensor">Датчик движения не отвечает.</string>
+    <string name="mission_backup_why_permission">У %1$s нет разрешения.</string>
+    <string name="mission_backup_why_nfc">NFC выключен.</string>
+    <plurals name="mission_backup_steps">
+        <item quantity="one">Выполните %d запасное задание.</item>
+        <item quantity="few">Выполните %d запасных задания.</item>
+        <item quantity="many">Выполните %d запасных заданий.</item>
+        <item quantity="other">Выполните %d запасных заданий.</item>
+    </plurals>
+    <plurals name="mission_backup_instead">
+        <item quantity="one">Сделать %d запасной шаг</item>
+        <item quantity="few">Сделать %d запасных шага</item>
+        <item quantity="many">Сделать %d запасных шагов</item>
+        <item quantity="other">Сделать %d запасных шагов</item>
+    </plurals>
+
+    <string name="mission_allow_access">Разрешить</string>
+    <string name="mission_open_app_settings">Настройки приложения</string>
+    <string name="mission_permission_denied_forever">%1$s\n\nДоступ запрещён. Включите в настройках приложения.</string>
+    <string name="mission_camera_permission_title">Нужен доступ к камере</string>
+    <string name="mission_camera_permission_scan">Камера используется только локально для чтения кода.</string>
+    <string name="mission_camera_permission_photo">Камера сравнивает кадр локально с эталоном.</string>
+    <string name="mission_camera_failed_title">Камера недоступна</string>
+    <string name="mission_camera_failed_body">Закройте другие приложения камеры и попробуйте снова.</string>
+    <string name="mission_torch_on">Включить фонарик</string>
+    <string name="mission_torch_off">Выключить фонарик</string>
+
+    <string name="mission_math_progress">Пример %1$d из %2$d</string>
+    <string name="mission_math_answer_hint">Ответ</string>
+    <string name="mission_math_wrong">Неверно, попробуйте ещё</string>
+    <string name="mission_math_delete">Стереть</string>
+    <string name="mission_math_submit">Ответить</string>
+    <string name="mission_math_example_easy">Например: 7 + 5 или 9 − 4</string>
+    <string name="mission_math_example_medium">Например: 27 + 6 или 7 × 4</string>
+    <string name="mission_math_example_hard">Например: 38 + 47 или 7 × 8 + 23</string>
+
+    <string name="mission_memory_progress">Раунд %1$d из %2$d</string>
+    <string name="mission_memory_watch">Следите за узором</string>
+    <string name="mission_memory_your_turn">Ваш ход: плитка %1$d из %2$d</string>
+    <string name="mission_memory_done">Узор завершён</string>
+    <string name="mission_memory_tile">Плитка %1$d</string>
+    <string name="mission_memory_tile_lit">Горит</string>
+
+    <string name="mission_typing_progress">Фраза %1$d из %2$d</string>
+    <string name="mission_typing_field_label">Введите фразу выше</string>
+    <string name="mission_typing_start">Начните ввод</string>
+    <string name="mission_typing_on_track">Всё верно</string>
+    <string name="mission_typing_mistake">Проверьте символ %1$d</string>
+
+    <string name="mission_scan_prompt">Сканируйте код</string>
+    <string name="mission_scan_target">Ищем: %1$s</string>
+    <string name="mission_scan_target_unknown">Найдите сохранённый код.</string>
+    <string name="mission_scan_progress">Скан %1$d из %2$d</string>
+    <string name="mission_scan_searching">Наведите камеру на код</string>
+    <string name="mission_scan_found">Готово!</string>
+    <string name="mission_scan_wrong">Это другой код. Нужен сохранённый.</string>
+    <string name="mission_setup_qr_title">Сохранить код</string>
+    <string name="mission_setup_qr_prompt">Сканируйте нужный код</string>
+    <string name="mission_setup_qr_hint">Положите код подальше от кровати.</string>
+    <string name="mission_setup_qr_found">Найден: %1$s</string>
+    <string name="mission_setup_qr_found_body">Содержимое: %1$s</string>
+    <string name="mission_setup_use_code">Использовать</string>
+    <string name="mission_setup_scan_another">Другой код</string>
+
+    <string name="mission_nfc_prompt">Приложите NFC-метку</string>
+    <string name="mission_nfc_hint">Прикоснитесь спинкой телефона к метке.</string>
+    <string name="mission_nfc_progress">Касание %1$d из %2$d</string>
+    <string name="mission_nfc_waiting">Ожидание метки…</string>
+    <string name="mission_nfc_found">Метка найдена!</string>
+    <string name="mission_nfc_wrong">Другая метка. Найдите свою.</string>
+    <string name="mission_nfc_missing_title">Нет NFC</string>
+    <string name="mission_nfc_off_title">NFC выключен</string>
+    <string name="mission_nfc_off_body">Включите NFC в шторке или настройках.</string>
+    <string name="mission_nfc_open_settings">Настройки NFC</string>
+    <string name="mission_nfc_locked_title">Не срабатывает?</string>
+    <string name="mission_nfc_locked_body">Разблокируйте экран, если NFC не работает на заблокированном телефоне.</string>
+    <string name="mission_nfc_unlock">Разблокировать</string>
+    <string name="mission_setup_nfc_title">Сохранить NFC-метку</string>
+    <string name="mission_setup_nfc_prompt">Приложите метку</string>
+    <string name="mission_setup_nfc_hint">Разместите метку в другой комнате.</string>
+    <string name="mission_setup_nfc_found">Метка найдена</string>
+    <string name="mission_setup_nfc_found_body">ID %1$s</string>
+    <string name="mission_setup_nfc_use">Использовать</string>
+    <string name="mission_setup_nfc_try_another">Другую метку</string>
+    <string name="mission_setup_nfc_random_title">Неподходящая метка</string>
+    <string name="mission_setup_nfc_random_body">Метка меняет ID при каждом чтении.</string>
+
+    <string name="mission_shake_prompt">Трясите телефон!</string>
+    <string name="mission_shake_hint">Нужны энергичные движения, а не слабые толчки.</string>
+    <plurals name="mission_shake_caption">
+        <item quantity="one">из %1$d встряски</item>
+        <item quantity="few">из %1$d встрясок</item>
+        <item quantity="many">из %1$d встрясок</item>
+        <item quantity="other">из %1$d встрясок</item>
+    </plurals>
+    <plurals name="mission_steps_prompt">
+        <item quantity="one">Пройдите %1$d шаг</item>
+        <item quantity="few">Пройдите %1$d шага</item>
+        <item quantity="many">Пройдите %1$d шагов</item>
+        <item quantity="other">Пройдите %1$d шагов</item>
+    </plurals>
+    <plurals name="mission_steps_caption">
+        <item quantity="one">из %1$d шага</item>
+        <item quantity="few">из %1$d шагов</item>
+        <item quantity="many">из %1$d шагов</item>
+        <item quantity="other">из %1$d шагов</item>
+    </plurals>
+    <plurals name="mission_squats_caption">
+        <item quantity="one">из %1$d приседания</item>
+        <item quantity="few">из %1$d приседаний</item>
+        <item quantity="many">из %1$d приседаний</item>
+        <item quantity="other">из %1$d приседаний</item>
+    </plurals>
+    <string name="mission_steps_source_counter">Подсчёт по встроенному шагомеру.</string>
+    <string name="mission_steps_source_detector">Подсчёт по датчику шагов.</string>
+    <string name="mission_steps_source_motion">Подсчёт по датчику движения. Идите обычным шагом.</string>
+    <string name="mission_steps_permission_title">Разрешите счётчик шагов</string>
+    <string name="mission_steps_permission_rationale">Для шагомера требуется разрешение Физическая активность.</string>
+    <string name="mission_steps_use_motion">Считать по акселерометру</string>
+    <string name="mission_squats_prompt">Присядьте и встаньте</string>
+    <string name="mission_squats_hint">Держите телефон у груди двумя руками.</string>
+    <string name="mission_squats_cue_ready">Приготовьтесь…</string>
+    <string name="mission_squats_cue_down">Вниз</string>
+    <string name="mission_squats_cue_up">Вверх</string>
+    <string name="mission_squats_cue_done">Отлично</string>
+
+    <string name="mission_puzzle_progress">Головоломка %1$d из %2$d</string>
+    <string name="mission_puzzle_sliding_prompt">Соберите плитки по порядку</string>
+    <string name="mission_puzzle_sliding_hint">Сдвигайте плитки в пустую клетку.</string>
+    <string name="mission_puzzle_tile">Плитка %1$d</string>
+    <string name="mission_puzzle_tiles_placed">%1$d из %2$d на месте</string>
+    <string name="mission_puzzle_grid_prompt">Найдите %1$d</string>
+    <string name="mission_puzzle_grid_done">Всё найдено!</string>
+    <string name="mission_puzzle_grid_hint">Нажимайте числа от 1 до %1$d по порядку.</string>
+    <string name="mission_puzzle_grid_progress">Найдено %1$d из %2$d</string>
+    <string name="mission_puzzle_number">Число %1$d</string>
+    <string name="mission_puzzle_pattern_prompt">Повторите узор</string>
+    <string name="mission_puzzle_pattern_hint">Проведите палец через точки от 1 по порядку.</string>
+    <string name="mission_puzzle_pattern_progress">%1$d из %2$d точек</string>
+    <string name="mission_puzzle_pattern_description">Порядок точек: %1$s</string>
+    <string name="mission_puzzle_dot_connected">Соединено</string>
+    <string-array name="mission_dot_names">
+        <item>верх лево</item>
+        <item>верх центр</item>
+        <item>верх право</item>
+        <item>середина лево</item>
+        <item>центр</item>
+        <item>середина право</item>
+        <item>низ лево</item>
+        <item>низ центр</item>
+        <item>низ право</item>
+    </string-array>
+
+    <string name="mission_photo_prompt">Найдите место</string>
+    <string name="mission_photo_hint">Наведите камеру на сохранённый объект с того же ракурса.</string>
+    <string name="mission_photo_progress">Место %1$d из %2$d</string>
+    <string name="mission_photo_searching">Ищем совпадение…</string>
+    <string name="mission_photo_hold">Держите ровно…</string>
+    <string name="mission_photo_matched">Совпало!</string>
+    <string name="mission_photo_percent">%1$d%%</string>
+    <string name="mission_photo_needed">Нужно %1$d%%</string>
+    <string name="mission_photo_meter_description">Совпадение %1$d процентов, нужно %2$d. %3$s</string>
+    <string name="mission_photo_reference_description">Эталонное фото</string>
+    <string name="mission_photo_broken_title">Фото повреждено</string>
+    <string name="mission_photo_broken_body">Переснимите фото в настройках будильника.</string>
+    <string name="mission_setup_photo_title">Сохранить фото</string>
+    <string name="mission_setup_photo_prompt">Наведите на объект</string>
+    <string name="mission_setup_photo_hint">Выберите место вдали от кровати, например раковину или кофеварку.</string>
+    <string name="mission_setup_photo_tip">Держите телефон так же, как утром.</string>
+    <string name="mission_setup_photo_too_plain">Слишком темно или однородно. Включите фонарик или выберите больше деталей.</string>
+    <string name="mission_setup_photo_capture">Сделать фото</string>
+    <string name="mission_setup_photo_review">Использовать фото?</string>
+    <string name="mission_setup_photo_review_hint">Хранится только компактный цифровой слепок локально.</string>
+    <string name="mission_setup_photo_use">Использовать</string>
+    <string name="mission_setup_photo_retake">Переснять</string>
+    <string name="mission_setup_cancel">Отмена</string>
+
+    <string-array name="mission_phrases_easy">
+        <item>good morning sunshine</item>
+        <item>the sun is up today</item>
+        <item>time to start the day</item>
+        <item>coffee smells wonderful</item>
+        <item>a fresh new morning</item>
+        <item>drink a glass of water</item>
+    </string-array>
+    <string-array name="mission_phrases_medium">
+        <item>every morning is a fresh start</item>
+        <item>a glass of water will help you wake</item>
+        <item>today starts with one simple step</item>
+        <item>open the curtains and let light in</item>
+    </string-array>
+    <string-array name="mission_phrases_hard">
+        <item>Good morning! The coffee is brewing and the day has begun.</item>
+        <item>Take three deep breaths, stretch, and step into the light.</item>
+        <item>A journey of a thousand miles begins with one step out of bed.</item>
+    </string-array>
+
+    <string name="mission_title_focus">Фокус-тап</string>
+    <string name="mission_desc_focus">Нажимайте только нужную фигуру; ошибка сбрасывает раунд.</string>
+    <string name="mission_focus_prompt">Нажмите только: %1$s</string>
+    <string name="mission_focus_progress">Раунд %1$d из %2$d</string>
+    <string name="mission_focus_hits">%1$d из %2$d</string>
+    <string name="mission_focus_wrong">Ошибка! Раунд начинается заново.</string>
+    <string name="mission_focus_now">Сейчас: %1$s</string>
+    <string name="mission_focus_its_it">Верно</string>
+    <string name="mission_focus_not_it">Не та</string>
+    <string name="mission_focus_done">Готово</string>
+    <string name="mission_focus_blue_circle">синий круг</string>
+    <string name="mission_focus_blue_square">синий квадрат</string>
+    <string name="mission_focus_blue_triangle">синий треугольник</string>
+    <string name="mission_focus_blue_diamond">синий ромб</string>
+    <string name="mission_focus_orange_circle">оранжевый круг</string>
+    <string name="mission_focus_orange_square">оранжевый квадрат</string>
+    <string name="mission_focus_orange_triangle">оранжевый треугольник</string>
+    <string name="mission_focus_orange_diamond">оранжевый ромб</string>
+
+    <string name="mission_note_qr">Лучший вариант: разместите код в другой комнате.</string>
+    <string name="mission_note_math">Можно решить полусонным.</string>
+    <string name="mission_note_photo">Зависит от освещения.</string>
+    <string name="mission_note_steps">Можно обмануть тряской.</string>
+
+    <string name="mission_title_rhythm">Ритм-подъём</string>
+    <string name="mission_desc_rhythm">Запомните ритм на 4 клавишах и точно повторите его.</string>
+    <string name="mission_rhythm_prompt">Повторите ритм</string>
+    <string name="mission_rhythm_watch">Слушайте и смотрите…</string>
+    <string name="mission_rhythm_your_turn">Ваш ход — %1$d ударов</string>
+    <string name="mission_rhythm_wrong">Сбились с ритма! Смотрите снова.</string>
+    <string name="mission_rhythm_round">Раунд %1$d из %2$d</string>
+    <string name="mission_rhythm_pad_named">Клавиша ритма %1$d</string>
+
+    <string name="mission_anticheat_mechanical">Обнаружено монотонное движение — двигайтесь естественно в разном темпе.</string>
+    <string name="mission_anticheat_dark_lens">Камера закрыта или слишком темно — откройте объектив или включите свет.</string>
+    <string name="mission_anticheat_squat_depth">Нужен полный присед: держите телефон у груди и приседайте плавно.</string>
+</resources>

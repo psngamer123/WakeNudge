@@ -50,12 +50,14 @@ import androidx.navigation.toRoute
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.ui.alarms.AlarmsScreen
 import com.riyadm.wakenudge.ui.backup.BackupScreen
+import com.riyadm.wakenudge.ui.bulb.SmartBulbScreen
 import com.riyadm.wakenudge.ui.clock.WorldClockScreen
 import com.riyadm.wakenudge.ui.edit.AlarmEditScreen
 import com.riyadm.wakenudge.ui.edit.missionSlots
 import com.riyadm.wakenudge.ui.health.HealthBadge
 import com.riyadm.wakenudge.ui.health.HealthBanner
 import com.riyadm.wakenudge.ui.health.HealthScreen
+import com.riyadm.wakenudge.ui.missions.MissionLabScreen
 import com.riyadm.wakenudge.ui.nav.AboutRoute
 import com.riyadm.wakenudge.ui.nav.AlarmEditRoute
 import com.riyadm.wakenudge.ui.nav.AlarmsRoute
@@ -66,9 +68,11 @@ import com.riyadm.wakenudge.ui.nav.DefaultsRoute
 import com.riyadm.wakenudge.ui.nav.ExceptionsRoute
 import com.riyadm.wakenudge.ui.nav.GroupsRoute
 import com.riyadm.wakenudge.ui.nav.HealthRoute
+import com.riyadm.wakenudge.ui.nav.MissionLabRoute
 import com.riyadm.wakenudge.ui.nav.ProtectionRoute
 import com.riyadm.wakenudge.ui.protection.ProtectionScreen
 import com.riyadm.wakenudge.ui.nav.MorningRoute
+import com.riyadm.wakenudge.ui.nav.SmartBulbRoute
 import com.riyadm.wakenudge.ui.sounds.SleepSoundsScreen
 import com.riyadm.wakenudge.ui.sleeptrack.SleepTrackScreen
 import com.riyadm.wakenudge.ui.report.ReportScreen
@@ -114,7 +118,12 @@ private enum class TopLevel(val route: Any, val routeClass: KClass<*>, val label
 fun WakeNudgeRoot(viewModel: MainViewModel) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val s = settings ?: return
-    WakeNudgeTheme(themeMode = s.themeMode, dynamicColor = s.dynamicColor, haptics = s.haptics) {
+    WakeNudgeTheme(
+        themeMode = s.themeMode,
+        dynamicColor = s.dynamicColor,
+        expressiveTheme = s.expressiveTheme,
+        haptics = s.haptics,
+    ) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             if (!s.onboardingDone) {
                 OnboardingScreen(onFinish = viewModel::finishOnboarding)
@@ -200,6 +209,8 @@ private fun AppNavHost(nav: NavHostController) {
                 onOpenGroups = dropUnlessResumed { nav.navigate(GroupsRoute) },
                 healthBadge = { HealthBadge() },
                 healthBanner = { HealthBanner() },
+                onOpenMissionLab = dropUnlessResumed { nav.navigate(MissionLabRoute) },
+                onOpenSmartBulb = dropUnlessResumed { nav.navigate(SmartBulbRoute) },
             )
         }
         composable<WorldClockRoute>(enterTransition = tabEnter, exitTransition = tabExit, popEnterTransition = tabEnter, popExitTransition = tabExit) { WorldClockScreen() }
@@ -211,6 +222,7 @@ private fun AppNavHost(nav: NavHostController) {
                     openSleepTracking = dropUnlessResumed { nav.navigate(SleepTrackRoute) },
                     openSleepSounds = dropUnlessResumed { nav.navigate(SleepSoundsRoute) },
                     openHabits = dropUnlessResumed { nav.navigate(HabitsRoute) },
+                    openSmartBulb = dropUnlessResumed { nav.navigate(SmartBulbRoute) },
                 ),
             )
         }
@@ -250,6 +262,8 @@ private fun AppNavHost(nav: NavHostController) {
                     appearance = dropUnlessResumed { nav.navigate(AppearanceSettingsRoute) },
                     audio = dropUnlessResumed { nav.navigate(AudioSettingsRoute) },
                     timers = dropUnlessResumed { nav.navigate(TimerSettingsRoute) },
+                    missionLab = dropUnlessResumed { nav.navigate(MissionLabRoute) },
+                    smartBulb = dropUnlessResumed { nav.navigate(SmartBulbRoute) },
                 ),
             )
         }
@@ -263,6 +277,8 @@ private fun AppNavHost(nav: NavHostController) {
         composable<AppearanceSettingsRoute> { AppearanceSettingsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<AudioSettingsRoute> { AudioSettingsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<TimerSettingsRoute> { TimerSettingsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
+        composable<MissionLabRoute> { MissionLabScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
+        composable<SmartBulbRoute> { SmartBulbScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
     }
 }
 

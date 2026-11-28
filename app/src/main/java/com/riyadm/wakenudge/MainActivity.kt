@@ -1,5 +1,6 @@
 package com.riyadm.wakenudge
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.riyadm.wakenudge.core.LocaleHelper
 import com.riyadm.wakenudge.core.TimeSource
 import com.riyadm.wakenudge.engine.RingPhase
 import com.riyadm.wakenudge.engine.RingSessionStore
@@ -26,6 +28,10 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var ringStore: RingSessionStore
     @Inject lateinit var notifier: Notifier
     @Inject lateinit var time: TimeSource
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Hold the splash until settings are loaded so the first frame already has the right theme.

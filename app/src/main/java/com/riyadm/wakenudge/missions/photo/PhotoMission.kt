@@ -108,6 +108,7 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
     var torchOn by rememberSaveable { mutableStateOf(false) }
     var torchAvailable by remember { mutableStateOf(false) }
     var cameraFailed by remember { mutableStateOf(false) }
+    var lowContrast by remember { mutableStateOf(false) }
     var cameraProblem by remember { mutableStateOf<FallbackReason?>(null) }
     val hold = remember(threshold) { MatchHold(threshold) }
     val passing = remember { AtomicBoolean(false) }
@@ -156,6 +157,7 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
                         onTorchAvailable = { torchAvailable = it },
                         onUnavailable = { cameraFailed = true },
                         onDark = { cameraProblem = FallbackReason.CAMERA_DARK; cameraFailed = true },
+                        onLowContrast = { lowContrast = it },
                     ) { image ->
                         if (passing.get()) return@CameraAnalysisView
                         val now = SystemClock.elapsedRealtimeNanos()
@@ -221,6 +223,21 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
                                     Text(stringResource(R.string.mission_photo_torch_action), color = MaterialTheme.colorScheme.inversePrimary)
                                 }
                             }
+                        }
+                    }
+                    if (lowContrast && !finished) {
+                        androidx.compose.material3.Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.errorContainer,
+                            modifier = Modifier.align(Alignment.TopCenter).padding(top = 60.dp, start = 16.dp, end = 16.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.mission_anticheat_dark_lens),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            )
                         }
                     }
                     MatchMeter(

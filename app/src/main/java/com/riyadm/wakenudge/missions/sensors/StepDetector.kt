@@ -22,6 +22,10 @@ class StepDetector(private val cadence: CadenceGuard = CadenceGuard(STEP_MIN_VAR
     private var lastPeakNs = -1L
     private var streak = 0
 
+    @Volatile
+    var mechanicalRejected: Boolean = false
+        private set
+
     /** Feeds one accelerometer sample; returns how many steps it newly confirms (usually 0 or 1, 3 at the start of a walk). */
     fun onSample(timestampNs: Long, x: Float, y: Float, z: Float): Int {
         val magnitude = sqrt(x * x + y * y + z * z)
@@ -65,7 +69,11 @@ class StepDetector(private val cadence: CadenceGuard = CadenceGuard(STEP_MIN_VAR
         peakAverage = if (peakAverage == 0f) height else peakAverage * 0.8f + height * 0.2f
         streak = if (sincePeak <= MAX_INTERVAL_S) streak + 1 else 1
         // A cadence no walker keeps (a phone on a machine) stops counting.
-        if (cadence.isMechanical(exactNs)) return 0
+        if (cadence.isMechanical(exactNs)) {
+            mechanicalRejected = true
+            return 0
+        }
+        mechanicalRejected = false
         return when {
             streak == WARMUP_STEPS -> WARMUP_STEPS
             streak > WARMUP_STEPS -> 1

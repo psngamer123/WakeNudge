@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">严格程度</string>
+    <string name="level_easy">简单</string>
+    <string name="level_normal">普通</string>
+    <string name="level_hard">困难</string>
+    <string name="level_no_mercy">绝不手软</string>
+    <string name="level_custom">自定义</string>
+    <string name="level_easy_desc">滑动停止，允许贪睡。</string>
+    <string name="level_normal_desc">完成任务关闭，最多贪睡 3 次，持续响铃。</string>
+    <string name="level_hard_desc">禁止贪睡，响后清醒复检，重启自动续响。</string>
+    <string name="level_no_mercy_desc">困难加强版：两次复检及最严格限制。</string>
+    <string name="level_custom_desc">已在「更多选项」中自定义细节。</string>
+    <string name="level_status_done">已全面保护</string>
+    <plurals name="level_status_left">
+        <item quantity="other">还差 %d 步完成防逃避保护</item>
+    </plurals>
+    <string name="level_status_open">打开设置</string>
+    <string name="level_no_mercy_title">启用「绝不手软」？</string>
+    <string name="level_no_mercy_body">禁止贪睡、最大音量、两次清醒复检，且响铃前 12 小时内锁定编辑。</string>
+    <string name="level_no_mercy_confirm">启用绝不手软</string>
+    <string name="level_moved_normal">已切为普通：带任务的闹钟至少为普通难度。</string>
+    <string name="level_moved_easy">已切为简单：已无任务。</string>
+    <string name="level_needs_mission">%1$s 必须包含至少一项任务。</string>
+    <string name="level_easy_removes">简单模式不含任务，已暂存此闹钟的任务。</string>
+
+    <string name="edit_mission_row">任务</string>
+    <string name="edit_mission_none">无：滑动停止</string>
+    <string name="edit_mission_mixed">混合任务，每天轮换</string>
+    <string name="edit_mission_rotating">%1$s，每天轮换</string>
+    <string name="edit_more_options">更多选项</string>
+    <string name="edit_more_options_hint">音量、贪睡、停止方式、重启恢复、复检与规则</string>
+
+    <string name="opt_phone_volume">使用系统闹钟音量</string>
+    <string name="opt_phone_volume_hint">按手机当前闹钟音量响铃。</string>
+    <string name="opt_how_loud">响铃音量</string>
+    <string name="opt_how_loud_hint">响铃期间自动设定音量，结束后恢复。</string>
+    <string name="opt_fade_in">音量渐强</string>
+    <string name="opt_louder">未操作时继续加大音量</string>
+    <string name="opt_louder_hint">40 秒未操作将叠加高强度提示音。</string>
+    <string name="opt_calm_progress">仅任务进度可降低音量</string>
+    <string name="opt_calm_progress_hint">音量升级后仅轻触屏幕不足以平息。</string>
+    <string name="opt_floor">音量保护底线</string>
+    <string name="opt_floor_hint">响铃时调低音量会被自动拉回。</string>
+    <string name="opt_loudest">手机允许的最大音量</string>
+    <string name="opt_speaker">强制使用手机扬声器</string>
+    <string name="opt_speaker_hint">忽略蓝牙音箱和无线耳机。</string>
+
+    <string name="cat_stopping">停止方式</string>
+    <string name="opt_keep_ringing">持续响铃直到完成任务</string>
+    <string name="opt_keep_ringing_hint">无任务时持续响铃直到手动关闭或贪睡。</string>
+    <string name="opt_stop_after">最长响铃时间</string>
+    <string name="opt_hold">长按关闭时长</string>
+    <string name="opt_way_out">无任务紧急退出</string>
+    <string name="opt_way_out_hint">用于无法完成任务的紧急早晨，将记录在历史中。</string>
+    <string name="opt_way_out_hold">长按 10 秒</string>
+    <string name="opt_way_out_tasks">多道任务</string>
+    <string name="opt_way_out_none">无</string>
+    <string name="opt_way_out_after">响铃多久后开放</string>
+    <string name="opt_way_out_now">立即</string>
+    <string name="opt_way_out_count">任务数量</string>
+    <string name="opt_fallback">手机无法执行任务时</string>
+    <plurals name="opt_fallback_value">
+        <item quantity="other">改做 %d 项替代任务</item>
+    </plurals>
+    <string name="opt_fallback_hint">自动替换为简单任务，绝不直接跳过。</string>
+    <string name="opt_backup">意外停止后自动重响</string>
+    <string name="opt_backup_hint">若中途被停止，稍后更大声重响。</string>
+    <string name="opt_backup_after">间隔多久</string>
+    <string name="opt_backup_times">重响次数</string>
+
+    <string name="cat_leaving">防逃避规则</string>
+    <string name="opt_return">离开闹钟界面时自动拉回</string>
+    <string name="opt_return_off">关闭</string>
+    <string name="opt_return_alert">通知提醒</string>
+    <string name="opt_return_force">强制拉回</string>
+    <string name="opt_return_hint_off">允许切换界面，但铃声继续。</string>
+    <string name="opt_return_hint_alert">切出后每 20 秒提醒一次。</string>
+    <string name="opt_return_hint_force">切出 1 秒后自动跳回闹钟界面。</string>
+    <string name="opt_volume_keys">音量键功能</string>
+    <string name="opt_mute">任务期间短暂静音</string>
+    <plurals name="opt_mute_times">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <string name="opt_mute_off">从不</string>
+    <string name="opt_mute_length">每次静音时长</string>
+    <string name="opt_restart">重启后自动续响窗口</string>
+    <string name="opt_restart_hint">响铃时重启手机将在开机后满音量续响。</string>
+    <string name="opt_restart_times">允许重启恢复次数</string>
+    <string name="opt_lock">响铃前禁止修改</string>
+    <string name="opt_lock_hint">防止临响前关闭或更改闹钟。</string>
+    <string name="opt_lock_mission">用本闹钟任务提前解锁</string>
+    <string name="opt_lock_mission_hint">替代速算题提前解锁编辑。</string>
+
+    <string name="cat_light">语音与光线</string>
+    <string name="opt_say_time">语音播报时间</string>
+    <string name="opt_glow">响铃前屏幕日出渐亮</string>
+    <string name="opt_bright">响铃时屏幕最高亮度</string>
+
+    <string name="cat_still_up">清醒复检</string>
+    <string name="opt_check">检查是否真正清醒</string>
+    <string name="opt_check_after">关闭多久后询问</string>
+    <string name="opt_check_hint">关闭闹钟几分钟后复检，未回应则重新响铃。</string>
+    <string name="opt_check_proof">需要证明清醒</string>
+    <string name="opt_check_proof_hint">完成一轮专注点击或行走 30 步。</string>
+
+    <string name="levels_card_title">新功能：为每个闹钟选择严格程度</string>
+    <string name="levels_card_body">编辑闹钟并选择简单、普通、困难或绝不手软。</string>
+    <string name="levels_card_dismiss">知道了</string>
+    <string name="alarms_ready">就绪</string>
+    <string name="alarms_problem">需检查：%1$s</string>
+
+    <string name="opt_torch">忽略闹钟时闪烁手电筒</string>
+    <string name="opt_torch_hint">音量升级后每秒闪烁一次。</string>
+    <string name="opt_torch_none">此设备无闪光灯。</string>
+    <string name="settings_no_timed">我无法进行限时或体力任务</string>
+    <string name="settings_no_timed_hint">隐藏需要计时或移动手机的任务，备用任务改用算术或打字。</string>
+    <string name="mission_photo_torch_hint">暂未匹配，打开灯光或手电筒可能有帮助。</string>
+    <string name="mission_photo_torch_action">打开手电筒</string>
+
+    <string name="morning_how_title">起床表现</string>
+    <string name="morning_how_today">今天早晨</string>
+    <string name="morning_how_week">过去 7 天</string>
+    <string name="morning_how_clean">干净利落：未使用备用任务、紧急退出、暂停、重启或静音。</string>
+    <string name="morning_how_local">仅在本地统计，不会上传任何信息。</string>
+    <plurals name="morning_how_rings">
+        <item quantity="other">%d 个闹钟</item>
+    </plurals>
+    <plurals name="morning_how_backup_mission">
+        <item quantity="other">使用备用任务 %d 次</item>
+    </plurals>
+    <plurals name="morning_how_way_out">
+        <item quantity="other">使用紧急退出 %d 次</item>
+    </plurals>
+    <plurals name="morning_how_missed">
+        <item quantity="other">错过 %d 次</item>
+    </plurals>
+    <plurals name="morning_how_pauses">
+        <item quantity="other">%d 次紧急暂停</item>
+    </plurals>
+    <plurals name="morning_how_resumes">
+        <item quantity="other">%d 次重启后恢复</item>
+    </plurals>
+    <plurals name="morning_how_pull_backs">
+        <item quantity="other">拉回闹钟界面 %d 次</item>
+    </plurals>
+    <plurals name="morning_how_mutes">
+        <item quantity="other">任务期间静音 %d 次</item>
+    </plurals>
+    <string name="morning_badge_backup_mission">备用任务</string>
+    <plurals name="morning_badge_pauses">
+        <item quantity="other">%d 次暂停</item>
+    </plurals>
+    <plurals name="morning_badge_resumes">
+        <item quantity="other">%d 次重启</item>
+    </plurals>
+    <plurals name="morning_badge_pull_backs">
+        <item quantity="other">拉回 %d 次</item>
+    </plurals>
+    <plurals name="morning_badge_mutes">
+        <item quantity="other">%d 次静音</item>
+    </plurals>
+
+    <string name="defaults_vibration_owned">普通及以上难度默认始终开启。</string>
+</resources>

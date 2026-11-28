@@ -76,12 +76,13 @@ object BackupSanitizer {
     private const val MAX_PARAM_KEY = 32
     private const val MAX_CALENDARS = 64
     private val EPOCH_DAYS = 0L..LocalDate.of(2200, 12, 31).toEpochDay()
+    private val HEX_COLOR_REGEX = Regex("^#[0-9A-F]{6}$")
 
     /** Upper bounds that stop absurd counts without restricting anything a person would choose. */
     private val MAX_MISSION_COUNT = mapOf(
         MissionType.MATH to 20, MissionType.MEMORY to 20, MissionType.TYPING to 10, MissionType.QR_BARCODE to 5,
         MissionType.NFC to 5, MissionType.SHAKE to 500, MissionType.STEPS to 1_000, MissionType.SQUATS to 200,
-        MissionType.PUZZLE to 10, MissionType.PHOTO to 5, MissionType.FOCUS_TAP to 10,
+        MissionType.PUZZLE to 10, MissionType.PHOTO to 5, MissionType.FOCUS_TAP to 10, MissionType.RHYTHM to 10,
     )
 
     fun sanitize(file: BackupFile): Sanitized {
@@ -372,7 +373,39 @@ object BackupSanitizer {
                 // A running stopwatch is a moment in time, not configuration.
                 stopwatch = StopwatchState(),
                 emergencyStopHoldSeconds = int(s.emergencyStopHoldSeconds, 1..10),
+                languageTag = languageTag(s.languageTag),
+                smartBulb = smartBulb(s.smartBulb),
             ).withoutUpdateState() // Installation state (see AppSettings.withUpdateStateOf); a file must not dictate it.
+        }
+
+        private fun languageTag(tag: String): String {
+            val cleaned = tag.trim().lowercase(Locale.ROOT)
+            return if (cleaned in setOf("", "en", "es", "fr", "it", "ru", "zh")) cleaned else {
+                clamped++
+                ""
+            }
+        }
+
+        private fun smartBulb(b: com.riyadm.wakenudge.domain.model.SmartBulbSettings): com.riyadm.wakenudge.domain.model.SmartBulbSettings {
+            val url = text(b.webhookUrl.trim(), MAX_URI)
+            val token = text(b.authToken.trim(), 512)
+            return b.copy(
+                webhookUrl = url,
+                authToken = token,
+                brightnessPercent = int(b.brightnessPercent, 1..100),
+                sunriseHex = hexColor(b.sunriseHex, com.riyadm.wakenudge.domain.model.SmartBulbSettings.DEFAULT_SUNRISE_HEX),
+                ringHex = hexColor(b.ringHex, com.riyadm.wakenudge.domain.model.SmartBulbSettings.DEFAULT_RING_HEX),
+                drowsyHex = hexColor(b.drowsyHex, com.riyadm.wakenudge.domain.model.SmartBulbSettings.DEFAULT_DROWSY_HEX),
+                awakeHex = hexColor(b.awakeHex, com.riyadm.wakenudge.domain.model.SmartBulbSettings.DEFAULT_AWAKE_HEX),
+            )
+        }
+
+        private fun hexColor(value: String, fallback: String): String {
+            val trimmed = value.trim().uppercase(Locale.ROOT)
+            return if (HEX_COLOR_REGEX.matches(trimmed)) trimmed else {
+                clamped++
+                fallback
+            }
         }
 
         private fun bedtime(b: BedtimeSettings): BedtimeSettings {

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_title">Protezione</string>
+    <string name="protection_settings_row">Protezione</string>
+    <string name="protection_settings_hint">Impedisci di uscire, chiudere forzatamente o disinstallare da assonnato</string>
+    <string name="protection_intro">Ogni passaggio blocca una via d\'uscita dalle sveglie severe.</string>
+    <string name="protection_status_full">Completamente protetto</string>
+    <plurals name="protection_status_left">
+        <item quantity="one">Manca %d passaggio per bloccare l\'uscita</item>
+        <item quantity="other">Mancano %d passaggi per bloccare l\'uscita</item>
+    </plurals>
+    <string name="protection_done">Fatto</string>
+    <string name="protection_locked">Dopo una prova</string>
+
+    <string name="protection_overlay_title">1. Riporta WakeNudge in primo piano</string>
+    <string name="protection_overlay_body">Consenti «Mostra sopra altre app» per WakeNudge.</string>
+    <string name="protection_overlay_open">Apri impostazione</string>
+    <string name="protection_overlay_blocked">Se l\'interruttore è bloccato: tocca OK poi Avanti.</string>
+    <string name="protection_overlay_next">Avanti</string>
+    <string name="protection_restricted_body">In Info app tocca i tre puntini e Consenti impostazioni con restrizioni.</string>
+    <string name="protection_overlay_again">Torna all\'impostazione</string>
+    <string name="protection_overlay_again_body">Attiva di nuovo «Mostra sopra altre app».</string>
+
+    <string name="protection_battery_title">2. Batteria: senza restrizioni</string>
+    <string name="protection_battery_body">Evita che Android sospenda WakeNudge di notte.</string>
+    <string name="protection_notifications_title">3. Notifiche attive</string>
+    <string name="protection_notifications_body">Accende lo schermo quando il telefono è bloccato.</string>
+    <string name="protection_full_screen_title">4. Sveglia a schermo intero</string>
+    <string name="protection_full_screen_body">Mostra la sveglia sopra la schermata di blocco.</string>
+    <string name="protection_fix">Correggi</string>
+
+    <string name="protection_rehearsal_title">5. Prova ora</string>
+    <string name="protection_rehearsal_body">Suona una sveglia reale tra 5 secondi con le sue missioni per verificare prima di bloccare tutto.</string>
+    <string name="protection_rehearsal_none">Imposta prima una sveglia con missione.</string>
+    <string name="protection_rehearsal_try">Prova ora</string>
+    <string name="protection_rehearsal_done">Provata</string>
+    <string name="protection_rehearsal_armed">Suonerà tra pochi secondi.</string>
+    <string name="protection_rehearsal_failed">Impossibile avviare la prova.</string>
+
+    <string name="protection_admin_title">6. Blocca arresto forzato e disinstallazione</string>
+    <string name="protection_admin_body">Attiva l\'amministrazione dispositivo. Non impedisce lo spegnimento fisico del telefono.</string>
+    <string name="protection_admin_locked">Completa prima una prova (passaggio 5).</string>
+    <string name="protection_admin_restricted">Usa «Consenti impostazioni con restrizioni» nelle Info app.</string>
+    <string name="protection_admin_turn_on">Attiva</string>
+    <string name="protection_admin_turn_off">Disattiva</string>
+    <string name="protection_admin_on">Attivo: chiusura forzata e disinstallazione bloccate.</string>
+    <string name="protection_admin_off">Disattivo</string>
+    <string name="protection_admin_wait">Termina la sveglia attiva prima di disattivare.</string>
+    <string name="protection_admin_system_route">Disattivabile in Impostazioni, Sicurezza, App amministrazione dispositivo.</string>
+    <string name="protection_admin_turned_off">Amministrazione dispositivo disattivata.</string>
+    <string name="protection_admin_refused">Android ha impedito la disattivazione. Usa le Impostazioni di sistema.</string>
+    <string name="protection_admin_explanation">WakeNudge non usa poteri invasivi: impedisce solo chiusura forzata o disinstallazione.</string>
+    <string name="protection_admin_description">Impedisce chiusura forzata o disinstallazione mentre sei assonnato.</string>
+    <string name="protection_admin_disable_warning">Le sveglie potranno essere fermate o disinstallate.</string>
+
+    <string name="protection_limits_title">Cosa non viene bloccato</string>
+    <string name="protection_limits_power">Lo spegnimento fisico non è bloccato. Al riavvio la sveglia riprende al massimo volume senza rinvio.</string>
+    <string name="protection_limits_other">Un telefono spento non può suonare. Modalità provvisoria, batteria scarica o Silenzio totale la bloccano.</string>
+    <string name="protection_open_from_editor">Configura protezione</string>
+
+    <string name="ao_way_out_none_hint">Sotto la mia responsabilità. Emergenza e riserva restano disponibili.</string>
+    <string name="ao_way_out_none_locked">Richiede prima una prova di questa sveglia.</string>
+    <string name="ao_way_out_none_title">Rimuovere l\'uscita d\'emergenza?</string>
+    <plurals name="ao_way_out_none_body">
+        <item quantity="one">Senza uscita, solo il riavvio (%d volta max) o la modalità provvisoria la ferma.</item>
+        <item quantity="other">Senza uscita, solo il riavvio (%d volte max) o la modalità provvisoria la ferma.</item>
+    </plurals>
+    <string name="ao_way_out_none_confirm">Rimuovi</string>
+
+    <string name="preflight_title">Salvata. Prima che suoni:</string>
+    <string name="preflight_permission_camera">Fotocamera non autorizzata per la missione %1$s.</string>
+    <string name="preflight_permission_activity">Attività fisica non autorizzata; i passi useranno l\'accelerometro.</string>
+    <string name="preflight_nfc_off">NFC disattivato per la missione NFC.</string>
+    <string name="preflight_not_set_up">La missione %1$s non è configurata.</string>
+    <string name="preflight_no_hardware">Sensore mancante per %1$s; verrà usata una riserva.</string>
+    <string name="preflight_motion_screen_reader">Screen reader attivo. %1$s richiede di muovere il telefono.</string>
+    <string name="preflight_allow">Consenti</string>
+    <string name="preflight_open_nfc">Impostazioni NFC</string>
+    <string name="preflight_rehearse">Questa sveglia non è mai stata provata. Provala ora.</string>
+    <string name="preflight_ok">OK</string>
+
+    <string name="health_title_device_admin">Admin dispositivo</string>
+    <string name="health_detail_device_admin_on">Attivo: chiusura forzata e disinstallazione bloccate.</string>
+</resources>

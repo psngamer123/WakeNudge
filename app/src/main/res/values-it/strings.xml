@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_ring">Sveglie attive</string>
+    <string name="channel_ring_desc">La sveglia a schermo intero che ti fa alzare.</string>
+    <string name="channel_upcoming">Sveglie imminenti</string>
+    <string name="channel_upcoming_desc">Avviso anticipato con opzione rapida per saltare.</string>
+    <string name="channel_snoozed">Sveglie rinviate</string>
+    <string name="channel_snoozed_desc">Mostra quando la sveglia suonerà di nuovo.</string>
+    <string name="channel_missed">Sveglie perse</string>
+    <string name="channel_missed_desc">Segnala le sveglie rimaste senza risposta.</string>
+    <string name="channel_wake_check">Controlli risveglio</string>
+    <string name="channel_wake_check_desc">Chiede conferma che sei davvero sveglio.</string>
+    <string name="channel_timer_running">Timer attivi</string>
+    <string name="channel_timer_running_desc">Conto alla rovescia in corso.</string>
+    <string name="channel_timer_done">Timer terminati</string>
+    <string name="channel_timer_done_desc">Mostrato al termine di un timer.</string>
+    <string name="channel_bedtime">Promemoria sonno</string>
+    <string name="channel_bedtime_desc">Un avviso per prepararti a dormire.</string>
+
+    <string name="notif_alarm_default_title">Sveglia</string>
+    <string name="timer_default_name">Timer</string>
+    <string name="notif_timer_done_text">Tempo scaduto</string>
+    <string name="notif_sunrise_text">L\'alba sta iniziando…</string>
+    <string name="notif_snoozed_title">%1$s · rinviata</string>
+    <string name="notif_snoozed_text">Suonerà di nuovo alle %1$s</string>
+    <string name="notif_missed_title">Sveglia persa</string>
+    <string name="notif_missed_text">%1$s (%2$s) senza risposta.</string>
+    <string name="notif_missed_text_unlabeled">La tua sveglia delle %1$s non ha ricevuto risposta.</string>
+    <string name="notif_upcoming_title">Sveglia alle %1$s</string>
+    <string name="notif_wake_check_title">Sei ancora sveglio?</string>
+    <string name="notif_wake_check_text">Conferma ora, altrimenti %1$s suona di nuovo.</string>
+    <string name="notif_wake_check_text_unlabeled">Tocca «Sono sveglio», altrimenti la sveglia risuona.</string>
+    <string name="notif_timer_paused">In pausa · mancano %1$s</string>
+    <string name="notif_bedtime_title">Ora di dormire</string>
+    <string name="notif_bedtime_text">Orario per dormire: %1$s.</string>
+    <string name="notif_bedtime_text_with_alarm">A letto alle %1$s — prossima sveglia alle %2$s.</string>
+    <string name="notif_low_battery_title">Carica il telefono prima di dormire</string>
+    <string name="notif_low_battery_text">Batteria al %1$d%% e non in carica. Collegalo per la sveglia delle %2$s.</string>
+
+    <string name="action_snooze">Rinvia</string>
+    <string name="action_dismiss">Ferma</string>
+    <string name="action_solve_to_dismiss">Risolvi per fermare</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_add_minute">+1:00</string>
+    <string name="action_wake_now">Svegliami ora</string>
+    <string name="action_skip_next">Salta questa</string>
+    <string name="action_im_awake">Sono sveglio</string>
+    <string name="action_cancel_check">Annulla controllo</string>
+    <string name="action_pause">Pausa</string>
+    <string name="action_resume">Riprendi</string>
+    <string name="action_start">Avvia</string>
+    <string name="cd_add_minute">Aggiungi 1 minuto</string>
+    <string name="action_reset">Reimposta</string>
+
+    <string name="tts_announce_time">Sono le %1$s.</string>
+    <string name="tts_announce_label">%1$s.</string>
+    <string name="tts_announce_default">È ora di alzarsi.</string>
+
+    <string name="tone_sunrise">Alba</string>
+    <string name="tone_ember">Bracia</string>
+    <string name="tone_chime">Carillon del mattino</string>
+    <string name="tone_kalimba">Kalimba</string>
+    <string name="tone_bell">Campanile</string>
+    <string name="tone_marimba">Marimba</string>
+    <string name="tone_pulse">Impulso</string>
+    <string name="tone_radar">Radar</string>
+    <string name="tone_digital">Bip digitali</string>
+    <string name="tone_classic">Campana classica</string>
+    <string name="tone_beacon">Faro</string>
+    <string name="tone_siren">Sirena</string>
+    <string name="tone_intensify">Livello intenso</string>
+    <string name="tone_backup">Sveglia di riserva</string>
+</resources>

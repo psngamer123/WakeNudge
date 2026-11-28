@@ -30,14 +30,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.BeachAccess
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.FolderSpecial
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -47,6 +53,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -68,8 +75,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -98,6 +107,8 @@ fun AlarmsScreen(
     modifier: Modifier = Modifier,
     healthBadge: @Composable () -> Unit = {},
     healthBanner: @Composable () -> Unit = {},
+    onOpenMissionLab: () -> Unit = {},
+    onOpenSmartBulb: () -> Unit = {},
     viewModel: AlarmsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -213,6 +224,18 @@ fun AlarmsScreen(
                     readiness = readiness,
                     onResume = { viewModel.setVacation(false) },
                     onStartVacation = { viewModel.setVacation(true, null) },
+                )
+            }
+            item(key = "quick-alarms") {
+                QuickAlarmsRow(
+                    onQuickAlarm = { mins ->
+                        viewModel.createQuickAlarm(
+                            minutes = mins,
+                            label = resources.getString(R.string.quick_alarms_label_default, mins),
+                        )
+                    },
+                    onOpenMissionLab = onOpenMissionLab,
+                    onOpenSmartBulb = onOpenSmartBulb,
                 )
             }
             if (!state.settings.levelsCardSeen && state.items.isNotEmpty()) {
@@ -464,6 +487,89 @@ private fun EmptyAlarms(filtered: Boolean) {
             style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp, start = 24.dp, end = 24.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun QuickAlarmsRow(
+    onQuickAlarm: (Int) -> Unit,
+    onOpenMissionLab: () -> Unit,
+    onOpenSmartBulb: () -> Unit,
+) {
+    var showCustom by remember { mutableStateOf(false) }
+    var customInput by remember { mutableStateOf("20") }
+    val presets = remember { listOf(5, 10, 15, 30, 45, 60) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.Outlined.Bolt, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                Text(stringResource(R.string.quick_alarms_title), style = MaterialTheme.typography.titleSmall)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                AssistChip(
+                    onClick = onOpenMissionLab,
+                    label = { Text(stringResource(R.string.mission_lab_open)) },
+                    leadingIcon = { Icon(Icons.Outlined.Science, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                    modifier = Modifier.testTag("alarms_mission_lab_chip"),
+                )
+                AssistChip(
+                    onClick = onOpenSmartBulb,
+                    label = { Text(stringResource(R.string.morning_opt_smart_bulb)) },
+                    leadingIcon = { Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                    modifier = Modifier.testTag("alarms_smart_bulb_chip"),
+                )
+            }
+        }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(presets, key = { it }) { mins ->
+                AssistChip(
+                    onClick = { onQuickAlarm(mins) },
+                    label = { Text(stringResource(R.string.quick_alarms_minutes_chip, mins)) },
+                    modifier = Modifier.testTag("quick_alarm_$mins"),
+                )
+            }
+            item(key = "custom") {
+                AssistChip(
+                    onClick = { showCustom = true },
+                    label = { Text(stringResource(R.string.quick_alarms_custom)) },
+                    modifier = Modifier.testTag("quick_alarm_custom"),
+                )
+            }
+        }
+    }
+    if (showCustom) {
+        val parsed = customInput.trim().toIntOrNull()?.takeIf { it in 1..720 }
+        AlertDialog(
+            onDismissRequest = { showCustom = false },
+            title = { Text(stringResource(R.string.quick_alarms_custom_title)) },
+            text = {
+                OutlinedTextField(
+                    value = customInput,
+                    onValueChange = { s -> customInput = s.filter { it.isDigit() }.take(3) },
+                    label = { Text(stringResource(R.string.quick_alarms_minutes_hint)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("quick_alarm_custom_input"),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        parsed?.let { onQuickAlarm(it) }
+                        showCustom = false
+                    },
+                    enabled = parsed != null,
+                    modifier = Modifier.testTag("quick_alarm_custom_confirm"),
+                ) { Text(stringResource(R.string.action_ok)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCustom = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }

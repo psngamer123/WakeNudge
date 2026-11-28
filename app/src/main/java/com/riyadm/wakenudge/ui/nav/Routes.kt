@@ -40,3 +40,5 @@ data class AlarmEditRoute(
 @Serializable data object AudioSettingsRoute
 @Serializable data object TimerSettingsRoute
 @Serializable data object ProtectionRoute
+@Serializable data object MissionLabRoute
+@Serializable data object SmartBulbRoute

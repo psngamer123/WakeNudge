@@ -173,7 +173,22 @@ fun RingScreen(
         label = "breathe",
     )
 
+    val haloScale by pulse.animateFloat(
+        1.0f, 1.24f,
+        infiniteRepeatable(tween(if (session.intensified) 480 else 1800, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "haloScale",
+    )
+
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(top, bottom)))) {
+        Box(
+            Modifier
+                .align(Alignment.Center)
+                .size(420.dp)
+                .scale(if (reduceMotion) 1f else haloScale)
+                .rotate(if (reduceMotion) 0f else -spin * 0.6f)
+                .clip(PolygonShape(Blobs.Flower))
+                .background((if (session.intensified) scheme.error else scheme.tertiary).copy(alpha = 0.08f + 0.07f * glow)),
+        )
         Box(
             Modifier
                 .align(Alignment.Center)
@@ -181,7 +196,7 @@ fun RingScreen(
                 .scale(if (reduceMotion) 1f else breathe)
                 .rotate(if (reduceMotion) 0f else spin)
                 .clip(PolygonShape(Blobs.Sunny))
-                .background((if (session.intensified) scheme.error else scheme.primary).copy(alpha = 0.10f + 0.08f * glow)),
+                .background((if (session.intensified) scheme.error else scheme.primary).copy(alpha = 0.12f + 0.08f * glow)),
         )
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val wide = maxWidth > maxHeight && maxWidth > 600.dp

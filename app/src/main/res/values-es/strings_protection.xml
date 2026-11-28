@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_title">Protección</string>
+    <string name="protection_settings_row">Protección</string>
+    <string name="protection_settings_hint">Evita salir, forzar el cierre o desinstalar una alarma medio dormido</string>
+    <string name="protection_intro">Cada paso cierra una salida de una alarma estricta. Hazlos en orden; puedes salir y volver, y cada paso muestra el estado real en Android.</string>
+    <string name="protection_status_full">Totalmente protegido</string>
+    <plurals name="protection_status_left">
+        <item quantity="one">Falta %d paso para evitar que salgas de la alarma</item>
+        <item quantity="other">Faltan %d pasos para evitar que salgas de la alarma</item>
+    </plurals>
+    <string name="protection_done">Listo</string>
+    <string name="protection_locked">Tras un ensayo</string>
+
+    <string name="protection_overlay_title">1. Permitir que WakeNudge vuelva al frente</string>
+    <string name="protection_overlay_body">Activa \"Mostrar sobre otras aplicaciones\" para WakeNudge. Así, si sales de una alarma mientras suena, su pantalla volverá automáticamente.</string>
+    <string name="protection_overlay_open">Abrir ajuste</string>
+    <string name="protection_overlay_blocked">Si el interruptor aparece desactivado o restringido: Android bloquea esto para apps fuera de tienda. Pulsa Aceptar y luego Siguiente.</string>
+    <string name="protection_overlay_next">Siguiente</string>
+    <string name="protection_restricted_body">En Información de la app, toca los tres puntos arriba a la derecha, luego Permitir ajustes restringidos y confirma con tu huella o PIN. Después vuelve aquí.</string>
+    <string name="protection_overlay_again">Volver al ajuste</string>
+    <string name="protection_overlay_again_body">Activa \"Mostrar sobre otras aplicaciones\" de nuevo. Esta vez debería funcionar.</string>
+
+    <string name="protection_battery_title">2. Batería: sin restricciones</string>
+    <string name="protection_battery_body">Para que Android no suspenda WakeNudge durante la noche.</string>
+    <string name="protection_notifications_title">3. Notificaciones activadas</string>
+    <string name="protection_notifications_body">La notificación de alarma es la que enciende la pantalla cuando el teléfono está bloqueado.</string>
+    <string name="protection_full_screen_title">4. Alarma a pantalla completa</string>
+    <string name="protection_full_screen_body">Permite que la alarma aparezca sobre la pantalla de bloqueo.</string>
+    <string name="protection_fix">Corregir</string>
+
+    <string name="protection_rehearsal_title">5. Pruébalo ahora</string>
+    <string name="protection_rehearsal_body">Suena una alarma real en 5 segundos con sus misiones, para comprobar que puedes completarla antes de activar bloqueos estrictos. Sin posponer y se detiene a los 10 minutos.</string>
+    <string name="protection_rehearsal_none">Crea primero una alarma con una misión.</string>
+    <string name="protection_rehearsal_try">Probar ahora</string>
+    <string name="protection_rehearsal_done">Ensayado</string>
+    <string name="protection_rehearsal_armed">Sonará en unos segundos. Puedes bloquear la pantalla.</string>
+    <string name="protection_rehearsal_failed">Android impidió programar el ensayo. Revisa Salud de alarmas.</string>
+
+    <string name="protection_admin_title">6. Bloquear detención forzosa y desinstalación</string>
+    <string name="protection_admin_body">Activa administración del dispositivo para WakeNudge. Mientras esté activa, Android bloqueará el cierre forzoso y la desinstalación. No impide apagar el teléfono. Puedes desactivarlo aquí cuando no suene ninguna alarma o en Ajustes, Seguridad.</string>
+    <string name="protection_admin_locked">Completa primero un ensayo (paso 5) para confirmar que puedes resolver la alarma.</string>
+    <string name="protection_admin_restricted">Si Android indica ajuste restringido, usa \"Permitir ajustes restringidos\" en Información de la app como en el paso 1.</string>
+    <string name="protection_admin_turn_on">Activar</string>
+    <string name="protection_admin_turn_off">Desactivar</string>
+    <string name="protection_admin_on">Activo: detención forzosa y desinstalación bloqueadas.</string>
+    <string name="protection_admin_off">Desactivado</string>
+    <string name="protection_admin_wait">Hay una alarma sonando o pospuesta. Termínala primero o desactívalo en Ajustes, Seguridad, Aplicaciones de administración.</string>
+    <string name="protection_admin_system_route">Siempre puedes desactivarlo en Ajustes, Seguridad, Aplicaciones de administración del dispositivo.</string>
+    <string name="protection_admin_turned_off">Administración desactivada. Ya puedes forzar cierre o desinstalar.</string>
+    <string name="protection_admin_refused">Android no permitió desactivarlo. Usa Ajustes, Seguridad, Aplicaciones de administración.</string>
+    <string name="protection_admin_explanation">WakeNudge no solicita permisos invasivos: no puede borrar, bloquear ni vigilar tu teléfono. Solo impide forzar cierre o desinstalar medio dormido.</string>
+    <string name="protection_admin_description">Evita forzar el cierre o desinstalar la alarma medio dormido.</string>
+    <string name="protection_admin_disable_warning">Las alarmas volverán a poder detenerse o desinstalarse.</string>
+
+    <string name="protection_limits_title">Qué no bloquea esto</string>
+    <string name="protection_limits_power">El apagado físico no está bloqueado. Mantener el botón de encendido, el menú de apagado o el asistente puede apagar o reiniciar el teléfono. Al encenderse, la alarma vuelve a sonar al máximo volumen y sin posponer.</string>
+    <string name="protection_limits_other">Un teléfono apagado no puede sonar. El modo seguro, restablecimiento de fábrica, depuración USB o batería agotada también lo detienen. Las llamadas de emergencia siempre funcionan.</string>
+    <string name="protection_open_from_editor">Configurar protección</string>
+
+    <string name="ao_way_out_none_hint">Si me quedo atascado es bajo mi responsabilidad. Emergencia y la misión de respaldo permanecen.</string>
+    <string name="ao_way_out_none_locked">Requiere completar primero un ensayo de esta alarma en Protección.</string>
+    <string name="ao_way_out_none_title">¿Quitar la salida de emergencia?</string>
+    <plurals name="ao_way_out_none_body">
+        <item quantity="one">Si pierdes tu código o algo falla, solo podrás detenerla reiniciando el teléfono hasta %d vez o en Modo seguro. Las llamadas de emergencia siguen funcionando.</item>
+        <item quantity="other">Si pierdes tu código o algo falla, solo podrás detenerla reiniciando el teléfono hasta %d veces o en Modo seguro. Las llamadas de emergencia siguen funcionando.</item>
+    </plurals>
+    <string name="ao_way_out_none_confirm">Quitar salida</string>
+
+    <string name="preflight_title">Guardado. Antes de que suene:</string>
+    <string name="preflight_permission_camera">La cámara no tiene permiso, así que la misión %1$s no podrá ejecutarse.</string>
+    <string name="preflight_permission_activity">Actividad física sin permiso; los pasos usarán el sensor de movimiento.</string>
+    <string name="preflight_nfc_off">NFC está apagado; la misión NFC no podrá leer la etiqueta.</string>
+    <string name="preflight_not_set_up">La misión %1$s aún no está configurada.</string>
+    <string name="preflight_no_hardware">Este teléfono no tiene sensor para %1$s. Se usará una misión de respaldo.</string>
+    <string name="preflight_motion_screen_reader">El lector de pantalla está activo. %1$s requiere mover el teléfono.</string>
+    <string name="preflight_allow">Permitir</string>
+    <string name="preflight_open_nfc">Abrir ajustes NFC</string>
+    <string name="preflight_rehearse">Esta alarma nunca se ha ensayado. Pruébala ahora: sonará en 5 segundos.</string>
+    <string name="preflight_ok">Aceptar</string>
+
+    <string name="health_title_device_admin">Administrador del dispositivo</string>
+    <string name="health_detail_device_admin_on">Activo: Android impide forzar el cierre o desinstalar WakeNudge.</string>
+</resources>

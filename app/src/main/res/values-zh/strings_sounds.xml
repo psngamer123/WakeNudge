@@ -1,0 +1,36 @@
+<resources>
+    <string name="sounds_intro">打造宁静夜晚。最多选择三种音效并调节各自音量。</string>
+    <string name="sounds_added">已在混音中</string>
+    <string name="sounds_not_added">未加入混音</string>
+    <string name="sounds_white">白噪音</string>
+    <string name="sounds_pink">粉红噪音</string>
+    <string name="sounds_brown">布朗噪音</string>
+    <string name="sounds_rain">雨声</string>
+    <string name="sounds_ocean">海浪</string>
+    <string name="sounds_wind">微风</string>
+    <string name="sounds_stream">溪流</string>
+    <string name="sounds_fan">风扇声</string>
+    <string name="sounds_fire">篝火噼啪</string>
+    <string name="sounds_volume">%1$s 音量</string>
+    <string name="sounds_add_file">添加音频文件</string>
+    <string name="sounds_replace_file">更换音频文件</string>
+    <string name="sounds_file">您的音频文件</string>
+    <string name="sounds_file_volume">音频文件音量</string>
+    <string name="sounds_remove_file">移除音频文件</string>
+    <string name="sounds_timer">睡眠定时：%1$d 分钟</string>
+    <string name="sounds_next_alarm">直到下一个闹钟</string>
+    <string name="sounds_remaining">剩余 %1$d 分钟</string>
+    <string name="sounds_stop">停止助眠音</string>
+    <string name="sounds_play">播放混音</string>
+    <string name="sounds_error">无法播放，请检查音频文件或输出设备。</string>
+    <string name="sounds_footer">最后 30 秒自动渐弱，闹钟响铃或断开耳机时自动停止。</string>
+    <string name="sounds_music">轻音乐</string>
+    <string name="tone_music_piano">破晓琴键</string>
+    <string name="tone_music_lofi">清晨律动</string>
+    <string name="tone_music_marimba">林间舞曲</string>
+    <string name="tone_music_synth">明亮地平线</string>
+    <string name="tone_music_guitar">初光弦音</string>
+    <string name="tone_music_choir">晨间微风</string>
+    <string name="tone_music_brass">晴空号角</string>
+    <string name="tone_music_box">小小星座</string>
+</resources>

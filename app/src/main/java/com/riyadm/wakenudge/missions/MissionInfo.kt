@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Keyboard
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Psychology
@@ -45,6 +46,7 @@ object MissionInfo {
         MissionType.PUZZLE -> R.string.mission_title_puzzle
         MissionType.PHOTO -> R.string.mission_title_photo
         MissionType.FOCUS_TAP -> R.string.mission_title_focus
+        MissionType.RHYTHM -> R.string.mission_title_rhythm
     }
 
     @StringRes
@@ -60,6 +62,7 @@ object MissionInfo {
         MissionType.PUZZLE -> R.string.mission_desc_puzzle
         MissionType.PHOTO -> R.string.mission_desc_photo
         MissionType.FOCUS_TAP -> R.string.mission_desc_focus
+        MissionType.RHYTHM -> R.string.mission_desc_rhythm
     }
 
     fun icon(type: MissionType): ImageVector = when (type) {
@@ -74,6 +77,7 @@ object MissionInfo {
         MissionType.PUZZLE -> Icons.Filled.Extension
         MissionType.PHOTO -> Icons.Filled.PhotoCamera
         MissionType.FOCUS_TAP -> Icons.Filled.TouchApp
+        MissionType.RHYTHM -> Icons.Filled.MusicNote
     }
 
     /**
@@ -88,7 +92,7 @@ object MissionInfo {
 
     /** Whether the phone has the hardware the mission needs; unsupported missions should not be offered or enforced. */
     fun isSupported(context: Context, type: MissionType): Boolean = when (type) {
-        MissionType.MATH, MissionType.MEMORY, MissionType.TYPING, MissionType.PUZZLE, MissionType.FOCUS_TAP -> true
+        MissionType.MATH, MissionType.MEMORY, MissionType.TYPING, MissionType.PUZZLE, MissionType.FOCUS_TAP, MissionType.RHYTHM -> true
         MissionType.QR_BARCODE, MissionType.PHOTO -> context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
         MissionType.NFC -> NfcAdapter.getDefaultAdapter(context) != null
         MissionType.SHAKE, MissionType.SQUATS -> context.hasSensor(Sensor.TYPE_ACCELEROMETER)
@@ -101,7 +105,7 @@ object MissionInfo {
      * so it comes first; the ones that wear off or can be faked come last, each with a note saying so ([noteRes]).
      */
     val pickerOrder: List<MissionType> = listOf(
-        MissionType.QR_BARCODE, MissionType.NFC, MissionType.FOCUS_TAP, MissionType.MEMORY, MissionType.PUZZLE, MissionType.TYPING,
+        MissionType.QR_BARCODE, MissionType.NFC, MissionType.FOCUS_TAP, MissionType.RHYTHM, MissionType.MEMORY, MissionType.PUZZLE, MissionType.TYPING,
         MissionType.MATH, MissionType.PHOTO, MissionType.STEPS, MissionType.SQUATS, MissionType.SHAKE,
     )
 
@@ -109,7 +113,7 @@ object MissionInfo {
     val PHYSICAL: Set<MissionType> = setOf(MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS)
 
     /** Missions that are a race against time when played on sight: shapes that come and go, a sequence that flashes. */
-    val TIMED: Set<MissionType> = setOf(MissionType.FOCUS_TAP, MissionType.MEMORY)
+    val TIMED: Set<MissionType> = setOf(MissionType.FOCUS_TAP, MissionType.MEMORY, MissionType.RHYTHM)
 
     /** What the picker offers, with "I can't do timed or physical missions" ([noTimed]) on or off. */
     fun pickable(noTimed: Boolean): List<MissionType> =

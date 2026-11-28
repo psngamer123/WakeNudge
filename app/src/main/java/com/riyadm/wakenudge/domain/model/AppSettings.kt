@@ -7,6 +7,38 @@ import kotlinx.serialization.Serializable
 enum class ThemeMode { SYSTEM, LIGHT, DARK, AMOLED }
 
 @Serializable
+enum class ExpressiveTheme {
+    DEFAULT,
+    SUNRISE_CORAL,
+    AURORA_VIOLET,
+    OCEAN_TEAL,
+    FOREST_EMERALD,
+    CRIMSON_EMBER,
+}
+
+@Serializable
+data class SmartBulbSettings(
+    val enabled: Boolean = false,
+    /** HTTPS webhook endpoint (Home Assistant, IFTTT, Tuya/Cosy Life bridge). */
+    val webhookUrl: String = "",
+    /** Optional Bearer token sent in the Authorization header when non-blank. */
+    val authToken: String = "",
+    val brightnessPercent: Int = 85,
+    val sunriseHex: String = "#FF9E44",
+    val ringHex: String = "#FF3B30",
+    val drowsyHex: String = "#A855F7",
+    val awakeHex: String = "#34D399",
+) {
+    companion object {
+        const val DEFAULT_BRIGHTNESS = 85
+        const val DEFAULT_SUNRISE_HEX = "#FF9E44"
+        const val DEFAULT_RING_HEX = "#FF3B30"
+        const val DEFAULT_DROWSY_HEX = "#A855F7"
+        const val DEFAULT_AWAKE_HEX = "#34D399"
+    }
+}
+
+@Serializable
 enum class TimeFormat { SYSTEM, H12, H24 }
 
 @Serializable
@@ -89,7 +121,10 @@ data class StopwatchState(
 data class AppSettings(
     val onboardingDone: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val expressiveTheme: ExpressiveTheme = ExpressiveTheme.DEFAULT,
     val dynamicColor: Boolean = true,
+    val languageTag: String = "",
+    val smartBulb: SmartBulbSettings = SmartBulbSettings(),
     val haptics: Boolean = true,
     val timeFormat: TimeFormat = TimeFormat.SYSTEM,
     val weekStart: WeekStart = WeekStart.SYSTEM,

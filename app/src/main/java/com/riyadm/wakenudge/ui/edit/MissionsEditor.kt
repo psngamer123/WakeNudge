@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -308,21 +310,51 @@ private fun setupSummary(mission: MissionConfig): String = when (mission.type) {
     else -> ""
 }
 
+private enum class PickerCategory(val labelRes: Int) {
+    ALL(R.string.mission_cat_all),
+    BRAIN(R.string.mission_cat_brain),
+    BODY(R.string.mission_cat_body),
+    CAMERA(R.string.mission_cat_camera),
+}
+
+private fun MissionType.pickerCategory(): PickerCategory = when (this) {
+    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS -> PickerCategory.BODY
+    MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> PickerCategory.CAMERA
+    else -> PickerCategory.BRAIN
+}
+
 @Composable
 private fun MissionPicker(onPick: (MissionType) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     // "I can't do timed or physical missions" leaves those out here; alarms that have them keep them.
     val noTimed by com.riyadm.wakenudge.missions.ui.MissionAccessibility.noTimedMissions.collectAsState()
+    var selectedCategory by remember { mutableStateOf(PickerCategory.ALL) }
+    val allMissions = remember(noTimed) { MissionInfo.pickable(noTimed) }
+    val filtered = remember(allMissions, selectedCategory) {
+        if (selectedCategory == PickerCategory.ALL) allMissions
+        else allMissions.filter { it.pickerCategory() == selectedCategory }
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         LazyColumn(Modifier.navigationBarsPadding(), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text(stringResource(R.string.edit_missions_pick_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)) }
-            items(MissionInfo.pickable(noTimed), key = { it.name }) { type ->
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(PickerCategory.entries, key = { it.name }) { category ->
+                        FilterChip(
+                            selected = selectedCategory == category,
+                            onClick = { selectedCategory = category },
+                            label = { Text(stringResource(category.labelRes)) },
+                        )
+                    }
+                }
+            }
+            items(filtered, key = { it.name }) { type ->
                 val supported = MissionInfo.isSupported(context, type)
                 Surface(
                     onClick = { if (supported) onPick(type) },
                     enabled = supported,
                     shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().animateItem(),
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(48.dp).clip(PolygonShape(Blobs.Flower)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
@@ -361,6 +393,7 @@ private fun countRange(type: MissionType) = when (type) {
     MissionType.SQUATS -> CountRange(3, 30, 1)
     MissionType.PUZZLE, MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> CountRange(1, 3, 1)
     MissionType.FOCUS_TAP -> CountRange(1, 5, 1)
+    MissionType.RHYTHM -> CountRange(1, 6, 1)
 }
 
 private fun countLabel(type: MissionType) = when (type) {
@@ -371,6 +404,7 @@ private fun countLabel(type: MissionType) = when (type) {
     MissionType.STEPS -> R.string.edit_missions_count_steps
     MissionType.SQUATS -> R.string.edit_missions_count_squats
     MissionType.FOCUS_TAP -> R.string.edit_missions_count_rounds
+    MissionType.RHYTHM -> R.string.edit_missions_count_rhythm
     else -> R.string.edit_missions_count_times
 }
 

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wakereport_avg_wake_time">平均起床时间</string>
+    <string name="wakereport_avg_time_to_wake">平均清醒耗时</string>
+    <string name="wakereport_no_mornings">本周暂无起床记录。</string>
+    <string name="wakereport_no_mornings_week">本周未记录任何起床数据。</string>
+    <plurals name="wakereport_mornings_count">
+        <item quantity="other">%1$d 个早晨</item>
+    </plurals>
+    <string name="wakereport_view_daily">查看每日报告</string>
+    <string name="wakereport_average_line">均值</string>
+    <string name="wakereport_chart_title">起床时刻</string>
+    <string name="wakereport_chart_day_wake">%1$s：%2$s 起床，耗时 %3$s</string>
+    <string name="wakereport_chart_day_no_wake">%1$s：未起床</string>
+    <string name="wakereport_chart_day_empty">%1$s：无闹钟</string>
+    <string name="wakereport_chart_day_ringing">%1$s：仍在响铃</string>
+    <string name="wakereport_daily_title">%1$s</string>
+    <string name="wakereport_daily_no_rings">当天没有闹钟响铃。</string>
+    <string name="wakereport_daily_wake_summary">%1$s 起床 · 距离首次响铃 %2$s</string>
+    <string name="wakereport_daily_no_wake_summary">当天未起床。</string>
+    <string name="wakereport_ring_first">首次响铃 %1$s</string>
+    <string name="wakereport_ring_took">耗时 %1$s</string>
+    <string name="wakereport_ring_still">仍在响铃</string>
+    <string name="wakereport_ring_missions">任务完成 %1$d / %2$d</string>
+    <string name="wakereport_ring_missions_none">无任务</string>
+    <string name="wakereport_ring_backup_mission">使用了备用任务</string>
+    <string name="wakereport_ring_backup_fired">触发了备用闹钟</string>
+    <string name="wakereport_way_out">使用了紧急退出</string>
+    <string name="wakereport_check_passed">通过清醒复检</string>
+    <string name="wakereport_check_failed">清醒复检未通过</string>
+    <string name="wakereport_check_pending">等待清醒复检</string>
+    <string name="wakereport_check_cancelled">清醒复检已取消</string>
+    <string name="wakereport_check_none">无清醒复检</string>
+    <string name="wakereport_close">关闭</string>
+    <string name="wakereport_today">今天</string>
+    <string name="wakereport_clear_history">清除历史</string>
+</resources>

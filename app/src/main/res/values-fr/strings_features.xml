@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_expressive_title">Palette Expressive 3</string>
+    <string name="theme_preset_default">Sauge classique</string>
+    <string name="theme_preset_sunrise">Corail levant</string>
+    <string name="theme_preset_aurora">Violet aurore</string>
+    <string name="theme_preset_ocean">Sarcelle océan</string>
+    <string name="theme_preset_emerald">Émeraude forêt</string>
+    <string name="theme_preset_crimson">Braise cramoisie</string>
+
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_hint">Choisissez la langue de l\'application immédiatement sans modifier votre téléphone.</string>
+    <string name="lang_system">Système</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <string name="quick_alarms_title">Alarmes rapides</string>
+    <string name="quick_alarms_minutes_chip">+%1$d min</string>
+    <string name="quick_alarms_custom">Perso</string>
+    <string name="quick_alarms_custom_title">Alarme rapide dans…</string>
+    <string name="quick_alarms_minutes_hint">Minutes (1–720)</string>
+    <string name="quick_alarms_label_default">Alarme rapide (%1$d min)</string>
+    <string name="quick_alarms_created">Alarme rapide réglée pour %1$s</string>
+
+    <string name="mission_cat_all">Toutes</string>
+    <string name="mission_cat_brain">Cerveau</string>
+    <string name="mission_cat_body">Corps</string>
+    <string name="mission_cat_camera">Pièce &amp; Caméra</string>
+    <string name="mission_lab_title">Labo des missions</string>
+    <string name="mission_lab_subtitle">Testez et entraînez chaque mission de réveil avant de compter dessus le matin.</string>
+    <string name="mission_lab_open">Tester missions</string>
+    <string name="mission_lab_try">S\'entraîner</string>
+    <string name="edit_missions_count_rhythm">Manches</string>
+
+    <string name="protection_antisabotage_title">Matrice de défense anti-triche</string>
+    <string name="protection_antisabotage_body">• Verrou d\'édition bloque les modifications de dernière minute.\n• Volume plancher rétablit le son s\'il est baissé.\n• Silence temporaire met l\'audio en pause uniquement pendant que vous progressez.\n• Reprise après redémarrage relance l\'alarme interrompue.\n• Admin appareil empêche l\'arrêt forcé et la désinstallation.</string>
+    <string name="protection_power_off_honest">Limite matérielle : pour des raisons de sécurité, Android n\'autorise aucune application à bloquer le bouton d\'alimentation physique. En cas de redémarrage pendant la sonnerie, WakeNudge reprend automatiquement au volume maximal sans rappel.</string>
+
+    <string name="morning_motivation_title">Bilan matinal</string>
+    <string name="morning_motivation_streak">Élan actif : série de %1$d jours ! Votre habitude de réveil se consolide.</string>
+    <string name="morning_motivation_fresh">Nouveau matin devant vous. Terminez la mission du jour pour lancer une nouvelle série.</string>
+    <string name="morning_motivation_comeback">Chaque matin est un nouveau départ. Réduisez les rappels et améliorez votre vitesse.</string>
+    <string name="morning_optimizer_title">Optimiseur d\'alarme</string>
+    <string name="morning_opt_snooze_tip">Moyenne de %.1f rappels. Activez le rappel décroissant ou une mission avant rappel.</string>
+    <string name="morning_opt_backup_tip">Une mission de secours s\'est déclenchée récemment. Ouvrez le Labo pour tester capteurs et caméra.</string>
+    <string name="morning_opt_wayout_tip">Sortie d\'urgence utilisée cette semaine. Essayez une difficulté adaptée ou Éveil rythmique.</string>
+    <string name="morning_opt_clean_tip">Performance nette ! Vos missions, volume et vitesse de réveil sont bien équilibrés.</string>
+    <string name="morning_opt_sleep_sounds">Sons sommeil</string>
+    <string name="morning_opt_smart_bulb">Ampoule connectée</string>
+
+    <string name="bulb_title">Pont ampoule connectée</string>
+    <string name="bulb_settings_summary">Automatisation lumineuse HTTPS Cosy Life / Tuya / Home Assistant</string>
+    <string name="bulb_enable">Activer l\'éclairage automatique</string>
+    <string name="bulb_enable_hint">Déclenche votre ampoule à l\'aube, la sonnerie, l\'alerte somnolence et la fin du réveil.</string>
+    <string name="bulb_simulator_title">Simulateur d\'ampoule en direct</string>
+    <string name="bulb_phase_off">Éteinte</string>
+    <string name="bulb_phase_sunrise">Aube</string>
+    <string name="bulb_phase_ringing">Sonnerie</string>
+    <string name="bulb_phase_drowsy">Alerte somnolence</string>
+    <string name="bulb_phase_awake">Réveillé</string>
+    <string name="bulb_webhook_url">URL webhook HTTPS</string>
+    <string name="bulb_webhook_hint">https://home.example/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Jeton Bearer (optionnel)</string>
+    <string name="bulb_auth_hint">Secret Authorization Bearer optionnel</string>
+    <string name="bulb_brightness">Luminosité cible : %1$d%%</string>
+    <string name="bulb_colors_title">Couleurs par phase</string>
+    <string name="bulb_test_webhook">Tester le webhook</string>
+    <string name="bulb_testing">Envoi…</string>
+    <string name="bulb_status_idle">Prêt à simuler ou envoyer du JSON HTTPS POST.</string>
+    <string name="bulb_status_ok">Webhook livré (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">Saisissez une URL HTTPS pour envoyer des commandes réelles (simulateur hors ligne OK).</string>
+    <string name="bulb_status_https_only">Seules les URL sécurisées https:// sont autorisées.</string>
+    <string name="bulb_status_error">Échec de l\'envoi : %1$s</string>
+    <string name="bulb_cosy_life_guide">Note pont : les ampoules Wi-Fi (Cosy Life / Tuya) utilisent des webhooks cloud ou locaux. Pointez cette URL HTTPS vers Home Assistant, IFTTT ou un relais TLS local ; WakeNudge envoie event, power, colorHex et brightness en JSON.</string>
+</resources>

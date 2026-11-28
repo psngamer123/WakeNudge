@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_title">Защита</string>
+    <string name="protection_settings_row">Защита</string>
+    <string name="protection_settings_hint">Запретите себе закрывать, останавливать или удалять будильник полусонным</string>
+    <string name="protection_intro">Каждый шаг закрывает один из способов обойти строгий будильник.</string>
+    <string name="protection_status_full">Полная защита</string>
+    <plurals name="protection_status_left">
+        <item quantity="one">Остался %d шаг для полной защиты</item>
+        <item quantity="few">Осталось %d шага для полной защиты</item>
+        <item quantity="many">Осталось %d шагов для полной защиты</item>
+        <item quantity="other">Осталось %d шагов для полной защиты</item>
+    </plurals>
+    <string name="protection_done">Готово</string>
+    <string name="protection_locked">После репетиции</string>
+
+    <string name="protection_overlay_title">1. Возврат на передний план</string>
+    <string name="protection_overlay_body">Разрешите WakeNudge «Поверх других окон».</string>
+    <string name="protection_overlay_open">Открыть настройку</string>
+    <string name="protection_overlay_blocked">Если переключатель заблокирован: нажмите ОК и Далее.</string>
+    <string name="protection_overlay_next">Далее</string>
+    <string name="protection_restricted_body">В сведениях о приложении нажмите три точки и «Разрешить ограниченные настройки».</string>
+    <string name="protection_overlay_again">Назад к настройке</string>
+    <string name="protection_overlay_again_body">Снова включите «Поверх других окон».</string>
+
+    <string name="protection_battery_title">2. Батарея: без ограничений</string>
+    <string name="protection_battery_body">Чтобы Android не усыплял WakeNudge ночью.</string>
+    <string name="protection_notifications_title">3. Уведомления включены</string>
+    <string name="protection_notifications_body">Включает экран при заблокированном телефоне.</string>
+    <string name="protection_full_screen_title">4. Полноэкранный будильник</string>
+    <string name="protection_full_screen_body">Открывает будильник поверх экрана блокировки.</string>
+    <string name="protection_fix">Исправить</string>
+
+    <string name="protection_rehearsal_title">5. Проверить сейчас</string>
+    <string name="protection_rehearsal_body">Реальный звонок через 5 секунд с миссиями, чтобы убедиться перед включением блокировок.</string>
+    <string name="protection_rehearsal_none">Сначала создайте будильник с миссией.</string>
+    <string name="protection_rehearsal_try">Проверить</string>
+    <string name="protection_rehearsal_done">Проверено</string>
+    <string name="protection_rehearsal_armed">Зазвонит через несколько секунд.</string>
+    <string name="protection_rehearsal_failed">Не удалось запланировать репетицию.</string>
+
+    <string name="protection_admin_title">6. Запрет остановки и удаления</string>
+    <string name="protection_admin_body">Включает администратор устройства. Не блокирует выключение питания телефона.</string>
+    <string name="protection_admin_locked">Сначала пройдите репетицию (шаг 5).</string>
+    <string name="protection_admin_restricted">Используйте «Разрешить ограниченные настройки» в данных приложения.</string>
+    <string name="protection_admin_turn_on">Включить</string>
+    <string name="protection_admin_turn_off">Выключить</string>
+    <string name="protection_admin_on">Вкл.: принудительная остановка и удаление заблокированы.</string>
+    <string name="protection_admin_off">Выкл.</string>
+    <string name="protection_admin_wait">Завершите активный будильник перед отключением.</string>
+    <string name="protection_admin_system_route">Отключается в Настройки, Безопасность, Администраторы устройства.</string>
+    <string name="protection_admin_turned_off">Администратор устройства выключен.</string>
+    <string name="protection_admin_refused">Android не позволил отключить. Используйте системные настройки.</string>
+    <string name="protection_admin_explanation">WakeNudge не использует опасных прав: только запрет остановки и удаления.</string>
+    <string name="protection_admin_description">Запрещает закрывать или удалять будильник полусонным.</string>
+    <string name="protection_admin_disable_warning">Будильники снова можно будет остановить или удалить.</string>
+
+    <string name="protection_limits_title">Что нельзя заблокировать</string>
+    <string name="protection_limits_power">Выключение питания не блокируется. После перезапуска будильник зазвонит снова на полной громкости без отсрочки.</string>
+    <string name="protection_limits_other">Выключенный телефон не звонит. Безопасный режим, разрядка и полная тишина также обходят защиту.</string>
+    <string name="protection_open_from_editor">Настроить защиту</string>
+
+    <string name="ao_way_out_none_hint">На мою ответственность. Экстренная пауза и запасная миссия остаются.</string>
+    <string name="ao_way_out_none_locked">Сначала нужна репетиция этого будильника.</string>
+    <string name="ao_way_out_none_title">Убрать экстренный выход?</string>
+    <plurals name="ao_way_out_none_body">
+        <item quantity="one">Без выхода остановить будильник можно только перезагрузкой (до %d раза) или в безопасном режиме.</item>
+        <item quantity="few">Без выхода остановить будильник можно только перезагрузкой (до %d раз) или в безопасном режиме.</item>
+        <item quantity="many">Без выхода остановить будильник можно только перезагрузкой (до %d раз) или в безопасном режиме.</item>
+        <item quantity="other">Без выхода остановить будильник можно только перезагрузкой (до %d раз) или в безопасном режиме.</item>
+    </plurals>
+    <string name="ao_way_out_none_confirm">Убрать</string>
+
+    <string name="preflight_title">Сохранено. Перед звонком:</string>
+    <string name="preflight_permission_camera">Нет доступа к камере для миссии %1$s.</string>
+    <string name="preflight_permission_activity">Нет доступа к физической активности; шаги считаются по датчику движения.</string>
+    <string name="preflight_nfc_off">NFC выключен для миссии NFC.</string>
+    <string name="preflight_not_set_up">Миссия %1$s ещё не настроена.</string>
+    <string name="preflight_no_hardware">Нет датчика для %1$s; сработает запасная миссия.</string>
+    <string name="preflight_motion_screen_reader">Включён экранный диктор. %1$s требует движения телефона.</string>
+    <string name="preflight_allow">Разрешить</string>
+    <string name="preflight_open_nfc">Настройки NFC</string>
+    <string name="preflight_rehearse">Будильник ещё не проверялся. Протестируйте сейчас.</string>
+    <string name="preflight_ok">ОК</string>
+
+    <string name="health_title_device_admin">Администратор устройства</string>
+    <string name="health_detail_device_admin_on">Вкл.: остановка и удаление заблокированы.</string>
+</resources>

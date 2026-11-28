@@ -1,0 +1,36 @@
+<resources>
+    <string name="sounds_intro">Создайте спокойный вечер. Выберите до трёх звуков.</string>
+    <string name="sounds_added">В миксе</string>
+    <string name="sounds_not_added">Не в миксе</string>
+    <string name="sounds_white">Белый шум</string>
+    <string name="sounds_pink">Розовый шум</string>
+    <string name="sounds_brown">Коричневый шум</string>
+    <string name="sounds_rain">Дождь</string>
+    <string name="sounds_ocean">Океанские волны</string>
+    <string name="sounds_wind">Ветер</string>
+    <string name="sounds_stream">Ручей</string>
+    <string name="sounds_fan">Вентилятор</string>
+    <string name="sounds_fire">Треск костра</string>
+    <string name="sounds_volume">Громкость: %1$s</string>
+    <string name="sounds_add_file">Добавить аудиофайл</string>
+    <string name="sounds_replace_file">Заменить файл</string>
+    <string name="sounds_file">Ваш аудиофайл</string>
+    <string name="sounds_file_volume">Громкость файла</string>
+    <string name="sounds_remove_file">Удалить файл</string>
+    <string name="sounds_timer">Таймер сна: %1$d мин</string>
+    <string name="sounds_next_alarm">До следующего будильника</string>
+    <string name="sounds_remaining">Осталось %1$d мин</string>
+    <string name="sounds_stop">Остановить</string>
+    <string name="sounds_play">Включить микс</string>
+    <string name="sounds_error">Ошибка воспроизведения. Проверьте файл и звук.</string>
+    <string name="sounds_footer">Затухает в последние 30 секунд и останавливается при будильнике.</string>
+    <string name="sounds_music">Музыка</string>
+    <string name="tone_music_piano">Клавиши рассвета</string>
+    <string name="tone_music_lofi">Мягкий ритм</string>
+    <string name="tone_music_marimba">Лесной танец</string>
+    <string name="tone_music_synth">Ясный горизонт</string>
+    <string name="tone_music_guitar">Утренние струны</string>
+    <string name="tone_music_choir">Утренний воздух</string>
+    <string name="tone_music_brass">Открытое небо</string>
+    <string name="tone_music_box">Малое созвездие</string>
+</resources>

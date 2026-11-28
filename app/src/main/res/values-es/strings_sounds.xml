@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sounds_intro">Prepara una noche tranquila. Elige hasta tres sonidos y ajusta su nivel.</string>
+    <string name="sounds_added">En tu mezcla</string>
+    <string name="sounds_not_added">Fuera de la mezcla</string>
+    <string name="sounds_white">Ruido blanco</string>
+    <string name="sounds_pink">Ruido rosa</string>
+    <string name="sounds_brown">Ruido marrón</string>
+    <string name="sounds_rain">Lluvia</string>
+    <string name="sounds_ocean">Olas del mar</string>
+    <string name="sounds_wind">Viento</string>
+    <string name="sounds_stream">Arroyo</string>
+    <string name="sounds_fan">Ventilador</string>
+    <string name="sounds_fire">Fuego crepitante</string>
+    <string name="sounds_volume">Volumen de %1$s</string>
+    <string name="sounds_add_file">Añadir archivo de audio</string>
+    <string name="sounds_replace_file">Cambiar archivo de audio</string>
+    <string name="sounds_file">Tu archivo de audio</string>
+    <string name="sounds_file_volume">Volumen del archivo</string>
+    <string name="sounds_remove_file">Quitar archivo</string>
+    <string name="sounds_timer">Temporizador: %1$d min</string>
+    <string name="sounds_next_alarm">Hasta la próxima alarma</string>
+    <string name="sounds_remaining">Quedan %1$d min</string>
+    <string name="sounds_stop">Detener sonidos</string>
+    <string name="sounds_play">Reproducir mezcla</string>
+    <string name="sounds_error">No se pudo reproducir. Revisa tu archivo y salida de audio.</string>
+    <string name="sounds_footer">Se atenúa en los últimos 30 segundos y se detiene al sonar una alarma.</string>
+    <string name="sounds_music">Música</string>
+    <string name="tone_music_piano">Teclas del alba</string>
+    <string name="tone_music_lofi">Ritmo suave</string>
+    <string name="tone_music_marimba">Danza del bosque</string>
+    <string name="tone_music_synth">Horizonte claro</string>
+    <string name="tone_music_guitar">Cuerdas de primera luz</string>
+    <string name="tone_music_choir">Aire matinal</string>
+    <string name="tone_music_brass">Cielo abierto</string>
+    <string name="tone_music_box">Pequeña constelación</string>
+</resources>

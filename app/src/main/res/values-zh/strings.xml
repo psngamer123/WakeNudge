@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_ring">响铃闹钟</string>
+    <string name="channel_ring_desc">用于唤醒您的全屏闹钟。</string>
+    <string name="channel_upcoming">即将响铃</string>
+    <string name="channel_upcoming_desc">响铃前提示并可快速跳过本次。</string>
+    <string name="channel_snoozed">已贪睡闹钟</string>
+    <string name="channel_snoozed_desc">显示闹钟再次响铃的时间。</string>
+    <string name="channel_missed">错过的闹钟</string>
+    <string name="channel_missed_desc">提示未响应或关机期间错过的闹钟。</string>
+    <string name="channel_wake_check">清醒复检</string>
+    <string name="channel_wake_check_desc">关闭闹钟后确认您已真正起床。</string>
+    <string name="channel_timer_running">运行中的计时器</string>
+    <string name="channel_timer_running_desc">计时器实时倒计时。</string>
+    <string name="channel_timer_done">已结束计时器</string>
+    <string name="channel_timer_done_desc">计时器结束时显示。</string>
+    <string name="channel_bedtime">就寝提醒</string>
+    <string name="channel_bedtime_desc">提醒您按时休息，保证充足睡眠。</string>
+
+    <string name="notif_alarm_default_title">闹钟</string>
+    <string name="timer_default_name">计时器</string>
+    <string name="notif_timer_done_text">时间到</string>
+    <string name="notif_sunrise_text">日出渐亮开始…</string>
+    <string name="notif_snoozed_title">%1$s · 已贪睡</string>
+    <string name="notif_snoozed_text">将在 %1$s 再次响铃</string>
+    <string name="notif_missed_title">错过闹钟</string>
+    <string name="notif_missed_text">%1$s (%2$s) 未得到响应。</string>
+    <string name="notif_missed_text_unlabeled">%1$s 的闹钟未得到响应。</string>
+    <string name="notif_upcoming_title">%1$s 的闹钟</string>
+    <string name="notif_wake_check_title">还清醒吗？</string>
+    <string name="notif_wake_check_text">请立即确认，否则 %1$s 将重新响铃。</string>
+    <string name="notif_wake_check_text_unlabeled">点击「我醒了」，否则闹钟将再次响铃。</string>
+    <string name="notif_timer_paused">已暂停 · 剩余 %1$s</string>
+    <string name="notif_bedtime_title">该休息了</string>
+    <string name="notif_bedtime_text">就寝时间是 %1$s。</string>
+    <string name="notif_bedtime_text_with_alarm">就寝时间 %1$s — 下一个闹钟 %2$s。</string>
+    <string name="notif_low_battery_title">睡前请给手机充电</string>
+    <string name="notif_low_battery_text">当前电量 %1$d%% 且未充电。请插上电源以确保 %2$s 闹钟正常响铃。</string>
+
+    <string name="action_snooze">贪睡</string>
+    <string name="action_dismiss">关闭</string>
+    <string name="action_solve_to_dismiss">完成任务关闭</string>
+    <string name="action_stop">停止</string>
+    <string name="action_add_minute">+1:00</string>
+    <string name="action_wake_now">立即唤醒</string>
+    <string name="action_skip_next">跳过本次</string>
+    <string name="action_im_awake">我醒了</string>
+    <string name="action_cancel_check">取消复检</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_resume">继续</string>
+    <string name="action_start">开始</string>
+    <string name="cd_add_minute">增加 1 分钟</string>
+    <string name="action_reset">重置</string>
+
+    <string name="tts_announce_time">现在是 %1$s。</string>
+    <string name="tts_announce_label">%1$s。</string>
+    <string name="tts_announce_default">该起床了。</string>
+
+    <string name="tone_sunrise">日出</string>
+    <string name="tone_ember">余烬</string>
+    <string name="tone_chime">晨钟</string>
+    <string name="tone_kalimba">卡林巴</string>
+    <string name="tone_bell">钟楼</string>
+    <string name="tone_marimba">马林巴</string>
+    <string name="tone_pulse">脉冲</string>
+    <string name="tone_radar">雷达</string>
+    <string name="tone_digital">数字提示音</string>
+    <string name="tone_classic">经典铃声</string>
+    <string name="tone_beacon">信标</string>
+    <string name="tone_siren">警报</string>
+    <string name="tone_intensify">加强层</string>
+    <string name="tone_backup">备用闹钟</string>
+</resources>

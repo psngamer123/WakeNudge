@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_ring">Alarmas sonando</string>
+    <string name="channel_ring_desc">La alarma a pantalla completa que te despierta.</string>
+    <string name="channel_upcoming">Próximas alarmas</string>
+    <string name="channel_upcoming_desc">Aviso poco antes de sonar, con acceso rápido para omitir.</string>
+    <string name="channel_snoozed">Alarmas pospuestas</string>
+    <string name="channel_snoozed_desc">Muestra cuándo volverá a sonar una alarma pospuesta.</string>
+    <string name="channel_missed">Alarmas perdidas</string>
+    <string name="channel_missed_desc">Avisa sobre alarmas sin respuesta o perdidas con el teléfono apagado.</string>
+    <string name="channel_wake_check">¿Sigues despierto?</string>
+    <string name="channel_wake_check_desc">Pide confirmar que sigues despierto tras apagar la alarma.</string>
+    <string name="channel_timer_running">Temporizadores activos</string>
+    <string name="channel_timer_running_desc">Cuenta regresiva en vivo para temporizadores en curso.</string>
+    <string name="channel_timer_done">Temporizadores finalizados</string>
+    <string name="channel_timer_done_desc">Se muestra cuando termina un temporizador.</string>
+    <string name="channel_bedtime">Recordatorios de sueño</string>
+    <string name="channel_bedtime_desc">Un aviso para descansar y dormir lo suficiente.</string>
+
+    <string name="notif_alarm_default_title">Alarma</string>
+    <string name="timer_default_name">Temporizador</string>
+    <string name="notif_timer_done_text">Tiempo cumplido</string>
+    <string name="notif_sunrise_text">El amanecer está comenzando…</string>
+    <string name="notif_snoozed_title">%1$s · pospuesta</string>
+    <string name="notif_snoozed_text">Vuelve a sonar a las %1$s</string>
+    <string name="notif_missed_title">Alarma perdida</string>
+    <string name="notif_missed_text">%1$s (%2$s) no tuvo respuesta.</string>
+    <string name="notif_missed_text_unlabeled">Tu alarma de las %1$s no tuvo respuesta.</string>
+    <string name="notif_upcoming_title">Alarma a las %1$s</string>
+    <string name="notif_wake_check_title">¿Sigues despierto?</string>
+    <string name="notif_wake_check_text">Confirma ahora o %1$s sonará de nuevo.</string>
+    <string name="notif_wake_check_text_unlabeled">Toca “Estoy despierto” o la alarma volverá a sonar.</string>
+    <string name="notif_timer_paused">Pausado · quedan %1$s</string>
+    <string name="notif_bedtime_title">Hora de descansar</string>
+    <string name="notif_bedtime_text">Tu hora de dormir es a las %1$s.</string>
+    <string name="notif_bedtime_text_with_alarm">Hora de dormir: %1$s — próxima alarma a las %2$s.</string>
+    <string name="notif_low_battery_title">Carga tu teléfono antes de dormir</string>
+    <string name="notif_low_battery_text">La batería está al %1$d%% sin cargador. Conéctalo para que suene tu alarma de las %2$s.</string>
+
+    <string name="action_snooze">Posponer</string>
+    <string name="action_dismiss">Apagar</string>
+    <string name="action_solve_to_dismiss">Resolver para apagar</string>
+    <string name="action_stop">Detener</string>
+    <string name="action_add_minute">+1:00</string>
+    <string name="action_wake_now">Despertar ahora</string>
+    <string name="action_skip_next">Omitir esta</string>
+    <string name="action_im_awake">Estoy despierto</string>
+    <string name="action_cancel_check">Cancelar control</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_resume">Reanudar</string>
+    <string name="action_start">Iniciar</string>
+    <string name="cd_add_minute">Añadir 1 minuto</string>
+    <string name="action_reset">Reiniciar</string>
+
+    <string name="tts_announce_time">Son las %1$s.</string>
+    <string name="tts_announce_label">%1$s.</string>
+    <string name="tts_announce_default">Hora de despertar.</string>
+
+    <string name="tone_sunrise">Amanecer</string>
+    <string name="tone_ember">Brasa</string>
+    <string name="tone_chime">Campana matinal</string>
+    <string name="tone_kalimba">Rocío de kalimba</string>
+    <string name="tone_bell">Campanario</string>
+    <string name="tone_marimba">Marimba viva</string>
+    <string name="tone_pulse">Pulso</string>
+    <string name="tone_radar">Barrido radar</string>
+    <string name="tone_digital">Pitidos digitales</string>
+    <string name="tone_classic">Campana clásica</string>
+    <string name="tone_beacon">Faro</string>
+    <string name="tone_siren">Sirena</string>
+    <string name="tone_intensify">Capa intensa</string>
+    <string name="tone_backup">Alarma de respaldo</string>
+</resources>

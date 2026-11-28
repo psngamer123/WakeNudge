@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_expressive_title">Палитра Expressive 3</string>
+    <string name="theme_preset_default">Классический шалфей</string>
+    <string name="theme_preset_sunrise">Рассветный коралл</string>
+    <string name="theme_preset_aurora">Фиолетовая аврора</string>
+    <string name="theme_preset_ocean">Океанская бирюза</string>
+    <string name="theme_preset_emerald">Лесной изумруд</string>
+    <string name="theme_preset_crimson">Багровый жар</string>
+
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_hint">Смените язык приложения мгновенно без изменения настроек системы.</string>
+    <string name="lang_system">Системный</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <string name="quick_alarms_title">Быстрые будильники</string>
+    <string name="quick_alarms_minutes_chip">+%1$d мин</string>
+    <string name="quick_alarms_custom">Своё</string>
+    <string name="quick_alarms_custom_title">Быстрый будильник через…</string>
+    <string name="quick_alarms_minutes_hint">Минуты (1–720)</string>
+    <string name="quick_alarms_label_default">Быстрый (%1$d мин)</string>
+    <string name="quick_alarms_created">Быстрый будильник на %1$s</string>
+
+    <string name="mission_cat_all">Все</string>
+    <string name="mission_cat_brain">Мозг</string>
+    <string name="mission_cat_body">Тело</string>
+    <string name="mission_cat_camera">Комната &amp; Камера</string>
+    <string name="mission_lab_title">Лаборатория миссий</string>
+    <string name="mission_lab_subtitle">Проверьте и потренируйте любую миссию заранее до утреннего подъёма.</string>
+    <string name="mission_lab_open">Тест миссий</string>
+    <string name="mission_lab_try">Тренировка</string>
+    <string name="edit_missions_count_rhythm">Раунды</string>
+
+    <string name="protection_antisabotage_title">Матрица защиты от хитростей</string>
+    <string name="protection_antisabotage_body">• Замок правок запрещает отключать будильник перед звонком.\n• Порог громкости возвращает звук при снижении.\n• Временная тишина работает только пока вы выполняете миссию.\n• Восстановление после перезагрузки снова включает звонок.\n• Админ устройства блокирует остановку и удаление.</string>
+    <string name="protection_power_off_honest">Ограничение ОС: из соображений безопасности Android не позволяет приложениям блокировать кнопку питания. При перезагрузке во время звонка WakeNudge автоматически возобновит сигнал на полной громкости без повтора.</string>
+
+    <string name="morning_motivation_title">Утренний брифинг</string>
+    <string name="morning_motivation_streak">Серия активна: %1$d дн.! Ваша привычка вставать вовремя укрепляется.</string>
+    <string name="morning_motivation_fresh">Новое утро впереди. Завершите миссию чисто, чтобы начать серию.</string>
+    <string name="morning_motivation_comeback">Каждое утро — новый старт. Сократите отсрочки и обгоните вчерашний результат.</string>
+    <string name="morning_optimizer_title">Оптимизатор будильника</string>
+    <string name="morning_opt_snooze_tip">В среднем %.1f отсрочек. Включите уменьшение повтора или задачу перед повтором.</string>
+    <string name="morning_opt_backup_tip">Недавно сработала запасная миссия. Проверьте датчики и камеру в Лаборатории.</string>
+    <string name="morning_opt_wayout_tip">На этой неделе использовался экстренный выход. Попробуйте Ритм или снизьте сложность.</string>
+    <string name="morning_opt_clean_tip">Отличный результат! Миссии, громкость и скорость подъёма сбалансированы.</string>
+    <string name="morning_opt_sleep_sounds">Звуки сна</string>
+    <string name="morning_opt_smart_bulb">Умная лампа</string>
+
+    <string name="bulb_title">Мост умной лампы</string>
+    <string name="bulb_settings_summary">HTTPS-автоматизация света Cosy Life / Tuya / Home Assistant</string>
+    <string name="bulb_enable">Автоматическое освещение</string>
+    <string name="bulb_enable_hint">Управляет светом на рассвете, звонке, проверке бодрости и после подъёма.</string>
+    <string name="bulb_simulator_title">Симулятор лампы</string>
+    <string name="bulb_phase_off">Выкл.</string>
+    <string name="bulb_phase_sunrise">Рассвет</string>
+    <string name="bulb_phase_ringing">Звонок</string>
+    <string name="bulb_phase_drowsy">Сонливость</string>
+    <string name="bulb_phase_awake">Проснулся</string>
+    <string name="bulb_webhook_url">HTTPS Webhook URL</string>
+    <string name="bulb_webhook_hint">https://home.example/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Bearer-токен (необязательно)</string>
+    <string name="bulb_auth_hint">Необязательный ключ Authorization Bearer</string>
+    <string name="bulb_brightness">Целевая яркость: %1$d%%</string>
+    <string name="bulb_colors_title">Цвета по фазам</string>
+    <string name="bulb_test_webhook">Тест webhook</string>
+    <string name="bulb_testing">Отправка…</string>
+    <string name="bulb_status_idle">Готово к симуляции или отправке HTTPS POST JSON.</string>
+    <string name="bulb_status_ok">Webhook доставлен (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">Укажите HTTPS URL для реальной отправки (симулятор работает и офлайн).</string>
+    <string name="bulb_status_https_only">Разрешены только защищённые ссылки https://.</string>
+    <string name="bulb_status_error">Ошибка отправки: %1$s</string>
+    <string name="bulb_cosy_life_guide">Справка: Wi-Fi лампы (Cosy Life / Tuya) управляются через облачный или локальный вебхук. Укажите HTTPS-адрес Home Assistant, IFTTT или TLS-ретранслятора; WakeNudge отправит event, power, colorHex и brightness в JSON.</string>
+</resources>

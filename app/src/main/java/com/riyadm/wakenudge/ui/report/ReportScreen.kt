@@ -29,6 +29,7 @@ data class ReportNav(
     val openSleepTracking: () -> Unit,
     val openSleepSounds: () -> Unit,
     val openHabits: () -> Unit,
+    val openSmartBulb: () -> Unit = {},
 )
 
 /**
@@ -55,7 +56,10 @@ fun ReportScreen(nav: ReportNav, modifier: Modifier = Modifier) {
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
-                ReportTab.WAKE_UP -> WakeUpReportSection()
+                ReportTab.WAKE_UP -> WakeUpReportSection(
+                    onOpenSleepSounds = nav.openSleepSounds,
+                    onOpenSmartBulb = nav.openSmartBulb,
+                )
                 ReportTab.SLEEP -> SleepReportSection(nav)
                 ReportTab.HABITS -> HabitReportSection(nav)
             }

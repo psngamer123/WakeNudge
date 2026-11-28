@@ -1,6 +1,7 @@
 package com.riyadm.wakenudge.ui.ring
 
 import android.app.KeyguardManager
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
@@ -19,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.riyadm.wakenudge.core.LocaleHelper
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.model.VolumeKeyAction
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
@@ -55,6 +57,10 @@ class RingActivity : ComponentActivity() {
     /** Set just before a dismissal from this screen: whether a still-awake check follows. Read when the session ends. */
     @Volatile private var dismissing: Boolean? = null
     private val youreUp = mutableStateOf<Boolean?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,7 +116,12 @@ class RingActivity : ComponentActivity() {
         setContent {
             val s by settingsRepo.settings.collectAsState(initial = settings)
             val session by store.session.collectAsState()
-            WakeNudgeTheme(themeMode = s.themeMode, dynamicColor = s.dynamicColor, haptics = s.haptics) {
+            WakeNudgeTheme(
+                themeMode = s.themeMode,
+                dynamicColor = s.dynamicColor,
+                expressiveTheme = s.expressiveTheme,
+                haptics = s.haptics,
+            ) {
                 youreUp.value?.takeIf { session == null }?.let { YoureUp(checkFollows = it) }
                 // A permission dialog or settings screen a mission opens is the user's, not a reason to pull the alarm back.
                 CompositionLocalProvider(LocalExpectSystemDialog provides { store.expectSystemDialog(time.elapsedMillis() + ResurfacePolicy.SYSTEM_DIALOG_MS) }) {

@@ -150,6 +150,31 @@ fun LazyListScope.protectionContent(state: ProtectionUiState, actions: Protectio
         }
     }
     item(key = "admin") { AdminCard(inputs, steps.getValue(StepId.ADMIN).state, actions) }
+    item(key = "antisabotage") {
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("antisabotage_matrix_card"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    stringResource(R.string.protection_antisabotage_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    stringResource(R.string.protection_antisabotage_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                Text(
+                    stringResource(R.string.protection_power_off_honest),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
+                )
+            }
+        }
+    }
     item(key = "limits") {
         Column(Modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionTitle(stringResource(R.string.protection_limits_title))

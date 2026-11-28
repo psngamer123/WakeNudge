@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">Насколько строго?</string>
+    <string name="level_easy">Лёгкий</string>
+    <string name="level_normal">Обычный</string>
+    <string name="level_hard">Сложный</string>
+    <string name="level_no_mercy">Без пощады</string>
+    <string name="level_custom">Свой</string>
+    <string name="level_easy_desc">Сдвиньте для остановки. Можно отложить.</string>
+    <string name="level_normal_desc">Выполните миссию для остановки. До 3 повторов.</string>
+    <string name="level_hard_desc">Без повторов. Проверка бодрости и возврат после перезагрузки.</string>
+    <string name="level_no_mercy_desc">Сложный, с двумя проверками и строгими лимитами.</string>
+    <string name="level_custom_desc">Параметры изменены в Ещё.</string>
+    <string name="level_status_done">Полная защита</string>
+    <plurals name="level_status_left">
+        <item quantity="one">Остался %d шаг до полной защиты</item>
+        <item quantity="few">Осталось %d шага до полной защиты</item>
+        <item quantity="many">Осталось %d шагов до полной защиты</item>
+        <item quantity="other">Осталось %d шагов до полной защиты</item>
+    </plurals>
+    <string name="level_status_open">Настроить</string>
+    <string name="level_no_mercy_title">Включить «Без пощады»?</string>
+    <string name="level_no_mercy_body">Без повторов, максимальная громкость, две проверки и блокировка за 12 часов.</string>
+    <string name="level_no_mercy_confirm">Включить</string>
+    <string name="level_moved_normal">Уровень Обычный: для миссии нужен Обычный или выше.</string>
+    <string name="level_moved_easy">Уровень Лёгкий: миссий не осталось.</string>
+    <string name="level_needs_mission">%1$s требует миссию.</string>
+    <string name="level_easy_removes">На уровне Лёгкий миссии отключаются.</string>
+
+    <string name="edit_mission_row">Миссия</string>
+    <string name="edit_mission_none">Нет: сдвиг для остановки</string>
+    <string name="edit_mission_mixed">Разная каждое утро</string>
+    <string name="edit_mission_rotating">%1$s, чередуется по утрам</string>
+    <string name="edit_more_options">Ещё параметры</string>
+    <string name="edit_more_options_hint">Громкость, повтор, остановка, возврат, проверки и правила</string>
+
+    <string name="opt_phone_volume">Системная громкость будильника</string>
+    <string name="opt_phone_volume_hint">Звонит на текущей громкости телефона.</string>
+    <string name="opt_how_loud">Громкость</string>
+    <string name="opt_how_loud_hint">Устанавливает громкость на время звонка и возвращает назад.</string>
+    <string name="opt_fade_in">Плавное нарастание</string>
+    <string name="opt_louder">Громче, если игнорирую</string>
+    <string name="opt_louder_hint">Через 40 с без ответа добавляет усиленный слой.</string>
+    <string name="opt_calm_progress">Успокаивает только прогресс миссии</string>
+    <string name="opt_calm_progress_hint">Обычное касание экрана больше не приглушает сигнал.</string>
+    <string name="opt_floor">Не снижать громкость ниже</string>
+    <string name="opt_floor_hint">Кнопки громкости не смогут заглушить звонок.</string>
+    <string name="opt_loudest">Максимум телефона</string>
+    <string name="opt_speaker">Всегда через динамик</string>
+    <string name="opt_speaker_hint">Игнорирует Bluetooth-наушники и колонки.</string>
+
+    <string name="cat_stopping">Остановка</string>
+    <string name="opt_keep_ringing">Звонить до завершения миссии</string>
+    <string name="opt_keep_ringing_hint">Без миссии: пока не отключите.</string>
+    <string name="opt_stop_after">Остановить через</string>
+    <string name="opt_hold">Удерживать для остановки</string>
+    <string name="opt_way_out">Выход без миссии</string>
+    <string name="opt_way_out_hint">На крайний случай; записывается в историю.</string>
+    <string name="opt_way_out_hold">Держать 10 с</string>
+    <string name="opt_way_out_tasks">Задания</string>
+    <string name="opt_way_out_none">Нет</string>
+    <string name="opt_way_out_after">Открывается через</string>
+    <string name="opt_way_out_now">Сразу</string>
+    <string name="opt_way_out_count">Число заданий</string>
+    <string name="opt_fallback">Если телефон не может выполнить миссию</string>
+    <plurals name="opt_fallback_value">
+        <item quantity="one">%d запасное задание</item>
+        <item quantity="few">%d запасных задания</item>
+        <item quantity="many">%d запасных заданий</item>
+        <item quantity="other">%d запасных заданий</item>
+    </plurals>
+    <string name="opt_fallback_hint">Автоматически заменяет миссию без пропуска.</string>
+    <string name="opt_backup">Перезвонить при остановке</string>
+    <string name="opt_backup_hint">Звонит громче, если сигнал прервался.</string>
+    <string name="opt_backup_after">Повтор через</string>
+    <string name="opt_backup_times">Сколько раз</string>
+
+    <string name="cat_leaving">При попытке выйти</string>
+    <string name="opt_return">Возвращать экран будильника</string>
+    <string name="opt_return_off">Выкл.</string>
+    <string name="opt_return_alert">Напоминать</string>
+    <string name="opt_return_force">Возвращать</string>
+    <string name="opt_return_hint_off">Разрешает свернуть экран при работающем звуке.</string>
+    <string name="opt_return_hint_alert">Напоминает каждые 20 с, если свернули.</string>
+    <string name="opt_return_hint_force">Возвращает экран через секунду.</string>
+    <string name="opt_volume_keys">Кнопки громкости</string>
+    <string name="opt_mute">Пауза звука во время миссии</string>
+    <plurals name="opt_mute_times">
+        <item quantity="one">%d раз</item>
+        <item quantity="few">%d раза</item>
+        <item quantity="many">%d раз</item>
+        <item quantity="other">%d раз</item>
+    </plurals>
+    <string name="opt_mute_off">Никогда</string>
+    <string name="opt_mute_length">Длительность тишины</string>
+    <string name="opt_restart">Возобновлять после перезагрузки до</string>
+    <string name="opt_restart_hint">Звонит на полной громкости после перезагрузки.</string>
+    <string name="opt_restart_times">Число перезагрузок</string>
+    <string name="opt_lock">Запретить правки за</string>
+    <string name="opt_lock_hint">Блокирует отключение и изменения перед звонком.</string>
+    <string name="opt_lock_mission">Разблокировать своей миссией</string>
+    <string name="opt_lock_mission_hint">Вместо быстрых примеров.</string>
+
+    <string name="cat_light">Голос и свет</string>
+    <string name="opt_say_time">Озвучивать время вслух</string>
+    <string name="opt_glow">Свечение экрана перед звонком</string>
+    <string name="opt_bright">Макс. яркость во время звонка</string>
+
+    <string name="cat_still_up">Не спите?</string>
+    <string name="opt_check">Проверять пробуждение</string>
+    <string name="opt_check_after">Спросить через</string>
+    <string name="opt_check_hint">Спрашивает через пару минут после отключения.</string>
+    <string name="opt_check_proof">Требовать подтверждение</string>
+    <string name="opt_check_proof_hint">Раунд Фокус-тап или 30 шагов.</string>
+
+    <string name="levels_card_title">Новое: выберите строгость будильника</string>
+    <string name="levels_card_body">Откройте будильник и выберите Лёгкий, Обычный, Сложный или Без пощады.</string>
+    <string name="levels_card_dismiss">Понятно</string>
+    <string name="alarms_ready">Готово</string>
+    <string name="alarms_problem">Проверить: %1$s</string>
+
+    <string name="opt_torch">Мигать вспышкой при игноре</string>
+    <string name="opt_torch_hint">Мигает раз в секунду при усилении звука.</string>
+    <string name="opt_torch_none">На телефоне нет вспышки.</string>
+    <string name="settings_no_timed">Без физических и срочных миссий</string>
+    <string name="settings_no_timed_hint">Скрывает миссии на скорость и движение.</string>
+    <string name="mission_photo_torch_hint">Пока не совпало. Включите свет или фонарик.</string>
+    <string name="mission_photo_torch_action">Включить фонарик</string>
+
+    <string name="morning_how_title">Как всё прошло</string>
+    <string name="morning_how_today">Этим утром</string>
+    <string name="morning_how_week">За 7 дней</string>
+    <string name="morning_how_clean">Чисто: без запаса, выхода, пауз, перезагрузок и тишины.</string>
+    <string name="morning_how_local">Считается только на этом устройстве.</string>
+    <plurals name="morning_how_rings">
+        <item quantity="one">%d будильник</item>
+        <item quantity="few">%d будильника</item>
+        <item quantity="many">%d будильников</item>
+        <item quantity="other">%d будильников</item>
+    </plurals>
+    <plurals name="morning_how_backup_mission">
+        <item quantity="one">Запасная миссия: %d раз</item>
+        <item quantity="few">Запасная миссия: %d раза</item>
+        <item quantity="many">Запасная миссия: %d раз</item>
+        <item quantity="other">Запасная миссия: %d раз</item>
+    </plurals>
+    <plurals name="morning_how_way_out">
+        <item quantity="one">Выход: %d раз</item>
+        <item quantity="few">Выход: %d раза</item>
+        <item quantity="many">Выход: %d раз</item>
+        <item quantity="other">Выход: %d раз</item>
+    </plurals>
+    <plurals name="morning_how_missed">
+        <item quantity="one">Пропущен %d раз</item>
+        <item quantity="few">Пропущен %d раза</item>
+        <item quantity="many">Пропущен %d раз</item>
+        <item quantity="other">Пропущен %d раз</item>
+    </plurals>
+    <plurals name="morning_how_pauses">
+        <item quantity="one">%d экстренная пауза</item>
+        <item quantity="few">%d экстренные паузы</item>
+        <item quantity="many">%d экстренных пауз</item>
+        <item quantity="other">%d экстренных пауз</item>
+    </plurals>
+    <plurals name="morning_how_resumes">
+        <item quantity="one">Возврат после %d перезагрузки</item>
+        <item quantity="few">Возврат после %d перезагрузок</item>
+        <item quantity="many">Возврат после %d перезагрузок</item>
+        <item quantity="other">Возврат после %d перезагрузок</item>
+    </plurals>
+    <plurals name="morning_how_pull_backs">
+        <item quantity="one">Возврат на экран %d раз</item>
+        <item quantity="few">Возврат на экран %d раза</item>
+        <item quantity="many">Возврат на экран %d раз</item>
+        <item quantity="other">Возврат на экран %d раз</item>
+    </plurals>
+    <plurals name="morning_how_mutes">
+        <item quantity="one">Тишина в миссии %d раз</item>
+        <item quantity="few">Тишина в миссии %d раза</item>
+        <item quantity="many">Тишина в миссии %d раз</item>
+        <item quantity="other">Тишина в миссии %d раз</item>
+    </plurals>
+    <string name="morning_badge_backup_mission">Запасная</string>
+    <plurals name="morning_badge_pauses">
+        <item quantity="one">%d пауза</item>
+        <item quantity="few">%d паузы</item>
+        <item quantity="many">%d пауз</item>
+        <item quantity="other">%d пауз</item>
+    </plurals>
+    <plurals name="morning_badge_resumes">
+        <item quantity="one">%d перезапуск</item>
+        <item quantity="few">%d перезапуска</item>
+        <item quantity="many">%d перезапусков</item>
+        <item quantity="other">%d перезапусков</item>
+    </plurals>
+    <plurals name="morning_badge_pull_backs">
+        <item quantity="one">возврат %d раз</item>
+        <item quantity="few">возврат %d раза</item>
+        <item quantity="many">возврат %d раз</item>
+        <item quantity="other">возврат %d раз</item>
+    </plurals>
+    <plurals name="morning_badge_mutes">
+        <item quantity="one">%d тишина</item>
+        <item quantity="few">%d тишины</item>
+        <item quantity="many">%d тишин</item>
+        <item quantity="other">%d тишин</item>
+    </plurals>
+
+    <string name="defaults_vibration_owned">Всегда включена на Обычном и выше.</string>
+</resources>

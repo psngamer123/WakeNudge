@@ -13,15 +13,17 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.riyadm.wakenudge.domain.model.ExpressiveTheme
 import com.riyadm.wakenudge.domain.model.ThemeMode
 
 /**
- * WakeNudge's Material You theme: wallpaper-derived dynamic colour on Android 12+, the brand palette otherwise,
- * with light, dark and pure-black AMOLED variants.
+ * WakeNudge's Material You & Expressive 3 theme: wallpaper-derived dynamic colour on Android 12+ when using the
+ * default palette, or one of the vibrant Expressive 3 presets, with light, dark and pure-black AMOLED variants.
  */
 @Composable
 fun WakeNudgeTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
+    expressiveTheme: ExpressiveTheme = ExpressiveTheme.DEFAULT,
     dynamicColor: Boolean = true,
     haptics: Boolean = true,
     content: @Composable () -> Unit,
@@ -33,12 +35,11 @@ fun WakeNudgeTheme(
         ThemeMode.DARK, ThemeMode.AMOLED -> true
     }
     val context = LocalContext.current
-    val useDynamic = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val useDynamic = expressiveTheme == ExpressiveTheme.DEFAULT && dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     var scheme: ColorScheme = when {
         useDynamic && dark -> dynamicDarkColorScheme(context)
         useDynamic -> dynamicLightColorScheme(context)
-        dark -> DarkColors
-        else -> LightColors
+        else -> expressiveColorScheme(expressiveTheme, dark)
     }
     if (themeMode == ThemeMode.AMOLED) scheme = scheme.amoled()
 

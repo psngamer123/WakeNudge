@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_ring">Активные будильники</string>
+    <string name="channel_ring_desc">Полноэкранный будильник для пробуждения.</string>
+    <string name="channel_upcoming">Скорые будильники</string>
+    <string name="channel_upcoming_desc">Уведомление перед звонком с быстрым пропуском.</string>
+    <string name="channel_snoozed">Отложенные будильники</string>
+    <string name="channel_snoozed_desc">Показывает время повторного звонка.</string>
+    <string name="channel_missed">Пропущенные будильники</string>
+    <string name="channel_missed_desc">Сообщает о будильниках без ответа.</string>
+    <string name="channel_wake_check">Проверка бодрости</string>
+    <string name="channel_wake_check_desc">Просит подтвердить, что вы действительно встали.</string>
+    <string name="channel_timer_running">Идущие таймеры</string>
+    <string name="channel_timer_running_desc">Обратный отсчёт активных таймеров.</string>
+    <string name="channel_timer_done">Завершённые таймеры</string>
+    <string name="channel_timer_done_desc">Показывается по окончании таймера.</string>
+    <string name="channel_bedtime">Напоминание ко сну</string>
+    <string name="channel_bedtime_desc">Помогает вовремя лечь спать.</string>
+
+    <string name="notif_alarm_default_title">Будильник</string>
+    <string name="timer_default_name">Таймер</string>
+    <string name="notif_timer_done_text">Время вышло</string>
+    <string name="notif_sunrise_text">Начинается рассвет…</string>
+    <string name="notif_snoozed_title">%1$s · отложен</string>
+    <string name="notif_snoozed_text">Повторный звонок в %1$s</string>
+    <string name="notif_missed_title">Пропущенный будильник</string>
+    <string name="notif_missed_text">%1$s (%2$s) остался без ответа.</string>
+    <string name="notif_missed_text_unlabeled">Будильник на %1$s остался без ответа.</string>
+    <string name="notif_upcoming_title">Будильник в %1$s</string>
+    <string name="notif_wake_check_title">Вы не спите?</string>
+    <string name="notif_wake_check_text">Подтвердите сейчас, иначе %1$s зазвонит снова.</string>
+    <string name="notif_wake_check_text_unlabeled">Нажмите «Я не сплю», иначе сигнал повторится.</string>
+    <string name="notif_timer_paused">Пауза · осталось %1$s</string>
+    <string name="notif_bedtime_title">Пора отдыхать</string>
+    <string name="notif_bedtime_text">Время сна: %1$s.</string>
+    <string name="notif_bedtime_text_with_alarm">Отбой в %1$s — следующий подъём в %2$s.</string>
+    <string name="notif_low_battery_title">Зарядите телефон перед сном</string>
+    <string name="notif_low_battery_text">Заряд %1$d%%, питание не подключено. Подключите к %2$s.</string>
+
+    <string name="action_snooze">Отложить</string>
+    <string name="action_dismiss">Отключить</string>
+    <string name="action_solve_to_dismiss">Решить для отключения</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_add_minute">+1:00</string>
+    <string name="action_wake_now">Разбудить сейчас</string>
+    <string name="action_skip_next">Пропустить</string>
+    <string name="action_im_awake">Я не сплю</string>
+    <string name="action_cancel_check">Отменить проверку</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="action_start">Старт</string>
+    <string name="cd_add_minute">Добавить 1 минуту</string>
+    <string name="action_reset">Сброс</string>
+
+    <string name="tts_announce_time">Сейчас %1$s.</string>
+    <string name="tts_announce_label">%1$s.</string>
+    <string name="tts_announce_default">Пора вставать.</string>
+
+    <string name="tone_sunrise">Рассвет</string>
+    <string name="tone_ember">Искры</string>
+    <string name="tone_chime">Утренний звон</string>
+    <string name="tone_kalimba">Калимба</string>
+    <string name="tone_bell">Колокольня</string>
+    <string name="tone_marimba">Маримба</string>
+    <string name="tone_pulse">Пульс</string>
+    <string name="tone_radar">Радар</string>
+    <string name="tone_digital">Цифровые сигналы</string>
+    <string name="tone_classic">Классический звонок</string>
+    <string name="tone_beacon">Маяк</string>
+    <string name="tone_siren">Сирена</string>
+    <string name="tone_intensify">Усиление</string>
+    <string name="tone_backup">Запасной сигнал</string>
+</resources>

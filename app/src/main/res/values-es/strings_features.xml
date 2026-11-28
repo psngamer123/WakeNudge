@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_expressive_title">Paleta Expressive 3</string>
+    <string name="theme_preset_default">Salvia Clásico</string>
+    <string name="theme_preset_sunrise">Coral Amanecer</string>
+    <string name="theme_preset_aurora">Violeta Aurora</string>
+    <string name="theme_preset_ocean">Turquesa Océano</string>
+    <string name="theme_preset_emerald">Esmeralda Bosque</string>
+    <string name="theme_preset_crimson">Ámbar Carmesí</string>
+
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_hint">Cambia el idioma de la aplicación al instante sin tocar los ajustes del teléfono.</string>
+    <string name="lang_system">Sistema</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <string name="quick_alarms_title">Alarmas rápidas</string>
+    <string name="quick_alarms_minutes_chip">+%1$d min</string>
+    <string name="quick_alarms_custom">Personalizar</string>
+    <string name="quick_alarms_custom_title">Alarma rápida en…</string>
+    <string name="quick_alarms_minutes_hint">Minutos (1–720)</string>
+    <string name="quick_alarms_label_default">Alarma rápida (%1$d min)</string>
+    <string name="quick_alarms_created">Alarma rápida fijada para %1$s</string>
+
+    <string name="mission_cat_all">Todas</string>
+    <string name="mission_cat_brain">Mente</string>
+    <string name="mission_cat_body">Cuerpo</string>
+    <string name="mission_cat_camera">Habitación y cámara</string>
+    <string name="mission_lab_title">Laboratorio de misiones</string>
+    <string name="mission_lab_subtitle">Prueba y entrena cualquier misión antes de usarla en la mañana.</string>
+    <string name="mission_lab_open">Probar misiones</string>
+    <string name="mission_lab_try">Practicar</string>
+    <string name="edit_missions_count_rhythm">Rondas</string>
+
+    <string name="protection_antisabotage_title">Matriz de defensa antitrampa</string>
+    <string name="protection_antisabotage_body">• Bloqueo de edición impide cambiar o saltar alarmas de última hora.\n• Volumen mínimo restaura el sonido al máximo si intentan bajarlo.\n• Silenciamiento temporal pausa el audio solo mientras avanzas en la misión.\n• Recuperación tras reinicio reactiva al instante las alarmas interrumpidas.\n• Administrador del dispositivo bloquea el cierre forzado y la desinstalación.</string>
+    <string name="protection_power_off_honest">Límite de apagado físico: Android no permite a ninguna app bloquear el botón físico de encendido ni el menú de apagado por seguridad. Si se reinicia el teléfono, WakeNudge vuelve a sonar al volumen máximo y sin posponer.</string>
+
+    <string name="morning_motivation_title">Informe matutino</string>
+    <string name="morning_motivation_streak">Racha activa: ¡%1$d días seguidos! Tu hábito de despertar se consolida.</string>
+    <string name="morning_motivation_fresh">Nueva mañana por delante. Completa tu misión de hoy sin trampas para iniciar una racha.</string>
+    <string name="morning_motivation_comeback">Cada mañana es un reinicio. Reduce los aplazamientos hoy y mejora tu tiempo de respuesta.</string>
+    <string name="morning_optimizer_title">Optimizador de alarma</string>
+    <string name="morning_opt_snooze_tip">Promedias %.1f aplazamientos. Activa posponer decreciente o misión para posponer.</string>
+    <string name="morning_opt_backup_tip">Una misión usó respaldo recientemente. Abre el Laboratorio de misiones para calibrar sensores y cámara.</string>
+    <string name="morning_opt_wayout_tip">Usaste la salida de emergencia esta semana. Ajusta la dificultad o prueba Despierta ritmos.</string>
+    <string name="morning_opt_clean_tip">¡Rendimiento impecable! Tus misiones, volumen y velocidad de despertar están equilibrados.</string>
+    <string name="morning_opt_sleep_sounds">Sonidos de sueño</string>
+    <string name="morning_opt_smart_bulb">Bombillo inteligente</string>
+
+    <string name="bulb_title">Puente bombillo inteligente</string>
+    <string name="bulb_settings_summary">Automatización HTTPS para Cosy Life / Tuya / Home Assistant</string>
+    <string name="bulb_enable">Activar iluminación automática</string>
+    <string name="bulb_enable_hint">Cambia tu bombillo al amanecer, al sonar la alarma, si te vuelves a dormir y al despertar.</string>
+    <string name="bulb_simulator_title">Simulador visual en vivo</string>
+    <string name="bulb_phase_off">Apagado</string>
+    <string name="bulb_phase_sunrise">Amanecer</string>
+    <string name="bulb_phase_ringing">Sonando</string>
+    <string name="bulb_phase_drowsy">Alerta somnolencia</string>
+    <string name="bulb_phase_awake">Despierto</string>
+    <string name="bulb_webhook_url">URL webhook HTTPS</string>
+    <string name="bulb_webhook_hint">https://casa.ejemplo/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Token Bearer (opcional)</string>
+    <string name="bulb_auth_hint">Token de autorización opcional</string>
+    <string name="bulb_brightness">Brillo objetivo: %1$d%%</string>
+    <string name="bulb_colors_title">Colores por estado</string>
+    <string name="bulb_test_webhook">Probar webhook ahora</string>
+    <string name="bulb_testing">Enviando…</string>
+    <string name="bulb_status_idle">Listo para simular o enviar JSON por HTTPS POST.</string>
+    <string name="bulb_status_ok">Webhook entregado (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">Ingresa una URL HTTPS para enviar comandos reales (el simulador funciona sin red).</string>
+    <string name="bulb_status_https_only">Solo se permiten URLs seguras https://.</string>
+    <string name="bulb_status_error">Error al enviar: %1$s</string>
+    <string name="bulb_cosy_life_guide">Nota del puente: los bombillos Wi-Fi (como Cosy Life / Tuya) usan webhooks en la nube o puente local. Apunta este endpoint HTTPS a Home Assistant, IFTTT o un relé TLS local; WakeNudge enviará event, power, colorHex y brightness automáticamente.</string>
+</resources>

@@ -58,6 +58,7 @@ internal fun CameraAnalysisView(
     onTorchAvailable: (Boolean) -> Unit = {},
     onUnavailable: () -> Unit = {},
     onDark: () -> Unit = {},
+    onLowContrast: (Boolean) -> Unit = {},
     onFrame: (ImageProxy) -> Unit,
 ) {
     val context = LocalContext.current
@@ -68,6 +69,7 @@ internal fun CameraAnalysisView(
     val latestUnavailable by rememberUpdatedState(onUnavailable)
     val latestTorchAvailable by rememberUpdatedState(onTorchAvailable)
     val latestDark by rememberUpdatedState(onDark)
+    val latestLowContrast by rememberUpdatedState(onLowContrast)
     val darkWatch = remember { DarkFrameWatch() }
     // The alarm's torch flashing (TorchFlasher) holds off while a mission has the camera and its flash.
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -105,7 +107,12 @@ internal fun CameraAnalysisView(
             val now = SystemClock.elapsedRealtime()
             lastFrameAt.set(now)
             try {
-                when (darkWatch.onFrame(now, FrameSampling.lumaStdDev(image), hasTorch.get())) {
+                val stdDev = FrameSampling.lumaStdDev(image)
+                val verdict = darkWatch.onFrame(now, stdDev, hasTorch.get())
+                ContextCompat.getMainExecutor(context).execute {
+                    latestLowContrast(stdDev < DarkFrameWatch.FLAT_STDDEV)
+                }
+                when (verdict) {
                     DarkFrameWatch.Verdict.FINE -> Unit
                     DarkFrameWatch.Verdict.TRY_TORCH -> ContextCompat.getMainExecutor(context).execute { torchForced = true }
                     DarkFrameWatch.Verdict.DARK -> ContextCompat.getMainExecutor(context).execute {

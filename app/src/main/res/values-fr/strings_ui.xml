@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_check">Vérifier</string>
+    <string name="state_on">Activé</string>
+    <string name="state_off">Désactivé</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_more_options">Plus d\'options</string>
+    <string name="cd_remove_named">Retirer %1$s</string>
+    <string name="cd_settings">Paramètres</string>
+    <string name="cd_sleep_planner">Planificateur de sommeil</string>
+    <string name="cd_alarm_health">Santé de l\'alarme</string>
+    <string name="cd_preview_sound">Lire ou arrêter l\'aperçu</string>
+
+    <string name="unit_seconds">%1$d s</string>
+    <string name="unit_minutes">%1$d min</string>
+    <string name="unit_min_sec">%1$d min %2$d s</string>
+    <string name="fade_instant">Instantané</string>
+    <string name="until_less_than_minute">Dans moins d\'une minute</string>
+    <string name="until_minutes">Dans %1$d min</string>
+    <string name="until_hours_minutes">Dans %1$d h %2$d min</string>
+    <string name="until_days_hours">Dans %1$d j %2$d h</string>
+    <string name="day_today">Aujourd\'hui</string>
+    <string name="day_tomorrow">Demain</string>
+    <string name="day_yesterday">Hier</string>
+    <string name="repeat_once">Une fois</string>
+    <string name="repeat_every_day">Tous les jours</string>
+    <string name="repeat_weekdays">Jours ouvrés</string>
+    <string name="repeat_weekends">Week-end</string>
+
+    <string name="nav_alarms">Alarmes</string>
+    <string name="nav_clock">Horloge</string>
+    <string name="nav_timer">Minuteur</string>
+    <string name="nav_stopwatch">Chrono</string>
+
+    <string name="alarms_title">Alarmes</string>
+    <string name="alarms_add">Ajouter une alarme</string>
+    <string name="alarms_next_title">Prochaine alarme</string>
+    <string name="alarms_none">Aucune alarme à venir</string>
+    <string name="alarms_none_hint">Appuyez sur + pour en créer une. Elle sonnera même en mode silencieux.</string>
+    <string name="alarms_pause_all">Tout suspendre</string>
+    <string name="alarms_resume">Reprendre les alarmes</string>
+    <string name="alarms_vacation_on">Mode vacances</string>
+    <string name="alarms_vacation_until">Alarmes suspendues jusqu\'au %1$s.</string>
+    <string name="alarms_vacation_indefinite">Alarmes suspendues jusqu\'à reprise.</string>
+    <string name="empty_alarms_title">Rien pour vous réveiller</string>
+    <string name="empty_alarms_body">Créez une alarme avec une mission pour être sûr de vous lever.</string>
+    <string name="empty_group_title">Ce profil est vide</string>
+    <string name="empty_group_body">Assignez des alarmes depuis l\'éditeur.</string>
+    <string name="filter_all">Toutes</string>
+    <string name="group_none">Aucun</string>
+    <string name="group_only_this">Uniquement celui-ci</string>
+    <string name="groups_manage">Profils</string>
+    <string name="groups_create_hint">Groupez vos alarmes par Travail ou Week-end</string>
+    <plurals name="group_alarm_count">
+        <item quantity="one">%1$d alarme</item>
+        <item quantity="other">%1$d alarmes</item>
+    </plurals>
+    <string name="cd_alarm_summary">Alarme à %1$s, %2$s</string>
+    <string name="cd_alarm_switch">Alarme à %1$s</string>
+    <string name="cd_decrease">Diminuer %1$s</string>
+    <string name="cd_increase">Augmenter %1$s</string>
+    <string name="cd_rhythm_record">Touchez pour enregistrer le rythme</string>
+    <string name="stopwatch_fastest">Plus rapide</string>
+    <string name="stopwatch_slowest">Plus lent</string>
+    <string name="timer_unit_h">h</string>
+    <string name="timer_unit_m">m</string>
+    <string name="timer_unit_s">s</string>
+    <string name="timer_delete_title">Supprimer ce minuteur ?</string>
+    <string name="timer_delete_body">Il reste %1$s.</string>
+    <plurals name="spoken_hours">
+        <item quantity="one">%d heure</item>
+        <item quantity="other">%d heures</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d seconde</item>
+        <item quantity="other">%d secondes</item>
+    </plurals>
+    <string name="cd_edit_alarm">Modifier l\'alarme</string>
+    <string name="card_locked">Protégée pendant encore %1$s</string>
+    <string name="card_locked_ringing">Protégée jusqu\'à la fin de la sonnerie</string>
+    <string name="card_group_off">Profil « %1$s » désactivé</string>
+    <string name="card_skipping">Ignore %1$s</string>
+    <string name="card_holiday_skip">Jour férié : ignore %1$s</string>
+    <string name="card_vacation">Suspendue par le mode vacances</string>
+    <string name="card_never_rings">Ne sonnera pas</string>
+    <string name="menu_skip_next">Ignorer la prochaine</string>
+    <string name="menu_clear_skip">Ne pas ignorer</string>
+    <string name="menu_duplicate">Dupliquer</string>
+    <plurals name="badge_missions">
+        <item quantity="one">%1$d mission</item>
+        <item quantity="other">%1$d missions</item>
+    </plurals>
+    <string name="badge_wake_check">Contrôle d\'éveil</string>
+    <string name="badge_extra_loud">Très fort</string>
+    <string name="badge_sunrise">Aube</string>
+    <string name="snackbar_deleted">Alarme supprimée</string>
+    <string name="snackbar_profile_only">Seul « %1$s » est activé</string>
+    <string name="snackbar_duplicated">Copie ajoutée</string>
+    <string name="snackbar_edit">Modifier</string>
+    <string name="snackbar_undo">Annuler</string>
+    <string name="snackbar_skipped">La prochaine sonnerie sera ignorée</string>
+    <string name="snackbar_switched_off">Alarme désactivée</string>
+    <string name="snackbar_paused">Toutes les alarmes sont suspendues</string>
+    <string name="snackbar_on">Alarme activée. Sonne %1$s.</string>
+    <string name="snackbar_on_with_group">Alarme activée. Sonne %1$s. Profil « %2$s » réactivé.</string>
+
+    <string name="edit_title_new">Nouvelle alarme</string>
+    <string name="edit_title">Modifier l\'alarme</string>
+    <string name="edit_label">Nom</string>
+    <string name="edit_group">Profil</string>
+    <string name="edit_repeat">Répéter</string>
+    <string name="edit_date">Date</string>
+    <string name="edit_date_next">À la prochaine occurrence</string>
+    <string name="edit_date_clear">Sans date</string>
+    <string name="edit_never_rings">Cette alarme ne sonnera pas</string>
+    <string name="edit_discard_title">Ignorer les modifications ?</string>
+    <string name="edit_discard_body">Vos modifications n\'ont pas été enregistrées.</string>
+    <string name="edit_alarm_gone">Cette alarme a été supprimée entre-temps.</string>
+    <string name="edit_save_as_new">Enregistrer comme nouvelle</string>
+    <string name="edit_discard">Ignorer</string>
+    <string name="edit_delete_title">Supprimer l\'alarme ?</string>
+    <string name="edit_delete_body">Cette alarme sera supprimée. Vous pourrez annuler juste après.</string>
+    <string name="picker_hour">Heure</string>
+    <string name="picker_minute">Minute</string>
+    <string name="picker_am_pm">AM ou PM</string>
+    <string name="picker_type_time">Saisir l\'heure</string>
+    <string name="lock_banner_title">Protégée contre les changements tardifs</string>
+    <string name="lock_banner_body">Cette alarme va bientôt sonner ; modification verrouillée pendant %1$s.</string>
+    <string name="lock_banner_body_ringing">Cette alarme sonne ou est reportée ; modification impossible pour le moment.</string>
+    <string name="lock_banner_unlock">Déverrouiller</string>
+    <string name="lock_override_title">Prouvez que vous êtes réveillé</string>
+    <string name="lock_override_body">Résolvez %2$d calculs rapides pour déverrouiller. Calcul %1$d sur %2$d :</string>
+    <string name="lock_override_wrong">Pas tout à fait — réessayez</string>
+
+    <string name="section_vibration">Vibration</string>
+    <string name="section_snooze">Rappel</string>
+
+    <string name="sound_title">Son de l\'alarme</string>
+    <string name="sound_mode">Mode</string>
+    <string name="sound_mode_single">Un seul son</string>
+    <string name="sound_mode_random_bundled">Surprise (change chaque matin)</string>
+    <string name="sound_mode_random_custom">Aléatoire depuis ma musique</string>
+    <string name="tone_group_gentle">Doux</string>
+    <string name="tone_group_standard">Standard</string>
+    <string name="tone_group_loud">Fort</string>
+    <string name="sound_more">Plus de sons</string>
+    <string name="sound_system_sounds">Sons d\'alarme système…</string>
+    <string name="sound_system_picker_title">Son d\'alarme</string>
+    <string name="sound_my_audio">Un fichier de mon appareil…</string>
+    <string name="sound_current">Sélectionné : %1$s</string>
+    <plurals name="sound_random_bundled_summary">
+        <item quantity="one">Surprise, %1$d son</item>
+        <item quantity="other">Surprise, %1$d sons</item>
+    </plurals>
+    <plurals name="sound_random_custom_summary">
+        <item quantity="one">Aléatoire parmi %1$d titre</item>
+        <item quantity="other">Aléatoire parmi %1$d titres</item>
+    </plurals>
+    <string name="sound_random_custom_empty">Aucun titre ; une sonnerie intégrée sera jouée</string>
+    <string name="sound_custom_fallback">Votre son</string>
+    <string name="sound_random_bundled_hint">Une sonnerie différente chaque matin.</string>
+    <string name="sound_random_custom_hint">Joue votre propre musique de façon aléatoire.</string>
+    <string name="sound_add_songs">Ajouter des titres…</string>
+
+    <string name="voice_subtitle">Lit l\'heure avec la synthèse vocale hors ligne.</string>
+    <string name="voice_announce_time">Dire l\'heure</string>
+    <string name="voice_announce_label">Dire le nom</string>
+    <string name="voice_repeat">Répéter toutes les</string>
+
+    <string name="volume_start">Volume initial</string>
+    <string name="volume_extra_loud">Très fort</string>
+    <string name="volume_extra_loud_hint">Amplification supplémentaire. Jamais appliquée au casque si la protection auditive est active.</string>
+    <string name="volume_use_max_hint">Toujours utiliser le volume maximal du téléphone.</string>
+    <string name="volume_safety_note">Avec des écouteurs, le volume est limité pour protéger votre audition.</string>
+
+    <string name="vibration_title">Vibrer</string>
+    <string name="vibration_unavailable">Cet appareil n\'a pas de vibreur.</string>
+    <string name="vibration_pattern">Motif</string>
+    <string name="vibration_strength">Intensité</string>
+    <string name="vibration_no_amplitude">Ce moteur ne gère que la puissance maximale.</string>
+    <string name="vibration_custom">Votre rythme</string>
+    <string name="vibration_custom_empty">Touchez pour enregistrer un rythme</string>
+    <plurals name="vibration_custom_set">
+        <item quantity="one">%1$d touche · toucher pour refaire</item>
+        <item quantity="other">%1$d touches · toucher pour refaire</item>
+    </plurals>
+    <string name="vibration_try">Tester ce motif</string>
+    <string name="vib_classic">Classique</string>
+    <string name="vib_pulse">Impulsion</string>
+    <string name="vib_heartbeat">Battement</string>
+    <string name="vib_sos">SOS</string>
+    <string name="vib_wave">Vague</string>
+    <string name="vib_strong">Continu</string>
+    <string name="vib_escalating">Croissant</string>
+    <string name="vib_custom">Mon rythme</string>
+    <string name="rhythm_title">Enregistrer un rythme</string>
+    <string name="rhythm_hint">Tapez le pad selon votre rythme souhaité.</string>
+    <plurals name="rhythm_taps">
+        <item quantity="one">%1$d touche enregistrée</item>
+        <item quantity="other">%1$d touches enregistrées</item>
+    </plurals>
+
+    <string name="snooze_title">Autoriser le rappel</string>
+    <string name="snooze_length">Durée du rappel</string>
+    <string name="snooze_limit">Limite de rappels</string>
+    <string name="snooze_limit_hint">Après cette limite, l\'alarme ne peut plus être reportée.</string>
+    <string name="snooze_unlimited">Illimité</string>
+    <string name="snooze_decreasing">Plus court à chaque fois</string>
+    <string name="snooze_decreasing_hint">Chaque rappel est plus bref que le précédent.</string>
+    <string name="snooze_decrease_step">Réduire de</string>
+
+    <string name="wake_check_response">Délai de réponse</string>
+    <string name="wake_check_response_hint">Sans réponse à temps, l\'alarme resonne.</string>
+    <string name="wake_check_count">Nombre de contrôles</string>
+    <string name="wake_check_count_hint">Combien de vérifications successives.</string>
+    <string name="wake_check_rerings">Limite de relances</string>
+    <string name="wake_check_rerings_hint">Nombre maximal de nouvelles sonneries.</string>
+
+    <string name="ao_hold_hint">Évite l\'arrêt accidentel : il faut maintenir le bouton.</string>
+    <string name="ao_emergency_note">Chaque restriction est réversible. Un bouton Urgence est toujours disponible pour appeler.</string>
+
+    <string name="sunrise_hint">L\'écran s\'illumine doucement avant la sonnerie.</string>
+    <string name="sunrise_lead">Début de l\'aube</string>
+
+    <string name="extras_respect_exceptions">Ignorer les jours fériés</string>
+    <string name="extras_respect_exceptions_hint">Ne sonne pas les jours fériés ou exceptions.</string>
+    <string name="extras_ignore_vacation">Sonner en mode vacances</string>
+    <string name="extras_ignore_vacation_hint">Conserve cette alarme même si tout est suspendu.</string>
+    <string name="extras_upcoming">Préavis avant la sonnerie</string>
+    <string name="extras_upcoming_hint">Affiche une notification avec option pour ignorer.</string>
+    <string name="extras_delete_after">Supprimer après usage</string>
+    <string name="extras_delete_after_hint">Supprime cette alarme ponctuelle une fois arrêtée.</string>
+
+    <string name="clock_same_time">Même heure</string>
+    <string name="clock_offset_h">%1$s%2$d h</string>
+    <string name="clock_offset_hm">%1$s%2$d h %3$d min</string>
+
+    <string name="action_back">Retour</string>
+    <string name="ring_badge_test">Alarme test</string>
+    <string name="ring_badge_backup">Alarme de secours</string>
+    <string name="ring_badge_recheck">Vous n\'avez pas répondu</string>
+    <plurals name="ring_badge_snoozed">
+        <item quantity="one">Reportée %1$d fois</item>
+        <item quantity="other">Reportée %1$d fois</item>
+    </plurals>
+    <string name="ring_sunrise">Aube</string>
+    <string name="ring_sunrise_hide">Masquer</string>
+    <string name="ring_timer_done">Temps écoulé</string>
+    <string name="ring_snooze_minutes">Reporter · %1$d min</string>
+    <string name="ring_solve_to_snooze">Résoudre pour reporter</string>
+    <plurals name="ring_snoozes_left">
+        <item quantity="one">%1$d rappel restant</item>
+        <item quantity="other">%1$d rappels restants</item>
+    </plurals>
+    <string name="ring_no_more_snoozes">Plus de rappels — levez-vous !</string>
+    <string name="ring_solve_to_dismiss">Résoudre pour arrêter</string>
+    <string name="ring_hold_to_dismiss">Maintenir %1$d s pour arrêter</string>
+    <string name="ring_slide_dismiss">Glisser pour arrêter</string>
+    <string name="ring_slide_stop">Glisser pour stopper</string>
+    <string name="ring_dismiss_alarm">Arrêter l\'alarme</string>
+    <string name="ring_stop_timer">Arrêter le minuteur</string>
+    <string name="ring_missions_dismiss">Terminer pour arrêter</string>
+    <string name="ring_missions_snooze">Terminer pour reporter</string>
+    <string name="ring_way_out">Sortir sans la mission</string>
+    <string name="ring_way_out_hint">Maintenez %1$d s. Enregistré comme arrêt d\'urgence.</string>
+    <string name="ring_way_out_hold">Sortie · maintenir %1$d s</string>
+    <string name="ring_way_out_confirm_title">Arrêter sans la mission ?</string>
+    <string name="ring_way_out_confirm_body">Cela ignore la mission et l\'enregistre dans l\'historique.</string>
+    <string name="ring_way_out_confirm">Arrêter l\'alarme</string>
+    <string name="ring_way_out_in">Sortie disponible dans %1$s</string>
+    <plurals name="ring_way_out_tasks">
+        <item quantity="one">Sortie : %d tâche</item>
+        <item quantity="other">Sortie : %d tâches</item>
+    </plurals>
+    <string name="ring_way_out_progress">Sortie : %1$d sur %2$d</string>
+    <string name="ring_way_out_purpose">Sortir sans la mission</string>
+    <string name="ring_muted_for">Muet · %1$s</string>
+    <plurals name="ring_mute_left">
+        <item quantity="one">Silence %1$d s · %2$d restant</item>
+        <item quantity="other">Silence %1$d s · %2$d restants</item>
+    </plurals>
+    <string name="ring_no_mutes_left">Plus de silences : le son reste actif</string>
+    <string name="ring_youre_up">Vous êtes debout.</string>
+    <string name="ring_youre_up_check">Un contrôle d\'éveil suivra dans quelques minutes.</string>
+    <string name="ring_emergency">Urgence</string>
+    <string name="safe_ring_note">L\'écran normal a rencontré un problème. Résolvez ces calculs pour arrêter l\'alarme.</string>
+    <string name="ring_emergency_body">L\'alarme se tait pendant 3 minutes pour passer un appel. Elle ne s\'arrête pas.</string>
+    <string name="ring_emergency_body_loud">L\'alarme reste en retrait pendant 3 minutes. Après deux pauses, le son continue hors appel.</string>
+    <string name="ring_emergency_call">Appeler ou utiliser le téléphone</string>
+
+    <string name="wake_check_screen_title">Toujours réveillé ?</string>
+    <string name="wake_check_screen_body">Appuyez pour confirmer, sinon l\'alarme resonne.</string>
+
+    <string name="edit_missions_title">Missions de réveil</string>
+    <string name="edit_missions_hint">Terminez-les dans l\'ordre pour arrêter l\'alarme.</string>
+    <string name="edit_missions_snooze_title">Résoudre pour reporter</string>
+    <string name="edit_missions_snooze_hint">Exiger une courte mission avant de reporter.</string>
+    <string name="edit_missions_add">Ajouter une mission</string>
+    <string name="edit_missions_pick_title">Choisir une mission</string>
+    <string name="edit_missions_move_up_named">Monter %1$s</string>
+    <string name="edit_missions_move_down_named">Descendre %1$s</string>
+    <string name="edit_missions_removed">%1$s retirée</string>
+    <string name="edit_missions_difficulty">Difficulté</string>
+    <string name="edit_missions_puzzle_kind">Casse-tête</string>
+    <string name="edit_missions_needs_setup">Configuration requise</string>
+    <string name="edit_missions_setup_done">Prêt : %1$s</string>
+    <string name="edit_missions_set_up">Configurer</string>
+    <string name="edit_missions_change">Changer</string>
+    <string name="edit_missions_preview">Essayer</string>
+    <string name="edit_missions_code_registered">Code enregistré</string>
+    <string name="edit_missions_tag_registered">Tag enregistré</string>
+    <string name="edit_missions_photo_saved">Photo de référence enregistrée</string>
+    <string name="edit_missions_count_math">Calculs</string>
+    <string name="edit_missions_count_memory">Manches</string>
+    <string name="edit_missions_count_typing">Phrases</string>
+    <string name="edit_missions_count_shake">Secousses</string>
+    <string name="edit_missions_count_steps">Pas</string>
+    <string name="edit_missions_count_squats">Squats</string>
+    <string name="edit_missions_count_times">Fois</string>
+    <string name="difficulty_easy">Facile</string>
+    <string name="difficulty_medium">Moyen</string>
+    <string name="difficulty_hard">Difficile</string>
+    <string name="puzzle_sliding">Taquin</string>
+    <string name="puzzle_number_grid">Grille de nombres</string>
+    <string name="puzzle_pattern">Tracé de motif</string>
+
+    <string name="ao_emergency_note_off">Alarme stricte. Une mission impossible est remplacée par une mission de secours, jamais ignorée.</string>
+
+    <string name="edit_missions_count_rounds">Manches</string>
+    <string name="edit_missions_rotate">Changer de mission chaque matin</string>
+    <string name="edit_missions_rotate_hint">Une mission à tour de rôle chaque matin pour éviter l\'habitude.</string>
+    <string name="ring_today_mission">Aujourd\'hui : %1$s</string>
+    <string name="lock_message_window">Protection : alarme dans %1$s, modification verrouillée jusque-là.</string>
+    <string name="lock_message_ringing">Alarme active : modification impossible avant la fin.</string>
+    <string name="lock_duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="lock_duration_hours">%1$d h</string>
+    <string name="lock_banner_unlock_mission">Faire la mission</string>
+    <string name="lock_override_mission_title">Terminez la mission pour déverrouiller</string>
+    <string name="notif_wake_check_text_proof">Ouvrez pour prouver votre éveil, sinon l\'alarme resonne.</string>
+    <string name="wake_check_proof_body">Faites une manche de Focus Tap pour confirmer.</string>
+    <string name="wake_check_proof_body_sums">Résolvez trois calculs pour confirmer.</string>
+</resources>

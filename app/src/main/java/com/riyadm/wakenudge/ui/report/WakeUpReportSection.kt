@@ -14,10 +14,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -41,7 +46,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.domain.model.WakeCheck
+import com.riyadm.wakenudge.domain.stats.AlarmOptimizer
 import com.riyadm.wakenudge.domain.stats.HowItWent
+import com.riyadm.wakenudge.domain.stats.MorningBriefing
+import com.riyadm.wakenudge.domain.stats.MotivationTone
+import com.riyadm.wakenudge.domain.stats.OptimizationKind
 import com.riyadm.wakenudge.ui.components.ConfirmDialog
 import com.riyadm.wakenudge.ui.report.wakeup.DailyReportSheet
 import com.riyadm.wakenudge.ui.report.wakeup.WakeUpReportUiState
@@ -54,7 +63,12 @@ import java.time.Instant
 
 /** Wake-up report: the week at a glance, then the morning record (streaks, checks, how it went, clear). */
 @Composable
-fun WakeUpReportSection(modifier: Modifier = Modifier, viewModel: WakeUpReportViewModel = hiltViewModel()) {
+fun WakeUpReportSection(
+    modifier: Modifier = Modifier,
+    onOpenSleepSounds: () -> Unit = {},
+    onOpenSmartBulb: () -> Unit = {},
+    viewModel: WakeUpReportViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
     val is24 = rememberIs24Hour(state.settings.timeFormat)
@@ -122,6 +136,16 @@ fun WakeUpReportSection(modifier: Modifier = Modifier, viewModel: WakeUpReportVi
         }
         if (state.howWeek.rings > 0) {
             item { HowItWentCard(state.howToday, state.howWeek) }
+        }
+        item(key = "briefing-optimizer") {
+            val briefing = remember(state.stats, state.howWeek) {
+                AlarmOptimizer.analyze(state.stats!!, state.howWeek)
+            }
+            MorningBriefingCard(
+                briefing = briefing,
+                onOpenSleepSounds = onOpenSleepSounds,
+                onOpenSmartBulb = onOpenSmartBulb,
+            )
         }
         item { StreakCard(state.stats!!.currentStreak, state.stats!!.bestStreak) }
         if (state.stats!!.totalWakeUps > 0) {
@@ -235,6 +259,66 @@ private fun StreakCard(current: Int, best: Int) {
                 Text("$current", style = MaterialTheme.typography.headlineLarge)
                 Text(pluralStringResource(R.plurals.morning_streak_days, current, current), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.morning_streak_best, best), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun MorningBriefingCard(
+    briefing: MorningBriefing,
+    onOpenSleepSounds: () -> Unit,
+    onOpenSmartBulb: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val motivationText = when (briefing.motivation) {
+        MotivationTone.STREAK_ACTIVE -> stringResource(R.string.morning_motivation_streak, briefing.streakDays)
+        MotivationTone.FRESH_START -> stringResource(R.string.morning_motivation_fresh)
+        MotivationTone.COMEBACK -> stringResource(R.string.morning_motivation_comeback)
+    }
+    val optText = when (briefing.recommendation) {
+        OptimizationKind.REDUCE_SNOOZES -> stringResource(R.string.morning_opt_snooze_tip, briefing.averageSnoozes)
+        OptimizationKind.CHECK_HARDWARE_MISSIONS -> stringResource(R.string.morning_opt_backup_tip)
+        OptimizationKind.TUNE_MISSION_COMFORT -> stringResource(R.string.morning_opt_wayout_tip)
+        OptimizationKind.BALANCED -> stringResource(R.string.morning_opt_clean_tip)
+    }
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = scheme.primaryContainer,
+        modifier = Modifier.fillMaxWidth().testTag("morning_briefing_card"),
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = scheme.onPrimaryContainer)
+                Text(
+                    stringResource(R.string.morning_motivation_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = scheme.onPrimaryContainer,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            Text(motivationText, style = MaterialTheme.typography.bodyMedium, color = scheme.onPrimaryContainer)
+            Text(
+                stringResource(R.string.morning_optimizer_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = scheme.onPrimaryContainer,
+            )
+            Text(optText, style = MaterialTheme.typography.bodySmall, color = scheme.onPrimaryContainer.copy(alpha = 0.88f))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(
+                    onClick = onOpenSleepSounds,
+                    modifier = Modifier.weight(1f).testTag("report_sleep_sounds_btn"),
+                ) {
+                    Icon(Icons.Outlined.Bedtime, contentDescription = null, modifier = Modifier.padding(end = 6.dp))
+                    Text(stringResource(R.string.morning_opt_sleep_sounds), maxLines = 1)
+                }
+                FilledTonalButton(
+                    onClick = onOpenSmartBulb,
+                    modifier = Modifier.weight(1f).testTag("report_smart_bulb_btn"),
+                ) {
+                    Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.padding(end = 6.dp))
+                    Text(stringResource(R.string.morning_opt_smart_bulb), maxLines = 1)
+                }
             }
         }
     }

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wakereport_avg_wake_time">Среднее время подъёма</string>
+    <string name="wakereport_avg_time_to_wake">Среднее время пробуждения</string>
+    <string name="wakereport_no_mornings">На этой неделе подъёмов ещё не было.</string>
+    <string name="wakereport_no_mornings_week">На этой неделе нет записей о подъёмах.</string>
+    <plurals name="wakereport_mornings_count">
+        <item quantity="one">%1$d утро</item>
+        <item quantity="few">%1$d утра</item>
+        <item quantity="many">%1$d утр</item>
+        <item quantity="other">%1$d утр</item>
+    </plurals>
+    <string name="wakereport_view_daily">Дневной отчёт</string>
+    <string name="wakereport_average_line">Среднее</string>
+    <string name="wakereport_chart_title">Время пробуждения</string>
+    <string name="wakereport_chart_day_wake">%1$s: подъём в %2$s, заняло %3$s</string>
+    <string name="wakereport_chart_day_no_wake">%1$s: нет подъёма</string>
+    <string name="wakereport_chart_day_empty">%1$s: нет будильника</string>
+    <string name="wakereport_chart_day_ringing">%1$s: ещё звонит</string>
+    <string name="wakereport_daily_title">%1$s</string>
+    <string name="wakereport_daily_no_rings">В этот день будильники не звонили.</string>
+    <string name="wakereport_daily_wake_summary">Встал в %1$s · %2$s от первого звонка</string>
+    <string name="wakereport_daily_no_wake_summary">В этот день подъёма не было.</string>
+    <string name="wakereport_ring_first">Первый звонок %1$s</string>
+    <string name="wakereport_ring_took">Заняло %1$s</string>
+    <string name="wakereport_ring_still">Ещё звонит</string>
+    <string name="wakereport_ring_missions">Миссии: %1$d из %2$d</string>
+    <string name="wakereport_ring_missions_none">Без миссий</string>
+    <string name="wakereport_ring_backup_mission">Сработала запасная миссия</string>
+    <string name="wakereport_ring_backup_fired">Сработал запасной сигнал</string>
+    <string name="wakereport_way_out">Использован выход</string>
+    <string name="wakereport_check_passed">Проверка бодрости пройдена</string>
+    <string name="wakereport_check_failed">Проверка бодрости провалена</string>
+    <string name="wakereport_check_pending">Проверка ожидается</string>
+    <string name="wakereport_check_cancelled">Проверка отменена</string>
+    <string name="wakereport_check_none">Без проверки</string>
+    <string name="wakereport_close">Закрыть</string>
+    <string name="wakereport_today">Сегодня</string>
+    <string name="wakereport_clear_history">Очистить историю</string>
+</resources>

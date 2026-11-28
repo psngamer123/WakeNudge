@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_title">Temporizador</string>
+    <string name="timer_new">Nuevo temporizador</string>
+    <string name="timer_quick_start">Inicia un temporizador en un toque</string>
+    <string name="timer_label">Etiqueta (opcional)</string>
+    <string name="timer_add">Añadir</string>
+    <string name="timer_start">Iniciar</string>
+
+    <string name="stopwatch_title">Cronómetro</string>
+    <string name="stopwatch_start">Iniciar</string>
+    <string name="stopwatch_lap">Vuelta</string>
+    <string name="stopwatch_lap_number">Vuelta %1$d</string>
+
+    <string name="clock_title">Reloj mundial</string>
+    <string name="clock_local">Aquí</string>
+    <string name="clock_add_city">Añadir ciudad</string>
+    <string name="clock_search">Buscar ciudades</string>
+    <string name="clock_popular">Ciudades populares</string>
+    <string name="clock_plan_ahead">Planificar</string>
+    <string name="clock_now">Ahora</string>
+
+    <string name="morning_title">Mañana</string>
+    <string name="morning_clear">Borrar historial</string>
+    <string name="morning_clear_title">¿Borrar el historial de despertares?</string>
+    <string name="morning_clear_body">Las rachas y estadísticas vuelven a cero. Tus alarmas no se ven afectadas.</string>
+    <plurals name="morning_streak_days">
+        <item quantity="one">día de racha</item>
+        <item quantity="other">días de racha</item>
+    </plurals>
+    <string name="morning_streak_best">Mejor: %1$d</string>
+    <string name="morning_check_pending">Control de despertar activo</string>
+    <string name="morning_check_waiting">Te preguntará a las %1$s.</string>
+    <string name="morning_check_prompted">Esperando tu respuesta.</string>
+
+    <string name="sleep_title">Planificador de sueño</string>
+    <string name="sleep_mode_wake">Me despierto a las</string>
+    <string name="sleep_mode_bed">Me acuesto a las</string>
+    <string name="sleep_set_alarm">Crear alarma</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_amoled">Negro AMOLED</string>
+    <string name="settings_dynamic">Colores del fondo</string>
+    <string name="settings_dynamic_hint">Usa colores Material You de tu fondo de pantalla.</string>
+    <string name="settings_time_format">Formato de hora</string>
+    <string name="time_format_system">Sistema</string>
+    <string name="time_format_12">12 horas</string>
+    <string name="time_format_24">24 horas</string>
+    <string name="settings_week_start">Inicio de semana</string>
+    <string name="week_system">Sistema</string>
+    <string name="week_monday">Lunes</string>
+    <string name="week_saturday">Sábado</string>
+    <string name="week_sunday">Domingo</string>
+    <string name="settings_haptics">Vibración háptica</string>
+    <string name="settings_haptics_hint">Vibración suave al interactuar con controles.</string>
+    <string name="settings_route">Salida de audio</string>
+    <string name="settings_route_hint">El altavoz del teléfono te despierta aunque haya auriculares.</string>
+    <string name="route_speaker">Altavoz del teléfono</string>
+    <string name="route_system">Seguir sistema</string>
+    <string name="settings_hearing_cap">Proteger audición con auriculares</string>
+    <string name="settings_hearing_cap_hint">Limita el volumen máximo cuando hay auriculares conectados.</string>
+    <string name="settings_hearing_cap_level">Límite en auriculares</string>
+    <string name="settings_defaults">Valores por defecto</string>
+    <string name="settings_defaults_hint">Dificultad, sonido y vibración para nuevas alarmas.</string>
+    <string name="settings_groups">Perfiles</string>
+    <string name="settings_groups_hint">Activa y desactiva grupos de alarmas a la vez.</string>
+    <string name="settings_sleep">Sueño y descanso</string>
+    <string name="settings_sleep_hint">Planificador de sueño y recordatorios.</string>
+    <string name="settings_timers">Temporizadores</string>
+    <string name="settings_timer_sound">Sonido de temporizador</string>
+    <string name="settings_timer_vibrate">Vibrar al terminar</string>
+    <string name="settings_data">Fiabilidad y copia</string>
+    <string name="settings_health">Salud de alarmas</string>
+    <string name="settings_health_hint">Comprueba que tus alarmas puedan sonar y pruébalas.</string>
+    <string name="settings_backup">Copia y restauración</string>
+    <string name="settings_backup_hint">Guarda todo en un archivo local en tu dispositivo.</string>
+    <string name="settings_about">Acerca de WakeNudge</string>
+    <string name="settings_group_alarms">Alarmas</string>
+    <string name="settings_group_ringing">Sonido y temporizadores</string>
+    <string name="settings_group_look">Aspecto</string>
+    <string name="settings_group_about">Acerca de</string>
+    <string name="settings_vacation_holidays">Vacaciones y festivos</string>
+    <string name="settings_vacation_holidays_hint">Pausa alarmas en viajes y omite festivos.</string>
+    <string name="settings_audio_page">Salida de audio y audición</string>
+    <string name="settings_audio_hint">Altavoz o auriculares y límite de volumen.</string>
+    <string name="settings_timers_hint">Sonido y vibración cuando termina un temporizador.</string>
+    <string name="settings_appearance_page">Apariencia y formato</string>
+    <string name="settings_appearance_summary">Tema: %1$s · Reloj: %2$s</string>
+    <string name="settings_format">Reloj y calendario</string>
+    <string name="settings_about_hint">Versión, privacidad y licencias.</string>
+    <string name="settings_source">Código fuente en GitHub</string>
+</resources>

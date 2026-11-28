@@ -243,6 +243,25 @@ class AlarmsViewModel @Inject constructor(
         (global.replaceVacation(previous) as? ActionResult.Locked)?.let { _events.send(AlarmsEvent.Locked(it.lock)) }
     }
 
+    fun createQuickAlarm(minutes: Int, label: String) = viewModelScope.launch {
+        val safeMinutes = minutes.coerceIn(1, 720)
+        val target = time.now().plusMinutes(safeMinutes.toLong())
+        val base = settings.current().defaults.newAlarm(Alarm()).copy(
+            hour = target.hour,
+            minute = target.minute,
+            repeatDaysMask = 0,
+            oneTimeEpochDay = target.toLocalDate().toEpochDay(),
+            enabled = true,
+            deleteAfterUse = true,
+            label = label,
+        )
+        when (val r = actions.save(base)) {
+            is ActionResult.Done -> _events.send(AlarmsEvent.TurnedOn(scheduler.nextTriggerOf(r.value), null))
+            is ActionResult.Locked -> _events.send(AlarmsEvent.Locked(r.lock))
+            ActionResult.NotFound -> Unit
+        }
+    }
+
     private companion object {
         const val TICK_MS = 30_000L
     }

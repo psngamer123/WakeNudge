@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_expressive_title">Tavolozza Expressive 3</string>
+    <string name="theme_preset_default">Salvia classica</string>
+    <string name="theme_preset_sunrise">Corallo alba</string>
+    <string name="theme_preset_aurora">Viola aurora</string>
+    <string name="theme_preset_ocean">Ottanio oceano</string>
+    <string name="theme_preset_emerald">Smeraldo bosco</string>
+    <string name="theme_preset_crimson">Bracia cremisi</string>
+
+    <string name="settings_language">Lingua</string>
+    <string name="settings_language_hint">Scegli subito la lingua dell\'app senza cambiare le impostazioni del telefono.</string>
+    <string name="lang_system">Sistema</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_it">Italiano</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
+
+    <string name="quick_alarms_title">Sveglie rapide</string>
+    <string name="quick_alarms_minutes_chip">+%1$d min</string>
+    <string name="quick_alarms_custom">Altro</string>
+    <string name="quick_alarms_custom_title">Sveglia rapida tra…</string>
+    <string name="quick_alarms_minutes_hint">Minuti (1–720)</string>
+    <string name="quick_alarms_label_default">Sveglia rapida (%1$d min)</string>
+    <string name="quick_alarms_created">Sveglia rapida impostata per le %1$s</string>
+
+    <string name="mission_cat_all">Tutte</string>
+    <string name="mission_cat_brain">Mente</string>
+    <string name="mission_cat_body">Corpo</string>
+    <string name="mission_cat_camera">Stanza &amp; Fotocamera</string>
+    <string name="mission_lab_title">Laboratorio missioni</string>
+    <string name="mission_lab_subtitle">Prova ed esercita qualsiasi missione prima di affidarti al risveglio mattutino.</string>
+    <string name="mission_lab_open">Prova missioni</string>
+    <string name="mission_lab_try">Esercitati</string>
+    <string name="edit_missions_count_rhythm">Round</string>
+
+    <string name="protection_antisabotage_title">Matrice di difesa anti-trucco</string>
+    <string name="protection_antisabotage_body">• Blocco modifiche impedisce disattivazioni all\'ultimo minuto.\n• Volume minimo ripristina l\'audio se abbassato.\n• Silenzio temporaneo mette in pausa solo mentre progredisci nella missione.\n• Ripristino al riavvio riattiva subito la sveglia interrotta.\n• Admin dispositivo blocca chiusura forzata e disinstallazione.</string>
+    <string name="protection_power_off_honest">Limite hardware: per sicurezza, Android non consente ad alcuna app di bloccare il tasto fisico di spegnimento. Se riavvii mentre suona, WakeNudge riprende al massimo volume senza rinvio.</string>
+
+    <string name="morning_motivation_title">Riepilogo mattutino</string>
+    <string name="morning_motivation_streak">Slancio attivo: serie di %1$d giorni! La tua abitudine di risveglio si rafforza.</string>
+    <string name="morning_motivation_fresh">Nuova mattina davanti a te. Completa la missione di oggi per avviare una serie.</string>
+    <string name="morning_motivation_comeback">Ogni mattina è un nuovo inizio. Riduci i rinvii e migliora la tua rapidità.</string>
+    <string name="morning_optimizer_title">Ottimizzatore sveglia</string>
+    <string name="morning_opt_snooze_tip">Media di %.1f rinvii. Attiva rinvio decrescente o risolvi per rinviare.</string>
+    <string name="morning_opt_backup_tip">Di recente è partita una missione di riserva. Apri il Laboratorio per testare sensori e fotocamera.</string>
+    <string name="morning_opt_wayout_tip">Uscita d\'emergenza usata questa settimana. Prova a regolare la difficoltà o Risveglio ritmico.</string>
+    <string name="morning_opt_clean_tip">Prestazione impeccabile! Missioni, protezione volume e rapidità sono ben bilanciate.</string>
+    <string name="morning_opt_sleep_sounds">Suoni sonno</string>
+    <string name="morning_opt_smart_bulb">Lampadina smart</string>
+
+    <string name="bulb_title">Ponte lampadina smart</string>
+    <string name="bulb_settings_summary">Automazione luci HTTPS Cosy Life / Tuya / Home Assistant</string>
+    <string name="bulb_enable">Attiva illuminazione automatica</string>
+    <string name="bulb_enable_hint">Attiva la lampadina su alba, squillo, avviso sonnolenza e risveglio completato.</string>
+    <string name="bulb_simulator_title">Simulatore lampadina live</string>
+    <string name="bulb_phase_off">Spenta</string>
+    <string name="bulb_phase_sunrise">Alba</string>
+    <string name="bulb_phase_ringing">Squillo</string>
+    <string name="bulb_phase_drowsy">Allerta sonno</string>
+    <string name="bulb_phase_awake">Sveglio</string>
+    <string name="bulb_webhook_url">URL webhook HTTPS</string>
+    <string name="bulb_webhook_hint">https://home.example/api/webhook/cosylife</string>
+    <string name="bulb_auth_token">Token Bearer (opzionale)</string>
+    <string name="bulb_auth_hint">Segreto Authorization Bearer opzionale</string>
+    <string name="bulb_brightness">Luminosità target: %1$d%%</string>
+    <string name="bulb_colors_title">Colori per fase</string>
+    <string name="bulb_test_webhook">Testa webhook</string>
+    <string name="bulb_testing">Invio…</string>
+    <string name="bulb_status_idle">Pronto a simulare o inviare JSON HTTPS POST.</string>
+    <string name="bulb_status_ok">Webhook consegnato (HTTP %1$d)</string>
+    <string name="bulb_status_no_url">Inserisci un URL HTTPS per inviare comandi reali (il simulatore funziona offline).</string>
+    <string name="bulb_status_https_only">Sono consentiti solo URL sicuri https://.</string>
+    <string name="bulb_status_error">Invio non riuscito: %1$s</string>
+    <string name="bulb_cosy_life_guide">Nota ponte: le lampadine Wi-Fi (Cosy Life / Tuya) usano webhook cloud o locali. Punta questo endpoint HTTPS a Home Assistant, IFTTT o a un relay TLS locale; WakeNudge invia automaticamente event, power, colorHex e brightness in JSON.</string>
+</resources>

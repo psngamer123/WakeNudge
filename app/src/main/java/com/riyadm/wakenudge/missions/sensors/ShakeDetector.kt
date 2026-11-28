@@ -21,6 +21,10 @@ class ShakeDetector(
     private var lastShakeNs = 0L
     private var hasShake = false
 
+    @Volatile
+    var mechanicalRejected: Boolean = false
+        private set
+
     /** The stroke the hand is in (the excess above the threshold), and where its peak was so far. */
     private var inStroke = false
     private var strokePeak = 0f
@@ -68,7 +72,9 @@ class ShakeDetector(
         if (hasShake && timestampNs - lastShakeNs < refractoryNs) return false
         hasShake = true
         lastShakeNs = timestampNs
-        return !cadence.isMechanicalNow()
+        val mechanical = cadence.isMechanicalNow()
+        mechanicalRejected = mechanical
+        return !mechanical
     }
 
     /**

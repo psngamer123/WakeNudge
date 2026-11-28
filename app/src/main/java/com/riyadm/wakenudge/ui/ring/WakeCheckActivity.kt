@@ -1,5 +1,6 @@
 package com.riyadm.wakenudge.ui.ring
 
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.riyadm.wakenudge.R
+import com.riyadm.wakenudge.core.LocaleHelper
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
 import com.riyadm.wakenudge.domain.model.Difficulty
@@ -47,6 +49,8 @@ import com.riyadm.wakenudge.domain.model.MissionType
 import com.riyadm.wakenudge.engine.WakeCheckController
 import com.riyadm.wakenudge.engine.WakeProof
 import com.riyadm.wakenudge.engine.audio.SoundPreviewer
+import com.riyadm.wakenudge.engine.bulb.BulbPhase
+import com.riyadm.wakenudge.engine.bulb.SmartBulbController
 import com.riyadm.wakenudge.missions.MissionHost
 import com.riyadm.wakenudge.engine.notify.Actions
 import com.riyadm.wakenudge.ui.components.WavyCircularProgress
@@ -68,6 +72,11 @@ class WakeCheckActivity : ComponentActivity() {
     @Inject lateinit var wakeChecks: WakeCheckController
     @Inject lateinit var settingsRepo: SettingsRepository
     @Inject lateinit var previewer: SoundPreviewer
+    @Inject lateinit var smartBulb: SmartBulbController
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,7 +94,19 @@ class WakeCheckActivity : ComponentActivity() {
         setContent {
             val s by settingsRepo.settings.collectAsState(initial = AppSettings())
             val current = prompt
-            WakeNudgeTheme(s.themeMode, s.dynamicColor, s.haptics) {
+            LaunchedEffect(current.alarmId, s.smartBulb.enabled) {
+                if (s.smartBulb.enabled) {
+                    smartBulb.triggerEvent(BulbPhase.DROWSY_ALERT, "", s.smartBulb)
+                } else {
+                    smartBulb.previewPhase(BulbPhase.DROWSY_ALERT, s.smartBulb)
+                }
+            }
+            WakeNudgeTheme(
+                themeMode = s.themeMode,
+                dynamicColor = s.dynamicColor,
+                expressiveTheme = s.expressiveTheme,
+                haptics = s.haptics,
+            ) {
                 // Keyed by the prompt: a second alarm's check arriving while this screen is open starts afresh.
                 key(current) {
                     if (current.proof) {

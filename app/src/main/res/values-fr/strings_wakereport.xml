@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wakereport_avg_wake_time">Heure moyenne de réveil</string>
+    <string name="wakereport_avg_time_to_wake">Temps moyen pour se lever</string>
+    <string name="wakereport_no_mornings">Aucun réveil cette semaine.</string>
+    <string name="wakereport_no_mornings_week">Aucun réveil enregistré cette semaine.</string>
+    <plurals name="wakereport_mornings_count">
+        <item quantity="one">%1$d matin</item>
+        <item quantity="other">%1$d matins</item>
+    </plurals>
+    <string name="wakereport_view_daily">Voir le détail du jour</string>
+    <string name="wakereport_average_line">Moyenne</string>
+    <string name="wakereport_chart_title">Heures de réveil</string>
+    <string name="wakereport_chart_day_wake">%1$s : levé à %2$s, %3$s pour se lever</string>
+    <string name="wakereport_chart_day_no_wake">%1$s : aucun réveil</string>
+    <string name="wakereport_chart_day_empty">%1$s : aucune alarme</string>
+    <string name="wakereport_chart_day_ringing">%1$s : sonne encore</string>
+    <string name="wakereport_daily_title">%1$s</string>
+    <string name="wakereport_daily_no_rings">Aucune alarme n\'a sonné ce jour-là.</string>
+    <string name="wakereport_daily_wake_summary">Levé à %1$s · %2$s après la première sonnerie</string>
+    <string name="wakereport_daily_no_wake_summary">Aucun réveil ce jour-là.</string>
+    <string name="wakereport_ring_first">Première sonnerie %1$s</string>
+    <string name="wakereport_ring_took">Durée %1$s</string>
+    <string name="wakereport_ring_still">Sonne encore</string>
+    <string name="wakereport_ring_missions">Missions %1$d sur %2$d terminées</string>
+    <string name="wakereport_ring_missions_none">Aucune mission</string>
+    <string name="wakereport_ring_backup_mission">Mission de secours utilisée</string>
+    <string name="wakereport_ring_backup_fired">Alarme de secours déclenchée</string>
+    <string name="wakereport_way_out">Sortie de secours utilisée</string>
+    <string name="wakereport_check_passed">Contrôle d\'éveil validé</string>
+    <string name="wakereport_check_failed">Contrôle d\'éveil échoué</string>
+    <string name="wakereport_check_pending">Contrôle d\'éveil en attente</string>
+    <string name="wakereport_check_cancelled">Contrôle d\'éveil annulé</string>
+    <string name="wakereport_check_none">Sans contrôle d\'éveil</string>
+    <string name="wakereport_close">Fermer</string>
+    <string name="wakereport_today">Aujourd\'hui</string>
+    <string name="wakereport_clear_history">Effacer l\'historique</string>
+</resources>

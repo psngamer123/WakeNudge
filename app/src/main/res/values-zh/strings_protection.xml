@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_title">防赖床保护</string>
+    <string name="protection_settings_row">防赖床保护</string>
+    <string name="protection_settings_hint">防止半睡半醒时退出、强行停止或卸载闹钟</string>
+    <string name="protection_intro">每一步都会封堵一个绕过严格闹钟的方法。</string>
+    <string name="protection_status_full">已全面保护</string>
+    <plurals name="protection_status_left">
+        <item quantity="other">还差 %d 步完成全面防逃避保护</item>
+    </plurals>
+    <string name="protection_done">已完成</string>
+    <string name="protection_locked">需先演练一次</string>
+
+    <string name="protection_overlay_title">1. 允许 WakeNudge 返回前台</string>
+    <string name="protection_overlay_body">为 WakeNudge 开启「显示在其他应用上层」。响铃时若切出界面，闹钟会自动弹回。</string>
+    <string name="protection_overlay_open">打开设置</string>
+    <string name="protection_overlay_blocked">若开关灰显或受限：点击确定后点下一步。</string>
+    <string name="protection_overlay_next">下一步</string>
+    <string name="protection_restricted_body">在应用信息中点击右上角菜单，选择「允许受限设置」并验证。</string>
+    <string name="protection_overlay_again">返回设置</string>
+    <string name="protection_overlay_again_body">再次开启「显示在其他应用上层」。</string>
+
+    <string name="protection_battery_title">2. 电池：无限制</string>
+    <string name="protection_battery_body">避免 Android 在夜间限制 WakeNudge 运行。</string>
+    <string name="protection_notifications_title">3. 开启通知</string>
+    <string name="protection_notifications_body">锁屏状态下依靠闹钟通知点亮屏幕。</string>
+    <string name="protection_full_screen_title">4. 全屏闹钟权限</string>
+    <string name="protection_full_screen_body">允许闹钟界面直接显示在锁屏之上。</string>
+    <string name="protection_fix">去修复</string>
+
+    <string name="protection_rehearsal_title">5. 立即演练</string>
+    <string name="protection_rehearsal_body">5 秒后真实响铃并运行任务，确保在开启严格锁定前您能顺利关闭。</string>
+    <string name="protection_rehearsal_none">请先设置一个带任务的闹钟。</string>
+    <string name="protection_rehearsal_try">立即测试</string>
+    <string name="protection_rehearsal_done">已演练</string>
+    <string name="protection_rehearsal_armed">将在几秒后响铃。</string>
+    <string name="protection_rehearsal_failed">无法启动演练。</string>
+
+    <string name="protection_admin_title">6. 禁止强行停止与卸载</string>
+    <string name="protection_admin_body">为 WakeNudge 开启设备管理器权限。无法阻止物理关机。</string>
+    <string name="protection_admin_locked">请先完成第 5 步演练。</string>
+    <string name="protection_admin_restricted">请在应用信息中先开启「允许受限设置」。</string>
+    <string name="protection_admin_turn_on">开启</string>
+    <string name="protection_admin_turn_off">关闭</string>
+    <string name="protection_admin_on">已开启：强行停止与卸载均已拦截。</string>
+    <string name="protection_admin_off">未开启</string>
+    <string name="protection_admin_wait">请先关闭正在响铃或贪睡的闹钟再关闭此项。</string>
+    <string name="protection_admin_system_route">也可在系统「设置 - 安全 - 设备管理应用」中关闭。</string>
+    <string name="protection_admin_turned_off">设备管理器已关闭。</string>
+    <string name="protection_admin_refused">系统未关闭，请在系统安全设置中停用。</string>
+    <string name="protection_admin_explanation">WakeNudge 不会获取擦除或监控权限，仅用于防止误卸载或强行停止。</string>
+    <string name="protection_admin_description">防止半睡半醒时强行停止或卸载闹钟。</string>
+    <string name="protection_admin_disable_warning">关闭后闹钟将可以被强行停止或卸载。</string>
+
+    <string name="protection_limits_title">无法拦截的情况</string>
+    <string name="protection_limits_power">无法拦截物理关机。若重启手机，开机后闹钟会以最大音量无贪睡自动恢复响铃。</string>
+    <string name="protection_limits_other">关机状态下无法响铃。安全模式、电池耗尽或完全静音也可绕过。</string>
+    <string name="protection_open_from_editor">防赖床保护设置</string>
+
+    <string name="ao_way_out_none_hint">责任自负。紧急呼叫和备用任务仍会保留。</string>
+    <string name="ao_way_out_none_locked">需先完成此闹钟的演练。</string>
+    <string name="ao_way_out_none_title">移除紧急退出？</string>
+    <plurals name="ao_way_out_none_body">
+        <item quantity="other">移除后只能通过重启手机（最多 %d 次）或安全模式停止闹钟。</item>
+    </plurals>
+    <string name="ao_way_out_none_confirm">移除</string>
+
+    <string name="preflight_title">已保存。响铃前提示：</string>
+    <string name="preflight_permission_camera">未授予相机权限，%1$s 任务无法运行。</string>
+    <string name="preflight_permission_activity">未授予健身运动权限，步数将改用运动传感器。</string>
+    <string name="preflight_nfc_off">NFC 已关闭，无法读取标签。</string>
+    <string name="preflight_not_set_up">%1$s 任务尚未完成配置。</string>
+    <string name="preflight_no_hardware">此手机缺少 %1$s 所需硬件，将自动使用备用任务。</string>
+    <string name="preflight_motion_screen_reader">已开启屏幕朗读，%1$s 需要移动手机。</string>
+    <string name="preflight_allow">允许</string>
+    <string name="preflight_open_nfc">打开 NFC 设置</string>
+    <string name="preflight_rehearse">此闹钟尚未演练过，建议立即测试。</string>
+    <string name="preflight_ok">确定</string>
+
+    <string name="health_title_device_admin">设备管理器</string>
+    <string name="health_detail_device_admin_on">已开启：强行停止与卸载已被拦截。</string>
+</resources>

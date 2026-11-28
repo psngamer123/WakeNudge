@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wakereport_avg_wake_time">Hora media al despertar</string>
+    <string name="wakereport_avg_time_to_wake">Tiempo medio al despertar</string>
+    <string name="wakereport_no_mornings">Sin despertares esta semana todavía.</string>
+    <string name="wakereport_no_mornings_week">No hay despertares registrados esta semana.</string>
+    <plurals name="wakereport_mornings_count">
+        <item quantity="one">%1$d mañana</item>
+        <item quantity="other">%1$d mañanas</item>
+    </plurals>
+    <string name="wakereport_view_daily">Ver informe diario</string>
+    <string name="wakereport_average_line">Promedio</string>
+    <string name="wakereport_chart_title">Horas de despertar</string>
+    <string name="wakereport_chart_day_wake">%1$s: arriba a las %2$s, %3$s en despertar</string>
+    <string name="wakereport_chart_day_no_wake">%1$s: sin despertar</string>
+    <string name="wakereport_chart_day_empty">%1$s: sin alarma</string>
+    <string name="wakereport_chart_day_ringing">%1$s: aún sonando</string>
+    <string name="wakereport_daily_title">%1$s</string>
+    <string name="wakereport_daily_no_rings">Ninguna alarma sonó este día.</string>
+    <string name="wakereport_daily_wake_summary">Despierto a las %1$s · %2$s desde el primer toque</string>
+    <string name="wakereport_daily_no_wake_summary">Sin despertar este día.</string>
+    <string name="wakereport_ring_first">Primer toque %1$s</string>
+    <string name="wakereport_ring_took">Tardó %1$s</string>
+    <string name="wakereport_ring_still">Aún sonando</string>
+    <string name="wakereport_ring_missions">Misiones %1$d de %2$d hechas</string>
+    <string name="wakereport_ring_missions_none">Sin misiones</string>
+    <string name="wakereport_ring_backup_mission">Se usó una misión de respaldo</string>
+    <string name="wakereport_ring_backup_fired">Sonó la alarma de respaldo</string>
+    <string name="wakereport_way_out">Salida de emergencia usada</string>
+    <string name="wakereport_check_passed">Comprobación superada</string>
+    <string name="wakereport_check_failed">Comprobación fallida</string>
+    <string name="wakereport_check_pending">Comprobación pendiente</string>
+    <string name="wakereport_check_cancelled">Comprobación cancelada</string>
+    <string name="wakereport_check_none">Sin comprobación</string>
+    <string name="wakereport_close">Cerrar</string>
+    <string name="wakereport_today">Hoy</string>
+    <string name="wakereport_clear_history">Borrar historial</string>
+</resources>

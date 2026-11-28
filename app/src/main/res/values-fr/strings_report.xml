@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_report">Rapports</string>
+    <string name="report_title">Rapports</string>
+    <string name="report_tab_wake">Réveil</string>
+    <string name="report_tab_sleep">Sommeil</string>
+    <string name="report_tab_habits">Habitudes</string>
+    <string name="report_week_this">Cette semaine</string>
+    <string name="report_week_last">Semaine dernière</string>
+    <string name="report_week_previous">Semaine précédente</string>
+    <string name="report_week_next">Semaine suivante</string>
+    <string name="report_week_range">%1$s – %2$s</string>
+    <string name="report_habits_placeholder">Ajoutez une habitude pour suivre votre semaine.</string>
+    <string name="feature_coming">Bientôt disponible.</string>
+    <string name="sleep_track_title">Suivre mon sommeil</string>
+    <string name="sleep_track_open">Suivre mon sommeil</string>
+    <string name="sleep_track_entry_summary">Analyse votre nuit à l\'aide du téléphone posé sur le lit</string>
+    <string name="sleep_sounds_title">Sons pour dormir</string>
+    <string name="sleep_sounds_entry_summary">Ambiances calmes qui diminuent quand vous vous endormez</string>
+    <string name="habits_title">Habitudes</string>
+    <string name="habits_open">Ouvrir habitudes</string>
+</resources>

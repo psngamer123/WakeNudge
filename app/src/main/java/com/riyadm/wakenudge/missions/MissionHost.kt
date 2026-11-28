@@ -69,6 +69,7 @@ import com.riyadm.wakenudge.missions.photo.PhotoMission
 import com.riyadm.wakenudge.missions.photo.PhotoSetup
 import com.riyadm.wakenudge.missions.photo.PhotoSignature
 import com.riyadm.wakenudge.missions.puzzle.PuzzleMission
+import com.riyadm.wakenudge.missions.rhythm.RhythmMission
 import com.riyadm.wakenudge.missions.scan.QrMission
 import com.riyadm.wakenudge.missions.scan.QrSetup
 import com.riyadm.wakenudge.missions.sensors.ShakeMission
@@ -323,6 +324,7 @@ private fun MissionContent(config: MissionConfig, onInteraction: () -> Unit, onD
             MissionType.PUZZLE -> PuzzleMission(config, onInteraction, onDone)
             MissionType.PHOTO -> PhotoMission(config, onInteraction, onDone)
             MissionType.FOCUS_TAP -> FocusMission(config, onInteraction, onDone)
+            MissionType.RHYTHM -> RhythmMission(config, onInteraction, onDone)
     }
 }
 

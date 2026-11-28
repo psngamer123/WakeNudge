@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wakereport_avg_wake_time">Ora media di risveglio</string>
+    <string name="wakereport_avg_time_to_wake">Tempo medio per alzarsi</string>
+    <string name="wakereport_no_mornings">Nessun risveglio questa settimana.</string>
+    <string name="wakereport_no_mornings_week">Nessun risveglio registrato questa settimana.</string>
+    <plurals name="wakereport_mornings_count">
+        <item quantity="one">%1$d mattina</item>
+        <item quantity="other">%1$d mattine</item>
+    </plurals>
+    <string name="wakereport_view_daily">Vedi report giornaliero</string>
+    <string name="wakereport_average_line">Media</string>
+    <string name="wakereport_chart_title">Orari di risveglio</string>
+    <string name="wakereport_chart_day_wake">%1$s: alzato alle %2$s, %3$s per alzarsi</string>
+    <string name="wakereport_chart_day_no_wake">%1$s: nessun risveglio</string>
+    <string name="wakereport_chart_day_empty">%1$s: nessuna sveglia</string>
+    <string name="wakereport_chart_day_ringing">%1$s: sta suonando</string>
+    <string name="wakereport_daily_title">%1$s</string>
+    <string name="wakereport_daily_no_rings">Nessuna sveglia ha suonato in questo giorno.</string>
+    <string name="wakereport_daily_wake_summary">Alzato alle %1$s · %2$s dal primo squillo</string>
+    <string name="wakereport_daily_no_wake_summary">Nessun risveglio in questo giorno.</string>
+    <string name="wakereport_ring_first">Primo squillo %1$s</string>
+    <string name="wakereport_ring_took">Impiegato %1$s</string>
+    <string name="wakereport_ring_still">Sta suonando</string>
+    <string name="wakereport_ring_missions">Missioni %1$d di %2$d completate</string>
+    <string name="wakereport_ring_missions_none">Nessuna missione</string>
+    <string name="wakereport_ring_backup_mission">Usata missione di riserva</string>
+    <string name="wakereport_ring_backup_fired">Suonata sveglia di riserva</string>
+    <string name="wakereport_way_out">Uscita d\'emergenza usata</string>
+    <string name="wakereport_check_passed">Controllo risveglio superato</string>
+    <string name="wakereport_check_failed">Controllo risveglio fallito</string>
+    <string name="wakereport_check_pending">Controllo risveglio in attesa</string>
+    <string name="wakereport_check_cancelled">Controllo risveglio annullato</string>
+    <string name="wakereport_check_none">Nessun controllo</string>
+    <string name="wakereport_close">Chiudi</string>
+    <string name="wakereport_today">Oggi</string>
+    <string name="wakereport_clear_history">Cancella cronologia</string>
+</resources>

@@ -327,7 +327,7 @@ class LockCoverageTest {
             "toggle" to Kind.GUARDED, "delete" to Kind.GUARDED, "skipNext" to Kind.GUARDED, "setGroupEnabled" to Kind.GUARDED,
             "activateProfileOnly" to Kind.GUARDED, "undoProfileOnly" to Kind.GUARDED, "setVacation" to Kind.GUARDED,
             "undoPause" to Kind.GUARDED, "undoDelete" to Kind.STRENGTHENS, "clearSkip" to Kind.STRENGTHENS,
-            "duplicate" to Kind.STRENGTHENS, "setFilter" to Kind.NONE, "getState" to Kind.NONE, "getEvents" to Kind.NONE,
+            "duplicate" to Kind.STRENGTHENS, "createQuickAlarm" to Kind.STRENGTHENS, "setFilter" to Kind.NONE, "getState" to Kind.NONE, "getEvents" to Kind.NONE,
             // Read-only look at the next alarm, and a flag for a one-time card: neither changes an alarm.
             "refreshReadiness" to Kind.NONE, "getReadiness" to Kind.NONE, "dismissLevelsCard" to Kind.NONE,
         ),

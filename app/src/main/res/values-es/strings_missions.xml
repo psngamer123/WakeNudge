@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mission_title_math">Cálculo mental</string>
+    <string name="mission_title_memory">Secuencia de memoria</string>
+    <string name="mission_title_typing">Escribir frase</string>
+    <string name="mission_title_qr">Código QR o barras</string>
+    <string name="mission_title_nfc">Etiqueta NFC</string>
+    <string name="mission_title_shake">Agitar teléfono</string>
+    <string name="mission_title_steps">Caminar pasos</string>
+    <string name="mission_title_squats">Hacer sentadillas</string>
+    <string name="mission_title_puzzle">Rompecabezas</string>
+    <string name="mission_title_photo">Foto de lugar</string>
+    <string name="mission_title_focus">Toque de enfoque</string>
+    <string name="mission_title_rhythm">Despierta ritmos</string>
+
+    <string name="mission_desc_math">Resuelve operaciones aritméticas antes de apagar la alarma.</string>
+    <string name="mission_desc_memory">Observa y repite la secuencia iluminada.</string>
+    <string name="mission_desc_typing">Copia con exactitud una frase motivadora.</string>
+    <string name="mission_desc_qr">Escanea un código registrado en otra habitación.</string>
+    <string name="mission_desc_nfc">Acerca el teléfono a una etiqueta NFC registrada.</string>
+    <string name="mission_desc_shake">Agita el teléfono con ritmo natural hasta completar la meta.</string>
+    <string name="mission_desc_steps">Camina el número de pasos pedido fuera de la cama.</string>
+    <string name="mission_desc_squats">Haz sentadillas sujetando el teléfono en el pecho.</string>
+    <string name="mission_desc_puzzle">Completa el tablero lógico para demostrar que estás despierto.</string>
+    <string name="mission_desc_photo">Enfoca la cámara al lugar que fotografiaste previamente.</string>
+    <string name="mission_desc_focus">Toca solo las figuras indicadas e ignora los distractores.</string>
+    <string name="mission_desc_rhythm">Observa y escucha el patrón rítmico de 4 pads y repítelo igual.</string>
+
+    <string name="mission_rhythm_prompt">Repite el ritmo</string>
+    <string name="mission_rhythm_watch">Escucha y observa…</string>
+    <string name="mission_rhythm_your_turn">Tu turno — toca los %1$d pulsos</string>
+    <string name="mission_rhythm_wrong">¡Fuera de ritmo! Mira la secuencia de nuevo.</string>
+    <string name="mission_rhythm_round">Ronda %1$d de %2$d</string>
+    <string name="mission_rhythm_pad_named">Pad rítmico %1$d</string>
+
+    <string name="mission_anticheat_mechanical">Movimiento mecánico repetitivo detectado — muévete de forma natural y variada.</string>
+    <string name="mission_anticheat_dark_lens">Lente tapada o habitación muy oscura — destapa la cámara o enciende la luz.</string>
+    <string name="mission_anticheat_squat_depth">Sentadilla completa: sostén el teléfono en el pecho y flexiona de forma constante.</string>
+</resources>

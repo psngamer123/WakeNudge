@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mission_title_math">Calcul mental</string>
+    <string name="mission_title_memory">Mémoire</string>
+    <string name="mission_title_typing">Saisie</string>
+    <string name="mission_title_qr">Code QR ou code-barres</string>
+    <string name="mission_title_nfc">Tag NFC</string>
+    <string name="mission_title_shake">Secouer</string>
+    <string name="mission_title_steps">Pas</string>
+    <string name="mission_title_squats">Squats</string>
+    <string name="mission_title_puzzle">Casse-tête</string>
+    <string name="mission_title_photo">Photo</string>
+
+    <string name="mission_desc_math">Résolvez des calculs sur un grand clavier.</string>
+    <string name="mission_desc_memory">Observez les cases s\'allumer puis répétez la séquence.</string>
+    <string name="mission_desc_typing">Recopiez exactement la phrase affichée.</string>
+    <string name="mission_desc_qr">Scannez un code QR ou code-barres placé hors du lit.</string>
+    <string name="mission_desc_nfc">Approchez votre téléphone d\'un tag NFC éloigné du lit.</string>
+    <string name="mission_desc_shake">Secouez votre téléphone jusqu\'à remplir la jauge.</string>
+    <string name="mission_desc_steps">Marchez un certain nombre de pas mesurés par le capteur.</string>
+    <string name="mission_desc_squats">Faites des squats en tenant le téléphone contre la poitrine.</string>
+    <string name="mission_desc_puzzle">Remettez des tuiles dans l\'ordre, trouvez les nombres ou tracez un motif.</string>
+    <string name="mission_desc_photo">Rendez-vous à l\'endroit photographié et cadrez-le.</string>
+
+    <string name="mission_unsupported_camera">Ce téléphone n\'a pas de caméra pour cette mission.</string>
+    <string name="mission_unsupported_nfc">Ce téléphone n\'a pas de puce NFC.</string>
+    <string name="mission_unsupported_motion">Ce téléphone n\'a pas de capteur de mouvement.</string>
+    <string name="mission_unsupported_generic">Cette mission n\'est pas disponible ici.</string>
+
+    <string name="mission_step_of">Mission %1$d sur %2$d</string>
+    <string name="mission_preview_label">Aperçu</string>
+    <string name="mission_skip">Passer</string>
+    <string name="mission_close_preview">Fermer l\'aperçu</string>
+    <string name="mission_all_done">Terminé !</string>
+    <string name="mission_chip_done">terminée</string>
+    <string name="mission_chip_current">en cours</string>
+    <string name="mission_chip_upcoming">à suivre</string>
+    <string name="mission_not_set_up_title">Non configurée</string>
+    <string name="mission_not_set_up_body">%1$s nécessite une configuration initiale dans l\'éditeur.</string>
+    <string name="mission_counter_description">%1$d sur %2$d</string>
+
+    <string name="mission_backup_title">Mission de secours</string>
+    <string name="mission_backup_why_not_set_up">%1$s n\'a jamais été configurée.</string>
+    <string name="mission_backup_why_broken">La configuration enregistrée de %1$s est illisible.</string>
+    <string name="mission_backup_why_camera">La caméra n\'a pas pu démarrer.</string>
+    <string name="mission_backup_why_dark">La caméra reste noire même avec la lampe.</string>
+    <string name="mission_backup_why_sensor">Le capteur de mouvement ne répond pas.</string>
+    <string name="mission_backup_why_permission">%1$s manque une autorisation.</string>
+    <string name="mission_backup_why_nfc">Le NFC est désactivé.</string>
+    <plurals name="mission_backup_steps">
+        <item quantity="one">Faites plutôt %d étape de secours.</item>
+        <item quantity="other">Faites plutôt ces %d étapes de secours.</item>
+    </plurals>
+    <plurals name="mission_backup_instead">
+        <item quantity="one">Faire %d étape de secours</item>
+        <item quantity="other">Faire %d étapes de secours</item>
+    </plurals>
+
+    <string name="mission_allow_access">Autoriser</string>
+    <string name="mission_open_app_settings">Ouvrir paramètres</string>
+    <string name="mission_permission_denied_forever">%1$s\n\nPermission refusée. Activez-la dans les paramètres de l\'application.</string>
+    <string name="mission_camera_permission_title">Accès caméra requis</string>
+    <string name="mission_camera_permission_scan">La caméra sert uniquement à lire le code localement.</string>
+    <string name="mission_camera_permission_photo">La caméra compare localement l\'image à votre photo de référence.</string>
+    <string name="mission_camera_failed_title">Caméra indisponible</string>
+    <string name="mission_camera_failed_body">Fermez les autres apps utilisant la caméra et réessayez.</string>
+    <string name="mission_torch_on">Allumer la lampe</string>
+    <string name="mission_torch_off">Éteindre la lampe</string>
+
+    <string name="mission_math_progress">Calcul %1$d sur %2$d</string>
+    <string name="mission_math_answer_hint">Votre réponse</string>
+    <string name="mission_math_wrong">Incorrect, réessayez</string>
+    <string name="mission_math_delete">Effacer</string>
+    <string name="mission_math_submit">Valider</string>
+    <string name="mission_math_example_easy">Exemples : 7 + 5 ou 9 − 4</string>
+    <string name="mission_math_example_medium">Exemples : 27 + 6 ou 7 × 4</string>
+    <string name="mission_math_example_hard">Exemples : 38 + 47 ou 7 × 8 + 23</string>
+
+    <string name="mission_memory_progress">Manche %1$d sur %2$d</string>
+    <string name="mission_memory_watch">Observez le motif</string>
+    <string name="mission_memory_your_turn">À vous : case %1$d sur %2$d</string>
+    <string name="mission_memory_done">Motif terminé</string>
+    <string name="mission_memory_tile">Case %1$d</string>
+    <string name="mission_memory_tile_lit">Allumée</string>
+
+    <string name="mission_typing_progress">Phrase %1$d sur %2$d</string>
+    <string name="mission_typing_field_label">Recopiez la phrase ci-dessus</string>
+    <string name="mission_typing_start">Commencez à taper</string>
+    <string name="mission_typing_on_track">Très bien</string>
+    <string name="mission_typing_mistake">Vérifiez le caractère %1$d</string>
+
+    <string name="mission_scan_prompt">Scannez votre code</string>
+    <string name="mission_scan_target">Code attendu : %1$s</string>
+    <string name="mission_scan_target_unknown">Cherchez le code enregistré.</string>
+    <string name="mission_scan_progress">Scan %1$d sur %2$d</string>
+    <string name="mission_scan_searching">Pointez la caméra vers le code</string>
+    <string name="mission_scan_found">Trouvé !</string>
+    <string name="mission_scan_wrong">Mauvais code. Trouvez celui que vous avez enregistré.</string>
+    <string name="mission_setup_qr_title">Enregistrer un code</string>
+    <string name="mission_setup_qr_prompt">Scannez le code à utiliser</string>
+    <string name="mission_setup_qr_hint">Placez ce code loin de votre lit pour vous obliger à vous lever.</string>
+    <string name="mission_setup_qr_found">%1$s trouvé</string>
+    <string name="mission_setup_qr_found_body">Contenu : %1$s</string>
+    <string name="mission_setup_use_code">Utiliser ce code</string>
+    <string name="mission_setup_scan_another">Scanner un autre</string>
+
+    <string name="mission_nfc_prompt">Approchez votre tag NFC</string>
+    <string name="mission_nfc_hint">Collez le dos du téléphone contre le tag.</string>
+    <string name="mission_nfc_progress">Lecture %1$d sur %2$d</string>
+    <string name="mission_nfc_waiting">En attente du tag…</string>
+    <string name="mission_nfc_found">Tag reconnu !</string>
+    <string name="mission_nfc_wrong">Tag différent. Trouvez le vôtre.</string>
+    <string name="mission_nfc_missing_title">Pas de NFC sur cet appareil</string>
+    <string name="mission_nfc_off_title">NFC désactivé</string>
+    <string name="mission_nfc_off_body">Activez le NFC dans les réglages rapides.</string>
+    <string name="mission_nfc_open_settings">Paramètres NFC</string>
+    <string name="mission_nfc_locked_title">Rien ne se passe ?</string>
+    <string name="mission_nfc_locked_body">Déverrouillez l\'écran si votre téléphone bloque le NFC verrouillé.</string>
+    <string name="mission_nfc_unlock">Déverrouiller</string>
+    <string name="mission_setup_nfc_title">Enregistrer un tag NFC</string>
+    <string name="mission_setup_nfc_prompt">Approchez le tag à enregistrer</string>
+    <string name="mission_setup_nfc_hint">Placez le tag dans une autre pièce.</string>
+    <string name="mission_setup_nfc_found">Tag trouvé</string>
+    <string name="mission_setup_nfc_found_body">ID %1$s</string>
+    <string name="mission_setup_nfc_use">Utiliser ce tag</string>
+    <string name="mission_setup_nfc_try_another">Essayer un autre</string>
+    <string name="mission_setup_nfc_random_title">Tag incompatible</string>
+    <string name="mission_setup_nfc_random_body">Ce tag change d\'identifiant à chaque lecture.</string>
+
+    <string name="mission_shake_prompt">Secouez le téléphone !</string>
+    <string name="mission_shake_hint">Des secousses franches comptent, pas les petits mouvements.</string>
+    <plurals name="mission_shake_caption">
+        <item quantity="one">sur %1$d secousse</item>
+        <item quantity="other">sur %1$d secousses</item>
+    </plurals>
+    <plurals name="mission_steps_prompt">
+        <item quantity="one">Marchez %1$d pas</item>
+        <item quantity="other">Marchez %1$d pas</item>
+    </plurals>
+    <plurals name="mission_steps_caption">
+        <item quantity="one">sur %1$d pas</item>
+        <item quantity="other">sur %1$d pas</item>
+    </plurals>
+    <plurals name="mission_squats_caption">
+        <item quantity="one">sur %1$d squat</item>
+        <item quantity="other">sur %1$d squats</item>
+    </plurals>
+    <string name="mission_steps_source_counter">Comptage via le podomètre matériel.</string>
+    <string name="mission_steps_source_detector">Comptage via le détecteur de pas.</string>
+    <string name="mission_steps_source_motion">Comptage via l\'accéléromètre. Marchez normalement.</string>
+    <string name="mission_steps_permission_title">Autoriser le podomètre</string>
+    <string name="mission_steps_permission_rationale">Android exige l\'autorisation Activité physique pour lire les pas.</string>
+    <string name="mission_steps_use_motion">Utiliser le capteur de mouvement</string>
+    <string name="mission_squats_prompt">Descendez puis remontez</string>
+    <string name="mission_squats_hint">Tenez le téléphone contre la poitrine à deux mains.</string>
+    <string name="mission_squats_cue_ready">Préparez-vous…</string>
+    <string name="mission_squats_cue_down">Descendez</string>
+    <string name="mission_squats_cue_up">Remontez</string>
+    <string name="mission_squats_cue_done">Bien joué</string>
+
+    <string name="mission_puzzle_progress">Casse-tête %1$d sur %2$d</string>
+    <string name="mission_puzzle_sliding_prompt">Remettez les tuiles en ordre</string>
+    <string name="mission_puzzle_sliding_hint">Touchez ou glissez une tuile vers la case vide.</string>
+    <string name="mission_puzzle_tile">Tuile %1$d</string>
+    <string name="mission_puzzle_tiles_placed">%1$d sur %2$d placées</string>
+    <string name="mission_puzzle_grid_prompt">Trouvez %1$d</string>
+    <string name="mission_puzzle_grid_done">Tout trouvé !</string>
+    <string name="mission_puzzle_grid_hint">Touchez les nombres de 1 à %1$d dans l\'ordre.</string>
+    <string name="mission_puzzle_grid_progress">%1$d sur %2$d trouvés</string>
+    <string name="mission_puzzle_number">Nombre %1$d</string>
+    <string name="mission_puzzle_pattern_prompt">Tracez le motif</string>
+    <string name="mission_puzzle_pattern_hint">Glissez sur les points numérotés à partir de 1.</string>
+    <string name="mission_puzzle_pattern_progress">%1$d sur %2$d points</string>
+    <string name="mission_puzzle_pattern_description">Tracez dans l\'ordre : %1$s</string>
+    <string name="mission_puzzle_dot_connected">Connecté</string>
+    <string-array name="mission_dot_names">
+        <item>haut gauche</item>
+        <item>haut milieu</item>
+        <item>haut droite</item>
+        <item>milieu gauche</item>
+        <item>centre</item>
+        <item>milieu droite</item>
+        <item>bas gauche</item>
+        <item>bas milieu</item>
+        <item>bas droite</item>
+    </string-array>
+
+    <string name="mission_photo_prompt">Trouvez votre repère</string>
+    <string name="mission_photo_hint">Cadrez l\'endroit photographié sous le même angle.</string>
+    <string name="mission_photo_progress">Lieu %1$d sur %2$d</string>
+    <string name="mission_photo_searching">Continuez à cadrer…</string>
+    <string name="mission_photo_hold">Ne bougez plus…</string>
+    <string name="mission_photo_matched">Correspondance !</string>
+    <string name="mission_photo_percent">%1$d%%</string>
+    <string name="mission_photo_needed">Requis %1$d%%</string>
+    <string name="mission_photo_meter_description">Correspondance %1$d pour cent, %2$d pour cent requis. %3$s</string>
+    <string name="mission_photo_reference_description">Photo de référence</string>
+    <string name="mission_photo_broken_title">Photo de référence illisible</string>
+    <string name="mission_photo_broken_body">Reprenez la photo dans les paramètres de l\'alarme.</string>
+    <string name="mission_setup_photo_title">Enregistrer une photo</string>
+    <string name="mission_setup_photo_prompt">Cadrez le lieu cible</string>
+    <string name="mission_setup_photo_hint">Choisissez un endroit hors du lit, comme le lavabo ou la cafetière.</string>
+    <string name="mission_setup_photo_tip">Tenez le téléphone comme au réveil puis appuyez sur le bouton.</string>
+    <string name="mission_setup_photo_too_plain">Image trop sombre ou uniforme. Allumez la lampe ou visez un objet détaillé.</string>
+    <string name="mission_setup_photo_capture">Prendre la photo</string>
+    <string name="mission_setup_photo_review">Utiliser cette photo ?</string>
+    <string name="mission_setup_photo_review_hint">Seule une empreinte visuelle locale est conservée.</string>
+    <string name="mission_setup_photo_use">Utiliser</string>
+    <string name="mission_setup_photo_retake">Reprendre</string>
+    <string name="mission_setup_cancel">Annuler</string>
+
+    <string-array name="mission_phrases_easy">
+        <item>bonjour le soleil brille</item>
+        <item>le jour se leve</item>
+        <item>debout pour la journee</item>
+        <item>le cafe est pret</item>
+        <item>un beau matin commence</item>
+        <item>ouvre la fenetre vite</item>
+    </string-array>
+    <string-array name="mission_phrases_medium">
+        <item>chaque matin est un nouveau depart</item>
+        <item>un grand verre d eau aide a se lever</item>
+        <item>la lumiere du matin reveille en douceur</item>
+        <item>les pieds au sol et c est parti</item>
+    </string-array>
+    <string-array name="mission_phrases_hard">
+        <item>Bonjour ! Le cafe coule et une belle journee commence.</item>
+        <item>Respire profondement, etire-toi et profite du soleil.</item>
+        <item>Un grand voyage commence toujours par un premier pas.</item>
+    </string-array>
+
+    <string name="mission_title_focus">Focus Tap</string>
+    <string name="mission_desc_focus">Touchez uniquement la forme demandée ; toute erreur recommence la manche.</string>
+    <string name="mission_focus_prompt">Touchez uniquement : %1$s</string>
+    <string name="mission_focus_progress">Manche %1$d sur %2$d</string>
+    <string name="mission_focus_hits">%1$d sur %2$d</string>
+    <string name="mission_focus_wrong">Pas celle-là. Manche réinitialisée.</string>
+    <string name="mission_focus_now">Maintenant : %1$s</string>
+    <string name="mission_focus_its_it">C\'est bon</string>
+    <string name="mission_focus_not_it">Pas celle-ci</string>
+    <string name="mission_focus_done">Terminé</string>
+    <string name="mission_focus_blue_circle">cercle bleu</string>
+    <string name="mission_focus_blue_square">carré bleu</string>
+    <string name="mission_focus_blue_triangle">triangle bleu</string>
+    <string name="mission_focus_blue_diamond">losange bleu</string>
+    <string name="mission_focus_orange_circle">cercle orange</string>
+    <string name="mission_focus_orange_square">carré orange</string>
+    <string name="mission_focus_orange_triangle">triangle orange</string>
+    <string name="mission_focus_orange_diamond">losange orange</string>
+
+    <string name="mission_note_qr">Très efficace : collez un code dans une autre pièce.</string>
+    <string name="mission_note_math">Possible à moitié endormi.</string>
+    <string name="mission_note_photo">Sensible aux changements d\'éclairage.</string>
+    <string name="mission_note_steps">Peut être trompé par secousses.</string>
+
+    <string name="mission_title_rhythm">Éveil rythmique</string>
+    <string name="mission_desc_rhythm">Observez et écoutez la séquence sur 4 pads, puis reproduisez le rythme.</string>
+    <string name="mission_rhythm_prompt">Répétez le rythme</string>
+    <string name="mission_rhythm_watch">Écoutez et observez…</string>
+    <string name="mission_rhythm_your_turn">À vous — tapez les %1$d temps</string>
+    <string name="mission_rhythm_wrong">Hors rythme ! Regardez à nouveau.</string>
+    <string name="mission_rhythm_round">Manche %1$d sur %2$d</string>
+    <string name="mission_rhythm_pad_named">Pad rythmique %1$d</string>
+
+    <string name="mission_anticheat_mechanical">Mouvement mécanique répétitif détecté — bougez naturellement à rythme varié.</string>
+    <string name="mission_anticheat_dark_lens">Objectif couvert ou trop sombre — découvrez la caméra ou allumez la lumière.</string>
+    <string name="mission_anticheat_squat_depth">Amplitude complète requise : tenez le téléphone contre la poitrine et fléchissez bien.</string>
+</resources>

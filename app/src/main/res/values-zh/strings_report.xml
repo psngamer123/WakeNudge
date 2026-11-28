@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_report">报告</string>
+    <string name="report_title">报告</string>
+    <string name="report_tab_wake">起床</string>
+    <string name="report_tab_sleep">睡眠</string>
+    <string name="report_tab_habits">习惯</string>
+    <string name="report_week_this">本周</string>
+    <string name="report_week_last">上周</string>
+    <string name="report_week_previous">前一周</string>
+    <string name="report_week_next">下一周</string>
+    <string name="report_week_range">%1$s – %2$s</string>
+    <string name="report_habits_placeholder">添加习惯以查看每周记录。</string>
+    <string name="feature_coming">敬请期待。</string>
+    <string name="sleep_track_title">追踪睡眠</string>
+    <string name="sleep_track_open">追踪睡眠</string>
+    <string name="sleep_track_entry_summary">将手机放在床边监测夜间睡眠状态</string>
+    <string name="sleep_sounds_title">助眠音效</string>
+    <string name="sleep_sounds_entry_summary">伴您入睡后自动渐弱停止的舒缓声音</string>
+    <string name="habits_title">习惯</string>
+    <string name="habits_open">打开习惯</string>
+</resources>

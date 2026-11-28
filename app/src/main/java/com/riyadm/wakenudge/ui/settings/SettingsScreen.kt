@@ -18,7 +18,9 @@ import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.FolderSpecial
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Timer
@@ -59,6 +61,8 @@ class SettingsNav(
     val appearance: () -> Unit,
     val audio: () -> Unit,
     val timers: () -> Unit,
+    val missionLab: () -> Unit = {},
+    val smartBulb: () -> Unit = {},
 )
 
 /**
@@ -117,6 +121,12 @@ fun SettingsScreen(nav: SettingsNav, modifier: Modifier = Modifier, viewModel: S
                     }
                     item { shape ->
                         NavRow(stringResource(R.string.settings_timers), shape, nav.timers, summary = stringResource(R.string.settings_timers_hint), icon = Icons.Outlined.Timer)
+                    }
+                    item { shape ->
+                        NavRow(stringResource(R.string.mission_lab_title), shape, nav.missionLab, summary = stringResource(R.string.mission_lab_subtitle), icon = Icons.Outlined.Science)
+                    }
+                    item { shape ->
+                        NavRow(stringResource(R.string.bulb_title), shape, nav.smartBulb, summary = stringResource(R.string.bulb_settings_summary), icon = Icons.Outlined.Lightbulb)
                     }
                 }
             }

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_title">Protection</string>
+    <string name="protection_settings_row">Protection</string>
+    <string name="protection_settings_hint">Empêchez-vous de quitter, forcer l\'arrêt ou désinstaller à moitié endormi</string>
+    <string name="protection_intro">Chaque étape verrouille un contournement d\'alarme stricte.</string>
+    <string name="protection_status_full">Protection complète</string>
+    <plurals name="protection_status_left">
+        <item quantity="one">Plus que %d étape pour bloquer la fuite</item>
+        <item quantity="other">Plus que %d étapes pour bloquer la fuite</item>
+    </plurals>
+    <string name="protection_done">Fait</string>
+    <string name="protection_locked">Après un essai</string>
+
+    <string name="protection_overlay_title">1. Revenir au premier plan</string>
+    <string name="protection_overlay_body">Autorisez « Afficher par-dessus d\'autres applis » pour WakeNudge.</string>
+    <string name="protection_overlay_open">Ouvrir le réglage</string>
+    <string name="protection_overlay_blocked">Si le bouton est grisé : appuyez sur OK puis Suivant.</string>
+    <string name="protection_overlay_next">Suivant</string>
+    <string name="protection_restricted_body">Dans Infos sur l\'appli, touchez les trois points puis Autoriser les paramètres restreints.</string>
+    <string name="protection_overlay_again">Retour au réglage</string>
+    <string name="protection_overlay_again_body">Activez à nouveau l\'affichage par-dessus d\'autres applis.</string>
+
+    <string name="protection_battery_title">2. Batterie : sans restriction</string>
+    <string name="protection_battery_body">Pour qu\'Android ne mette pas WakeNudge en veille la nuit.</string>
+    <string name="protection_notifications_title">3. Notifications activées</string>
+    <string name="protection_notifications_body">Permet d\'allumer l\'écran lorsque le téléphone est verrouillé.</string>
+    <string name="protection_full_screen_title">4. Alarme plein écran</string>
+    <string name="protection_full_screen_body">Affiche l\'alarme au-dessus de l\'écran verrouillé.</string>
+    <string name="protection_fix">Corriger</string>
+
+    <string name="protection_rehearsal_title">5. Essayer maintenant</string>
+    <string name="protection_rehearsal_body">Une sonnerie réelle dans 5 secondes avec ses missions pour tester avant de verrouiller.</string>
+    <string name="protection_rehearsal_none">Créez d\'abord une alarme avec mission.</string>
+    <string name="protection_rehearsal_try">Essayer</string>
+    <string name="protection_rehearsal_done">Testé</string>
+    <string name="protection_rehearsal_armed">Sonne dans quelques secondes.</string>
+    <string name="protection_rehearsal_failed">Impossible de lancer l\'essai.</string>
+
+    <string name="protection_admin_title">6. Bloquer arrêt forcé et désinstallation</string>
+    <string name="protection_admin_body">Active l\'administration de l\'appareil. Cela n\'empêche pas l\'extinction physique du téléphone.</string>
+    <string name="protection_admin_locked">Terminez d\'abord un essai (étape 5).</string>
+    <string name="protection_admin_restricted">Utilisez « Autoriser les paramètres restreints » dans Infos sur l\'appli.</string>
+    <string name="protection_admin_turn_on">Activer</string>
+    <string name="protection_admin_turn_off">Désactiver</string>
+    <string name="protection_admin_on">Actif : arrêt forcé et désinstallation bloqués.</string>
+    <string name="protection_admin_off">Désactivé</string>
+    <string name="protection_admin_wait">Terminez l\'alarme active avant de désactiver ici.</string>
+    <string name="protection_admin_system_route">Désactivable dans Paramètres, Sécurité, Applications d\'administration.</string>
+    <string name="protection_admin_turned_off">Admin appareil désactivé.</string>
+    <string name="protection_admin_refused">Désactivation refusée par Android. Utilisez les Paramètres système.</string>
+    <string name="protection_admin_explanation">WakeNudge n\'utilise aucun pouvoir intrusif : uniquement le blocage d\'arrêt forcé/désinstallation.</string>
+    <string name="protection_admin_description">Empêche la désinstallation ou l\'arrêt forcé à moitié endormi.</string>
+    <string name="protection_admin_disable_warning">Les alarmes pourront de nouveau être arrêtées ou désinstallées.</string>
+
+    <string name="protection_limits_title">Ce qui reste possible</string>
+    <string name="protection_limits_power">L\'extinction matérielle n\'est pas bloquée. Après redémarrage, l\'alarme reprend à plein volume sans rappel.</string>
+    <string name="protection_limits_other">Un téléphone éteint ne sonne pas. Mode sans échec, batterie vide ou Silence total peuvent la couper.</string>
+    <string name="protection_open_from_editor">Configurer la protection</string>
+
+    <string name="ao_way_out_none_hint">Sous ma responsabilité. Urgence et mission de secours restent disponibles.</string>
+    <string name="ao_way_out_none_locked">Nécessite un essai préalable de cette alarme.</string>
+    <string name="ao_way_out_none_title">Supprimer la sortie de secours ?</string>
+    <plurals name="ao_way_out_none_body">
+        <item quantity="one">Sans cette sortie, seul un redémarrage (%d fois max) ou le mode sans échec arrête l\'alarme.</item>
+        <item quantity="other">Sans cette sortie, seul un redémarrage (%d fois max) ou le mode sans échec arrête l\'alarme.</item>
+    </plurals>
+    <string name="ao_way_out_none_confirm">Supprimer</string>
+
+    <string name="preflight_title">Enregistré. Avant la sonnerie :</string>
+    <string name="preflight_permission_camera">Caméra non autorisée pour la mission %1$s.</string>
+    <string name="preflight_permission_activity">Activité physique non autorisée ; les pas utiliseront l\'accéléromètre.</string>
+    <string name="preflight_nfc_off">NFC désactivé pour la mission NFC.</string>
+    <string name="preflight_not_set_up">La mission %1$s n\'est pas encore configurée.</string>
+    <string name="preflight_no_hardware">Capteur absent pour %1$s ; une mission de secours sera utilisée.</string>
+    <string name="preflight_motion_screen_reader">Lecteur d\'écran actif. %1$s demande de bouger le téléphone.</string>
+    <string name="preflight_allow">Autoriser</string>
+    <string name="preflight_open_nfc">Paramètres NFC</string>
+    <string name="preflight_rehearse">Cette alarme n\'a jamais été testée. Essayez-la maintenant.</string>
+    <string name="preflight_ok">OK</string>
+
+    <string name="health_title_device_admin">Admin appareil</string>
+    <string name="health_detail_device_admin_on">Actif : arrêt forcé et désinstallation bloqués.</string>
+</resources>
