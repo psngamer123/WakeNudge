@@ -50,6 +50,7 @@ class WakeNudgeApp : Application() {
             runCatching {
                 settings.settings.collect {
                     MissionAccessibility.noTimedMissions.value = it.noTimedMissions
+                    MissionAccessibility.universalOnly.value = it.universalNoSensorMode
                     LocaleHelper.save(this@WakeNudgeApp, it.languageTag)
                 }
             }

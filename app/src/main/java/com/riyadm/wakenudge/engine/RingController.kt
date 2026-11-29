@@ -3,12 +3,16 @@ package com.riyadm.wakenudge.engine
 import com.riyadm.wakenudge.BuildConfig
 import com.riyadm.wakenudge.core.TimeSource
 import com.riyadm.wakenudge.core.WakeJson
+import com.riyadm.wakenudge.data.repo.EscapeAuditStore
 import com.riyadm.wakenudge.domain.model.Alarm
 import com.riyadm.wakenudge.domain.model.AlarmEvent
 import com.riyadm.wakenudge.domain.model.AlarmOutcome
 import com.riyadm.wakenudge.domain.model.AntiOversleepSettings
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.model.CountdownTimer
+import com.riyadm.wakenudge.domain.model.EscapeEvent
+import com.riyadm.wakenudge.domain.model.EscapeOutcome
+import com.riyadm.wakenudge.domain.model.EscapeReason
 import com.riyadm.wakenudge.domain.model.SnoozeSettings
 import com.riyadm.wakenudge.domain.model.TimerState
 import com.riyadm.wakenudge.domain.model.VibrationSettings
@@ -93,6 +97,7 @@ class RingController @Inject constructor(
     private val notifier: Notifier,
     private val surfaces: SurfaceRefresher,
     private val diagnostics: DiagnosticsLog,
+    private val escapeAudit: EscapeAuditStore = EscapeAuditStore.noop(),
 ) {
     private val mutex = Mutex()
 
@@ -603,12 +608,14 @@ class RingController @Inject constructor(
                 if (decision.record != saved) durable.writeRing(decision.record)
                 if (decision.record != saved || !pending.isScheduled(TriggerKind.RING_SENTINEL, RingIds.SENTINEL_TRIGGER_ID)) {
                     diagnostics.warn("Ring", "alarm ${saved.alarmId} was cut off; ringing it again (restart ${decision.record.resumes} of ${alarm?.antiOversleep?.maxResumes})")
+                    recordEscape(saved.alarmId, alarm?.label.orEmpty(), saved.scheduledAt, EscapeReason.PROCESS_KILLED_OR_REBOOTED, EscapeOutcome.RE_RANG)
                     armSentinel(RingIds.RESUME_DELAY_MS)
                 }
                 true
             }
             is ResumeDecision.GiveUp -> {
                 diagnostics.warn("Ring", "alarm ${saved.alarmId} was cut off and is not coming back: ${decision.reason}")
+                recordEscape(saved.alarmId, alarm?.label.orEmpty(), saved.scheduledAt, EscapeReason.PROCESS_KILLED_OR_REBOOTED, EscapeOutcome.FAILED_ALARM, decision.reason.toString())
                 closeAsMissed(saved, alarm)
                 if (queued.isNotEmpty()) armSentinel(RingIds.RESUME_DELAY_MS)
                 false
@@ -814,6 +821,9 @@ class RingController @Inject constructor(
         val s = store.current ?: return@withLock false
         if (target != null && !target.matches(s)) return@withLock false
         if (refused(s, RingCommand.HoldStop, proof)) return@withLock false
+        if (!s.isTimer && !s.isTest) {
+            recordEscape(s.alarm.id, s.alarm.label, s.scheduledAt, EscapeReason.EMERGENCY_STOP, EscapeOutcome.BYPASSED)
+        }
         endSession(s, AlarmOutcome.EMERGENCY_STOPPED)
         diagnostics.warn("Ring", "alarm ${s.alarm.id} ended by emergency stop")
         true
@@ -824,6 +834,9 @@ class RingController @Inject constructor(
         val s = store.current ?: return@withLock false
         if (target != null && !target.matches(s)) return@withLock false
         if (refused(s, RingCommand.WayOutDone, proof)) return@withLock false
+        if (!s.isTimer && !s.isTest) {
+            recordEscape(s.alarm.id, s.alarm.label, s.scheduledAt, EscapeReason.WAY_OUT_USED, EscapeOutcome.BYPASSED, "${s.wayOutProgress} tasks")
+        }
         endSession(s, AlarmOutcome.EMERGENCY_STOPPED)
         diagnostics.warn("Ring", "alarm ${s.alarm.id} ended by the way out after ${s.wayOutProgress} tasks")
         true
@@ -1005,12 +1018,38 @@ class RingController @Inject constructor(
             finishSession(s)
             if (!s.isTimer && !backupsLeft && !s.isTest) {
                 notifier.showMissed(s.alarm, s.scheduledAt)
+                recordEscape(s.alarm.id, s.alarm.label, s.scheduledAt, EscapeReason.MISSED_TIMEOUT, EscapeOutcome.FAILED_ALARM)
                 // Nothing will ring again for this "Still awake?" check. Left behind, it stays pending on the morning
                 // screen for good and a delete-after-use alarm waiting for it is never deleted.
                 tryDb("ending the check of alarm ${s.alarm.id}", Unit) {
                     if (wakeChecks.reRingsFor(s.alarm.id, s.eventId) > 0) wakeChecks.abandon(s.alarm.id, WakeCheckStatus.FAILED)
                 }
             }
+        }
+    }
+
+    private suspend fun recordEscape(
+        alarmId: Long,
+        label: String,
+        scheduledAt: Long,
+        reason: EscapeReason,
+        outcome: EscapeOutcome,
+        details: String = "",
+    ) {
+        val now = time.nowMillis()
+        runCatching {
+            escapeAudit.record(
+                EscapeEvent(
+                    id = "ring-${reason.name}-$alarmId-$now",
+                    timestampMillis = now,
+                    alarmId = alarmId,
+                    alarmLabel = label,
+                    scheduledAtMillis = scheduledAt,
+                    reason = reason,
+                    outcome = outcome,
+                    details = details,
+                ),
+            )
         }
     }
 

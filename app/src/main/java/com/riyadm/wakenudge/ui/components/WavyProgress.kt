@@ -28,11 +28,14 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** True when the user turned system animations off (Developer options / accessibility "remove animations"). */
+val LocalReduceMotionOverride = androidx.compose.runtime.compositionLocalOf { false }
+
+/** True when the user turned system animations off or enabled legacy low-spec device mode. */
 @Composable
 fun rememberReduceMotion(): Boolean {
     val context = LocalContext.current
-    return remember(context) { isReduceMotion(context) }
+    val override = LocalReduceMotionOverride.current
+    return override || remember(context) { isReduceMotion(context) }
 }
 
 fun isReduceMotion(context: Context): Boolean =

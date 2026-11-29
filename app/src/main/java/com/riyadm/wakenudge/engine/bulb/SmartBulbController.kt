@@ -186,15 +186,13 @@ class SmartBulbController @Inject constructor(
                     setRequestProperty("Authorization", "Bearer $authToken")
                 }
             }
-            val payload = buildJsonObject {
-                put("app", "WakeNudge")
-                put("event", phase.name)
-                put("power", phase != BulbPhase.OFF)
-                put("colorHex", colorHex)
-                put("brightness", brightness)
-                put("alarmLabel", alarmLabel)
-                put("timestamp", timestamp)
-            }.toString()
+            val payload = buildPayloadJson(
+                phase = phase,
+                colorHex = colorHex,
+                brightness = brightness,
+                alarmLabel = alarmLabel,
+                timestamp = timestamp,
+            )
 
             OutputStreamWriter(connection.outputStream, Charsets.UTF_8).use { writer ->
                 writer.write(payload)
@@ -229,5 +227,21 @@ class SmartBulbController @Inject constructor(
             BulbPhase.DROWSY_ALERT -> cfg.drowsyHex
             BulbPhase.WAKE_COMPLETE -> cfg.awakeHex
         }
+
+        fun buildPayloadJson(
+            phase: BulbPhase,
+            colorHex: String,
+            brightness: Int,
+            alarmLabel: String,
+            timestamp: Long,
+        ): String = buildJsonObject {
+            put("app", "WakeNudge")
+            put("event", phase.name)
+            put("power", phase != BulbPhase.OFF)
+            put("colorHex", colorHex)
+            put("brightness", brightness)
+            put("alarmLabel", alarmLabel)
+            put("timestamp", timestamp)
+        }.toString()
     }
 }

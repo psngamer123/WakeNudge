@@ -121,6 +121,7 @@ class RingActivity : ComponentActivity() {
                 dynamicColor = s.dynamicColor,
                 expressiveTheme = s.expressiveTheme,
                 haptics = s.haptics,
+                reduceMotion = s.lowSpecLegacyMode,
             ) {
                 youreUp.value?.takeIf { session == null }?.let { YoureUp(checkFollows = it) }
                 // A permission dialog or settings screen a mission opens is the user's, not a reason to pull the alarm back.

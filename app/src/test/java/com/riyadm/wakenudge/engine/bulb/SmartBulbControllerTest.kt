@@ -105,4 +105,46 @@ class SmartBulbControllerTest {
         val validLang = BackupSanitizer.sanitize(BackupFile(settings = AppSettings(languageTag = "es"))).file
         assertEquals("es", validLang.settings.languageTag)
     }
+
+    @Test fun `buildPayloadJson emits structured fields and BackupSanitizer clamps BREATHE and REACTION`() {
+        val json = SmartBulbController.buildPayloadJson(
+            phase = BulbPhase.SUNRISE,
+            colorHex = "#FF9E44",
+            brightness = 85,
+            alarmLabel = "Work",
+            timestamp = 1_700_000_000_000L,
+        )
+        assertEquals(
+            """{"app":"WakeNudge","event":"SUNRISE","power":true,"colorHex":"#FF9E44","brightness":85,"alarmLabel":"Work","timestamp":1700000000000}""",
+            json,
+        )
+
+        val offJson = SmartBulbController.buildPayloadJson(
+            phase = BulbPhase.OFF,
+            colorHex = "#1F2937",
+            brightness = 0,
+            alarmLabel = "",
+            timestamp = 0L,
+        )
+        assertEquals(true, offJson.contains("\"power\":false"))
+
+        val dirtyMissions = BackupFile(
+            alarms = listOf(
+                Alarm(
+                    id = 2,
+                    missions = listOf(
+                        MissionConfig(MissionType.BREATHE, count = 50),
+                        MissionConfig(MissionType.REACTION, count = 99),
+                        MissionConfig(MissionType.STROOP_COLOR, count = 99),
+                        MissionConfig(MissionType.SEQUENCE_SORT, count = 99),
+                    ),
+                ),
+            ),
+        )
+        val sanitized = BackupSanitizer.sanitize(dirtyMissions).file.alarms.single().missions
+        assertEquals(10, sanitized[0].count)
+        assertEquals(15, sanitized[1].count)
+        assertEquals(20, sanitized[2].count)
+        assertEquals(12, sanitized[3].count)
+    }
 }

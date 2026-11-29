@@ -259,4 +259,47 @@
     <string name="mission_anticheat_mechanical">检测到机械重复动作 — 请保持自然、有节奏变化地移动。</string>
     <string name="mission_anticheat_dark_lens">镜头被遮挡或过暗 — 请移开遮挡或打开灯光。</string>
     <string name="mission_anticheat_squat_depth">需要完整深蹲幅度：请将手机贴胸平稳屈膝。</string>
+
+    <string name="mission_title_breathe">引导呼吸唤醒</string>
+    <string name="mission_desc_breathe">跟随吸气、屏息与呼气节拍完成呼吸循环，温和唤醒身心。</string>
+    <string name="mission_breathe_tap_start">点击开始呼吸</string>
+    <string name="mission_breathe_inhale">缓慢吸气…</string>
+    <string name="mission_breathe_hold">保持屏息…</string>
+    <string name="mission_breathe_exhale">深长呼气…</string>
+    <string name="mission_breathe_ready_hint">点击发光球体开始下一轮呼吸循环。</string>
+    <string name="mission_breathe_countdown">本阶段剩余 %1$d 秒</string>
+    <string name="mission_breathe_progress">第 %1$d / %2$d 次呼吸</string>
+
+    <string name="mission_title_reaction">极速反应测试</string>
+    <string name="mission_desc_reaction">在琥珀色时等待，信号变绿的瞬间尽快点击圆盘。</string>
+    <string name="mission_reaction_wait">请等待…</string>
+    <string name="mission_reaction_go">立即点击！</string>
+    <string name="mission_reaction_too_early">点得太早了！</string>
+    <string name="mission_reaction_too_slow">反应偏慢 (%1$d 毫秒)</string>
+    <string name="mission_reaction_wait_hint">变绿前请勿点击（限时：%1$d 毫秒）。</string>
+    <string name="mission_reaction_go_hint">立刻点击绿色圆盘！</string>
+    <string name="mission_reaction_retry_hint">正在重置回合 — 集中注意力…</string>
+    <string name="mission_reaction_progress">已完成 %1$d / %2$d 次快速点击</string>
+    <string name="mission_reaction_last_ms">本次：%1$d 毫秒</string>
+    <string name="mission_reaction_best_ms">最快：%1$d 毫秒</string>
+
+    <string name="mission_title_stroop">斯特鲁普色彩干扰</string>
+    <string name="mission_desc_stroop">抵抗字义与颜色的干扰：按要求选择文字颜色或文字含义。</string>
+    <string name="mission_stroop_ask_ink">点击【字体颜色】</string>
+    <string name="mission_stroop_ask_word">点击【文字含义】</string>
+    <string name="mission_stroop_hint_ink">忽略文字内容，选出文字实际显示的颜色。</string>
+    <string name="mission_stroop_hint_word">忽略字体颜色，选出文字本身表达的颜色词。</string>
+    <string name="mission_stroop_progress">已完成 %1$d / %2$d 题</string>
+    <string name="mission_stroop_red">红色</string>
+    <string name="mission_stroop_blue">蓝色</string>
+    <string name="mission_stroop_green">绿色</string>
+    <string name="mission_stroop_yellow">黄色</string>
+    <string name="mission_stroop_purple">紫色</string>
+    <string name="mission_stroop_orange">橙色</string>
+
+    <string name="mission_title_sort">数字升序排列</string>
+    <string name="mission_desc_sort">在乱序数字中按从小到大的顺序依次点击完成挑战。</string>
+    <string name="mission_sort_prompt">请从小到大依次点击</string>
+    <string name="mission_sort_hint">本轮还剩 %1$d 个 — 点错将重置本轮。</string>
+    <string name="mission_sort_progress">第 %1$d / %2$d 轮</string>
 </resources>

@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -49,6 +50,7 @@ import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.data.sleep.SnoreClip
 import com.riyadm.wakenudge.domain.sleep.Night
 import com.riyadm.wakenudge.domain.sleep.NightVerdict
+import com.riyadm.wakenudge.domain.sleep.SleepScore
 import com.riyadm.wakenudge.ui.components.ConfirmDialog
 import com.riyadm.wakenudge.ui.util.currentLocale
 import com.riyadm.wakenudge.ui.util.rememberIs24Hour
@@ -193,11 +195,24 @@ fun NightDetailDialog(sessionId: Long, onDismiss: () -> Unit, viewModel: NightDe
             },
         ) { padding ->
             val d = detail ?: run { Box(Modifier.fillMaxSize().padding(padding)); return@Scaffold }
+            val goal = settings?.bedtime?.sleepGoalMinutes ?: SleepScore.DEFAULT_GOAL_MINUTES
+            val nightScore = SleepScore.of(d.night.summary, goal)
             LazyColumn(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (nightScore != null) {
+                    val efficiencyPct = ((d.night.summary.asleepMs.toFloat() / d.night.summary.inBedMs.coerceAtLeast(1L)) * 100f).toInt().coerceIn(0, 100)
+                    item {
+                        SleepScoreCard(
+                            score = nightScore,
+                            title = stringResource(R.string.sleeptrack_score_title),
+                            subtitle = stringResource(R.string.sleeptrack_score_efficiency, efficiencyPct),
+                            modifier = Modifier.testTag("night_detail_score_card"),
+                        )
+                    }
+                }
                 item { NightNumbers(d.night) }
                 if (d.night.summary.hasEstimate && d.night.summary.latencyMs != null) {
                     item {

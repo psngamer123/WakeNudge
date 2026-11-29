@@ -124,18 +124,19 @@ object SleepWeeks {
         }
     }
 
-    data class Averages(val nights: Int, val asleepMs: Long?, val latencyMs: Long?, val awakeAfterOnsetMs: Long?)
+    data class Averages(val nights: Int, val asleepMs: Long?, val latencyMs: Long?, val awakeAfterOnsetMs: Long?, val score: Int? = null)
 
     /** Averages over the main nights that have an estimate and are not short. */
-    fun averages(main: Collection<Night>): Averages {
+    fun averages(main: Collection<Night>, goalMinutes: Int = SleepScore.DEFAULT_GOAL_MINUTES): Averages {
         val counted = main.filter { it.summary.hasEstimate && !it.short }
-        if (counted.isEmpty()) return Averages(0, null, null, null)
+        if (counted.isEmpty()) return Averages(0, null, null, null, null)
         val latencies = counted.mapNotNull { it.summary.latencyMs }
         return Averages(
             nights = counted.size,
             asleepMs = counted.sumOf { it.summary.asleepMs } / counted.size,
             latencyMs = if (latencies.isEmpty()) null else latencies.sum() / latencies.size,
             awakeAfterOnsetMs = counted.sumOf { it.summary.awakeAfterOnsetMs } / counted.size,
+            score = SleepScore.average(counted, goalMinutes),
         )
     }
 }

@@ -14,6 +14,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,6 +74,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -227,11 +231,12 @@ fun AlarmsScreen(
                 )
             }
             item(key = "quick-alarms") {
-                QuickAlarmsRow(
-                    onQuickAlarm = { mins ->
+                QuickAlarmsCard(
+                    onQuickAlarm = { mins, customLabel, missionType ->
                         viewModel.createQuickAlarm(
                             minutes = mins,
-                            label = resources.getString(R.string.quick_alarms_label_default, mins),
+                            label = customLabel ?: resources.getString(R.string.quick_alarms_label_default, mins),
+                            missionType = missionType,
                         )
                     },
                     onOpenMissionLab = onOpenMissionLab,
@@ -300,6 +305,18 @@ private fun NextAlarmHero(state: AlarmsUiState, readiness: NextReadiness?, onRes
         modifier = Modifier.animateContentSize(WakeMotion.defaultSpatial()),
     ) {
         Box(Modifier.fillMaxWidth()) {
+            Canvas(Modifier.matchParentSize()) {
+                val glowColor = if (vacation.enabled) scheme.tertiary else scheme.primary
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(glowColor.copy(alpha = 0.22f), Color.Transparent),
+                        center = Offset(size.width * 0.88f, size.height * 0.16f),
+                        radius = size.maxDimension * 0.72f,
+                    ),
+                    center = Offset(size.width * 0.88f, size.height * 0.16f),
+                    radius = size.maxDimension * 0.72f,
+                )
+            }
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
@@ -491,85 +508,3 @@ private fun EmptyAlarms(filtered: Boolean) {
     }
 }
 
-@Composable
-private fun QuickAlarmsRow(
-    onQuickAlarm: (Int) -> Unit,
-    onOpenMissionLab: () -> Unit,
-    onOpenSmartBulb: () -> Unit,
-) {
-    var showCustom by remember { mutableStateOf(false) }
-    var customInput by remember { mutableStateOf("20") }
-    val presets = remember { listOf(5, 10, 15, 30, 45, 60) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Outlined.Bolt, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-                Text(stringResource(R.string.quick_alarms_title), style = MaterialTheme.typography.titleSmall)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                AssistChip(
-                    onClick = onOpenMissionLab,
-                    label = { Text(stringResource(R.string.mission_lab_open)) },
-                    leadingIcon = { Icon(Icons.Outlined.Science, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                    modifier = Modifier.testTag("alarms_mission_lab_chip"),
-                )
-                AssistChip(
-                    onClick = onOpenSmartBulb,
-                    label = { Text(stringResource(R.string.morning_opt_smart_bulb)) },
-                    leadingIcon = { Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                    modifier = Modifier.testTag("alarms_smart_bulb_chip"),
-                )
-            }
-        }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(presets, key = { it }) { mins ->
-                AssistChip(
-                    onClick = { onQuickAlarm(mins) },
-                    label = { Text(stringResource(R.string.quick_alarms_minutes_chip, mins)) },
-                    modifier = Modifier.testTag("quick_alarm_$mins"),
-                )
-            }
-            item(key = "custom") {
-                AssistChip(
-                    onClick = { showCustom = true },
-                    label = { Text(stringResource(R.string.quick_alarms_custom)) },
-                    modifier = Modifier.testTag("quick_alarm_custom"),
-                )
-            }
-        }
-    }
-    if (showCustom) {
-        val parsed = customInput.trim().toIntOrNull()?.takeIf { it in 1..720 }
-        AlertDialog(
-            onDismissRequest = { showCustom = false },
-            title = { Text(stringResource(R.string.quick_alarms_custom_title)) },
-            text = {
-                OutlinedTextField(
-                    value = customInput,
-                    onValueChange = { s -> customInput = s.filter { it.isDigit() }.take(3) },
-                    label = { Text(stringResource(R.string.quick_alarms_minutes_hint)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("quick_alarm_custom_input"),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        parsed?.let { onQuickAlarm(it) }
-                        showCustom = false
-                    },
-                    enabled = parsed != null,
-                    modifier = Modifier.testTag("quick_alarm_custom_confirm"),
-                ) { Text(stringResource(R.string.action_ok)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCustom = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
-        )
-    }
-}

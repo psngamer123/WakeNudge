@@ -2,10 +2,12 @@ package com.riyadm.wakenudge.ui.sleep
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.riyadm.wakenudge.data.sleep.SleepRepository
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.model.BedtimeSettings
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
 import com.riyadm.wakenudge.domain.scheduling.AlarmScheduler
+import com.riyadm.wakenudge.domain.sleep.Night
 import com.riyadm.wakenudge.ui.util.persist
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalTime
@@ -21,8 +23,11 @@ import kotlinx.coroutines.launch
 class SleepViewModel @Inject constructor(
     private val settingsRepo: SettingsRepository,
     private val scheduler: AlarmScheduler,
+    sleepRepo: SleepRepository,
 ) : ViewModel() {
     val settings: StateFlow<AppSettings> = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+
+    val lastNight: StateFlow<Night?> = sleepRepo.observeLastNight().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The wake time of the user's next alarm, offered as the planner's starting point. */
     private val _nextWake = MutableStateFlow<LocalTime?>(null)

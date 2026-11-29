@@ -314,4 +314,51 @@
     <string name="mission_anticheat_mechanical">Repetitive mechanical motion detected — move naturally with varied pace.</string>
     <string name="mission_anticheat_dark_lens">Lens covered or too dark — uncover the camera or turn on a light.</string>
     <string name="mission_anticheat_squat_depth">Full squat depth required: hold phone at chest and bend knees steadily.</string>
+
+    <!-- Guided Breathing -->
+    <string name="mission_title_breathe">Guided breathing</string>
+    <string name="mission_desc_breathe">Energize your body with paced inhale, hold, and exhale breathing cycles.</string>
+    <string name="mission_breathe_tap_start">Tap to start breath</string>
+    <string name="mission_breathe_inhale">Inhale slowly…</string>
+    <string name="mission_breathe_hold">Hold steady…</string>
+    <string name="mission_breathe_exhale">Exhale deeply…</string>
+    <string name="mission_breathe_ready_hint">Tap the glowing orb to begin the next breath cycle.</string>
+    <string name="mission_breathe_countdown">%1$d seconds left in this phase</string>
+    <string name="mission_breathe_progress">Breath %1$d of %2$d</string>
+
+    <!-- Reflex Tap -->
+    <string name="mission_title_reaction">Reflex tap</string>
+    <string name="mission_desc_reaction">Wait on amber and tap as fast as you can when the signal flashes green.</string>
+    <string name="mission_reaction_wait">Wait…</string>
+    <string name="mission_reaction_go">TAP NOW!</string>
+    <string name="mission_reaction_too_early">Too early!</string>
+    <string name="mission_reaction_too_slow">Too slow (%1$d ms)</string>
+    <string name="mission_reaction_wait_hint">Do not tap until it turns green (limit: %1$d ms).</string>
+    <string name="mission_reaction_go_hint">Tap the green circle right away!</string>
+    <string name="mission_reaction_retry_hint">Resetting round — stay sharp…</string>
+    <string name="mission_reaction_progress">%1$d of %2$d fast taps</string>
+    <string name="mission_reaction_last_ms">Last: %1$d ms</string>
+    <string name="mission_reaction_best_ms">Best: %1$d ms</string>
+
+    <!-- Stroop Color Trap -->
+    <string name="mission_title_stroop">Stroop color trap</string>
+    <string name="mission_desc_stroop">Read fast without getting tricked: match either the ink color or the written word.</string>
+    <string name="mission_stroop_ask_ink">Tap the INK color</string>
+    <string name="mission_stroop_ask_word">Tap the WRITTEN word</string>
+    <string name="mission_stroop_hint_ink">Ignore what the word says — pick the color it is painted in.</string>
+    <string name="mission_stroop_hint_word">Ignore the paint color — pick what the word spells.</string>
+    <string name="mission_stroop_progress">%1$d of %2$d solved</string>
+    <string name="mission_stroop_red">Red</string>
+    <string name="mission_stroop_blue">Blue</string>
+    <string name="mission_stroop_green">Green</string>
+    <string name="mission_stroop_yellow">Yellow</string>
+    <string name="mission_stroop_purple">Purple</string>
+    <string name="mission_stroop_orange">Orange</string>
+
+    <!-- Ascending Order -->
+    <string name="mission_title_sort">Ascending order</string>
+    <string name="mission_desc_sort">Scan scrambled numbers and tap them strictly from lowest to highest.</string>
+    <string name="mission_sort_prompt">Tap lowest to highest</string>
+    <string name="mission_sort_hint">%1$d left in this round — any mistake resets it.</string>
+    <string name="mission_sort_progress">Round %1$d of %2$d</string>
 </resources>

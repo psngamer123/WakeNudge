@@ -99,7 +99,7 @@ object HardnessPresets {
 
     /** The still-awake check every level that has one uses, apart from how many checks follow a dismissal. */
     private fun wakeCheck(checks: Int) = WakeCheckSettings(
-        enabled = true, delayMinutes = 5, responseSeconds = 60, maxChecks = checks, maxReRings = 10, requireProof = true,
+        enabled = true, delayMinutes = 5, responseSeconds = 100, maxChecks = checks, maxReRings = 10, requireProof = true,
     )
 
     private const val BACKUP_DELAY_MINUTES = 10

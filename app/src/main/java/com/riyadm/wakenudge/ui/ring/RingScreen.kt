@@ -15,6 +15,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,8 +61,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.pluralStringResource
@@ -180,6 +183,26 @@ fun RingScreen(
     )
 
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(top, bottom)))) {
+        Canvas(Modifier.fillMaxSize()) {
+            val center = Offset(size.width / 2f, size.height * 0.42f)
+            val baseR = size.minDimension * 0.46f * (if (reduceMotion) 1f else breathe)
+            val waveColor = if (session.intensified) scheme.error else scheme.primary
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(waveColor.copy(alpha = 0.16f * glow), Color.Transparent),
+                    center = center,
+                    radius = baseR * 1.45f,
+                ),
+                center = center,
+                radius = baseR * 1.45f,
+            )
+            drawCircle(
+                color = waveColor.copy(alpha = 0.14f * glow),
+                radius = baseR * 1.05f,
+                center = center,
+                style = Stroke(width = 3.dp.toPx()),
+            )
+        }
         Box(
             Modifier
                 .align(Alignment.Center)

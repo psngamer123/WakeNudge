@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_title_armed">Alarmas registradas en Android</string>
+    <string name="health_title_system_next">Próxima alarma en Android</string>
+    <string name="health_title_notifications">Notificaciones</string>
+    <string name="health_title_ring_channel">Canal de notificación de alarma</string>
+    <string name="health_title_full_screen">Pantalla completa de alarma</string>
+    <string name="health_title_exact_alarms">Programación exacta</string>
+    <string name="health_title_battery">Optimización de batería</string>
+    <string name="health_title_standby">Nivel de reposo (App Standby)</string>
+    <string name="health_title_background">Restricción en segundo plano</string>
+    <string name="health_title_dnd">No molestar</string>
+    <string name="health_title_volume">Volumen de alarma</string>
+    <string name="health_title_ringer">Modo de timbre</string>
+    <string name="health_title_audio_output">Salida de audio</string>
+    <string name="health_title_time">Fecha y hora</string>
+    <string name="health_title_direct_boot">Tras reiniciar el teléfono</string>
+    <string name="health_title_reschedule">Programador</string>
+    <string name="health_title_last_ring">Última alarma</string>
+    <string name="health_title_watchdog">Vigilante (Watchdog)</string>
+    <string name="health_title_service_failure">Servicio de sonido</string>
+    <string name="health_title_tts">Anuncios por voz</string>
+    <string name="health_title_vibrator">Vibración</string>
+    <string name="health_title_oem">Ahorro de batería del fabricante</string>
+
+    <string name="health_fix_notifications">Abrir ajustes de notificaciones</string>
+    <string name="health_fix_channel">Abrir ajustes del canal de alarma</string>
+    <string name="health_fix_exact_alarms">Permitir alarmas exactas</string>
+    <string name="health_fix_full_screen">Permitir alertas en pantalla completa</string>
+    <string name="health_fix_battery">Abrir optimización de batería</string>
+    <string name="health_fix_app_details">Abrir ajustes de la app</string>
+    <string name="health_fix_dnd">Abrir ajustes de No molestar</string>
+    <string name="health_fix_date_time">Abrir ajustes de fecha y hora</string>
+    <string name="health_fix_sound">Abrir ajustes de sonido</string>
+    <string name="health_fix_tts">Abrir ajustes de síntesis de voz</string>
+
+    <string name="health_ago">Hace %1$s</string>
+    <string name="health_detail_allowed">Permitido.</string>
+
+    <string name="health_detail_armed_none">No hay alarmas activadas, así que no hay nada que registrar.</string>
+    <string name="health_detail_armed_ok">Todas las alarmas activas están registradas en Android (%1$d).</string>
+    <string name="health_detail_armed_ok_paused">Alarmas activas registradas en Android (%1$d). En pausa por vacaciones, perfil o fecha excluida: %2$d.</string>
+    <string name="health_detail_armed_missing">Registradas en Android: %1$d de %2$d. Las faltantes no sonarán. Abre la app para reprogramarlas o vuelve a activar la alarma.</string>
+    <string name="health_detail_armed_bookkeeping">Android tiene todas las alarmas, pero el registro interno lista %1$d de %2$d. Se corrige automáticamente al reprogramar.</string>
+    <string name="health_detail_system_none">No hay ninguna alarma próxima para notificar a Android.</string>
+    <string name="health_detail_system_ok">La próxima alarma de Android coincide con la tuya: %1$s.</string>
+    <string name="health_detail_system_earlier">La próxima alarma de Android es anterior (%1$s) a la de WakeNudge (%2$s). Pertenece a otra app o prueba.</string>
+    <string name="health_detail_system_missing">Tu próxima alarma (%1$s) no está registrada en Android: el sistema podría no despertar el teléfono. Abre la app o guarda de nuevo la alarma.</string>
+    <string name="health_detail_system_mismatch">WakeNudge espera sonar a las %1$s, pero Android tiene %2$s. Abre la app o guarda de nuevo la alarma.</string>
+
+    <string name="health_detail_notif_permission">Permiso de notificaciones denegado. La alarma sonará, pero no aparecerán la pantalla completa ni los botones de posponer o apagar.</string>
+    <string name="health_detail_notif_disabled">Las notificaciones de WakeNudge están desactivadas en Android. La pantalla completa y la notificación no podrán mostrarse.</string>
+    <string name="health_detail_channel_missing">El canal de alarma aún no existe. Abre la app una vez para crearlo.</string>
+    <string name="health_detail_channel_blocked">El canal de notificaciones de alarma está bloqueado. Actívalo y configura su importancia como Urgente.</string>
+    <string name="health_detail_channel_lowered">El canal está por debajo de Urgente. Android podría mostrar un aviso silencioso en vez de abrir la pantalla de alarma.</string>
+    <string name="health_detail_fallback_channel_blocked">El canal \"Respaldo de sonido\" está desactivado. Actívalo como última red de seguridad cuando Android impida iniciar el servicio.</string>
+    <string name="health_detail_channel_ok">Configurado como Urgente para abrir la pantalla sobre el bloqueo.</string>
+    <string name="health_detail_full_screen_auto">Concedido automáticamente en esta versión de Android.</string>
+    <string name="health_detail_full_screen_off">Desde Android 14 las alertas en pantalla completa pueden revocarse. Sin ellas la alarma sigue sonando pero no salta sobre el bloqueo.</string>
+    <string name="health_detail_exact_off_alarms">En esta versión de Android se necesita \"Alarmas y recordatorios\". Está desactivado y Android puede retrasar el aviso hasta una hora.</string>
+    <string name="health_detail_exact_off">La programación exacta está desactivada. Las alarmas usan el canal de reloj, pero el amanecer y los recordatorios pueden llegar tarde.</string>
+
+    <string name="health_detail_battery_exempt">WakeNudge está exento de optimización de batería.</string>
+    <string name="health_detail_battery_optimized">Android puede retrasar tareas en segundo plano para ahorrar batería. Eximir la app ayuda a temporizadores y recordatorios.</string>
+    <string name="health_detail_battery_oem">El fabricante de tu teléfono suele cerrar apps en segundo plano. Exime a WakeNudge y sigue los consejos inferiores.</string>
+    <string name="health_detail_standby_ok">Android trata a WakeNudge como una app de uso habitual.</string>
+    <string name="health_detail_standby_rare">Android marcó WakeNudge como uso poco frecuente (\"Rare\") y limita el segundo plano. Exímela de optimización de batería.</string>
+    <string name="health_detail_standby_restricted">Android restringió al máximo el segundo plano de WakeNudge. Exímela de optimización de batería cuanto antes.</string>
+    <string name="health_detail_background_restricted">La actividad en segundo plano está restringida. Entra en Batería dentro de ajustes de la app y elige Sin restricciones.</string>
+    <string name="health_detail_background_ok">Sin restricciones.</string>
+
+    <string name="health_detail_dnd_off">No molestar está desactivado.</string>
+    <string name="health_detail_dnd_alarms_only">No molestar permite solo alarmas, así que tus alarmas sonarán.</string>
+    <string name="health_detail_dnd_priority_ok">No molestar está en Prioridad y permite alarmas.</string>
+    <string name="health_detail_dnd_priority_blocks">No molestar está activo y bloquea alarmas. Activa Alarmas en sus excepciones de prioridad.</string>
+    <string name="health_detail_dnd_mode_blocks">Un modo automático (Sueño, Descanso, etc.) está silenciando las alarmas. Permite alarmas dentro de ese modo.</string>
+    <string name="health_detail_dnd_total_silence">No molestar está en Silencio total y silencia las alarmas. Cámbialo o desactívalo.</string>
+    <string name="health_detail_dnd_unknown">Android no informó el estado de No molestar.</string>
+    <string name="health_detail_volume_fixed">Este dispositivo tiene volumen fijo controlado por el sistema.</string>
+    <string name="health_detail_volume_ok">El volumen de alarma está al %1$d%%.</string>
+    <string name="health_detail_volume_low">El volumen de alarma está solo al %1$d%%. WakeNudge intenta subirlo al sonar, pero conviene subirlo manualmente.</string>
+    <string name="health_detail_volume_muted">El volumen de alarma está en cero. Súbelo para evitar que el sistema mantenga la alarma muda.</string>
+    <string name="health_detail_ringer_normal">El timbre está activado.</string>
+    <string name="health_detail_ringer_silent">El teléfono está en silencio o vibración. Las alarmas siguen sonando porque tienen volumen independiente.</string>
+    <string name="health_detail_audio_none">No hay auriculares ni Bluetooth conectados. La alarma suena por el altavoz.</string>
+    <string name="health_detail_audio_speaker">Conectado: %1$s. Tu ajuste reproduce las alarmas por el altavoz del teléfono para despertarte mejor.</string>
+    <string name="health_detail_audio_headset_capped">Conectado: %1$s. Las alarmas suenan en auriculares limitadas al %2$d%% por protección auditiva. Considera usar el altavoz.</string>
+    <string name="health_detail_audio_headset_loud">Conectado: %1$s. Las alarmas suenan a volumen completo en auriculares. Considera usar el altavoz o activar el límite auditivo.</string>
+
+    <string name="health_detail_time_auto">Fecha, hora y zona horaria automáticas.</string>
+    <string name="health_detail_time_manual">La fecha, hora o zona automática está desactivada. Un reloj desajustado puede cambiar la hora de tus alarmas.</string>
+    <string name="health_detail_direct_boot_ok">Las alarmas y ajustes se guardan en almacenamiento protegido del dispositivo para sonar tras un reinicio antes de desbloquear.</string>
+    <string name="health_detail_direct_boot_bad">Los datos no están en almacenamiento protegido, por lo que las alarmas podrían esperar al desbloqueo tras reiniciar.</string>
+
+    <string name="health_detail_reschedule_never">Hay alarmas activas pero el programador aún no ha registrado ninguna. Abre la app para registrarlas.</string>
+    <string name="health_detail_reschedule_idle">El programador aún no se ha ejecutado y no hay alarmas activas.</string>
+    <string name="health_detail_reschedule_last">Último registro de alarmas el %1$s (%2$s). Motivo: %3$s.</string>
+    <string name="health_detail_ring_never">Todavía no ha sonado ninguna alarma en este dispositivo.</string>
+    <string name="health_detail_ring_last">La última alarma sonó el %1$s (%2$s).</string>
+    <string name="health_detail_watchdog_pending">El vigilante vuelve a registrar todas las alarmas cada seis horas como respaldo. Aún no ha corrido su primer ciclo.</string>
+    <string name="health_detail_watchdog_ok">Última ejecución del vigilante: %1$s. Reprograma todas las alarmas cada seis horas como respaldo.</string>
+    <string name="health_detail_watchdog_stale">Última ejecución del vigilante: %1$s (debería correr cada seis horas). Android o el fabricante podrían estar deteniendo el segundo plano.</string>
+    <string name="health_detail_watchdog_stale_never">El vigilante nunca se ejecutó aunque hubo alarmas activas. Revisa las restricciones de segundo plano.</string>
+    <string name="health_detail_service_ok">El servicio de sonido ha iniciado correctamente cuando se necesitó.</string>
+    <string name="health_detail_service_failed">Android rechazó iniciar el servicio de sonido: %1$s. Revisa batería y restricciones en segundo plano.</string>
+
+    <string name="health_detail_tts_ok">Hay un motor de voz (TTS) instalado para anunciar la hora.</string>
+    <string name="health_detail_tts_missing">Algunas alarmas anuncian la hora, pero no hay motor de voz instalado. La alarma seguirá sonando con tono normal.</string>
+    <string name="health_detail_vibrator_ok">Motor de vibración disponible.</string>
+    <string name="health_detail_vibrator_missing">Este dispositivo no tiene motor de vibración, así que esa opción no tendrá efecto.</string>
+
+    <string name="health_oem_xiaomi">En teléfonos Xiaomi, Redmi y POCO abre Info de la app, activa Inicio automático, pon Ahorro de batería en \"Sin restricciones\" y bloquea la app en recientes.</string>
+    <string name="health_oem_huawei">En Huawei y Honor entra en Batería &gt; Inicio de aplicaciones, cambia WakeNudge a \"Gestionar manualmente\" y permite inicio automático y segundo plano.</string>
+    <string name="health_oem_oneplus">En OnePlus permite actividad en segundo plano sin restricciones y bloquea la app en aplicaciones recientes.</string>
+    <string name="health_oem_oppo">En OPPO y realme activa inicio automático y actividad en segundo plano sin restricciones, y bloquea la app en recientes.</string>
+    <string name="health_oem_vivo">En vivo permite el inicio automático de WakeNudge y alto consumo en segundo plano.</string>
+    <string name="health_oem_samsung">En Samsung entra en Batería &gt; Límites de uso en segundo plano y añade WakeNudge a \"Aplicaciones nunca suspendidas\".</string>
+    <string name="health_oem_asus">En ASUS abre Administrador móvil, permite el inicio automático de WakeNudge y bloquéala en recientes.</string>
+    <string name="health_oem_meizu">En Meizu entra en Gestor del teléfono y permite ejecutar WakeNudge en segundo plano e inicio automático.</string>
+    <string name="health_oem_hmd">En HMD y Nokia exime a WakeNudge de la optimización de batería y de la batería adaptable.</string>
+
+    <string name="health_report_title">Informe de diagnóstico WakeNudge</string>
+    <string name="health_report_privacy">Este informe no incluye nombres ni etiquetas personales, solo conteos, ajustes de fiabilidad y eventos del motor.</string>
+    <string name="health_report_generated">Generado: %1$s</string>
+    <string name="health_report_section_app">Aplicación</string>
+    <string name="health_report_app_version">Versión: %1$s (compilación %2$d, %3$s)</string>
+    <string name="health_report_app_package">Paquete: %1$s</string>
+    <string name="health_report_section_device">Dispositivo</string>
+    <string name="health_report_device_android">Android: %1$s (API %2$d)</string>
+    <string name="health_report_device_model">Dispositivo: %1$s %2$s</string>
+    <string name="health_report_section_alarms">Alarmas</string>
+    <string name="health_report_alarm_counts">Alarmas: total %1$d, activas %2$d, perfiles %3$d</string>
+    <string name="health_report_alarm_features">Voz: %1$d, vibración: %2$d, misiones: %3$d, bloqueo de edición: %4$d</string>
+    <string name="health_report_section_settings">Ajustes</string>
+    <string name="health_report_settings_line">Formato horario: %1$s, salida de audio: %2$s, límite auditivo: %3$s (%4$d%%), vacaciones: %5$s</string>
+    <string name="health_report_section_health">Comprobaciones de salud</string>
+    <string name="health_report_item">[%1$s] %2$s: %3$s</string>
+    <string name="health_report_section_scheduler">Programador</string>
+    <string name="health_report_scheduler_counts">Disparadores: registrados %1$d, en Android %2$d, esperados %3$d</string>
+    <string name="health_report_scheduler_reschedule">Última reprogramación: %1$s (%2$s)</string>
+    <string name="health_report_scheduler_ring">Última alarma disparada: %1$s</string>
+    <string name="health_report_scheduler_watchdog">Último vigilante: %1$s</string>
+    <string name="health_report_scheduler_service">Último fallo de servicio de sonido: %1$s</string>
+    <string name="health_report_none">ninguno</string>
+    <string name="health_report_headset">dispositivo de audio</string>
+    <string name="health_report_never">nunca</string>
+    <string name="health_report_on">activado</string>
+    <string name="health_report_off">desactivado</string>
+    <string name="health_report_section_log">Eventos recientes del motor (más recientes primero, %1$d)</string>
+    <string name="health_report_log_empty">No hay eventos registrados.</string>
+    <string name="health_title_overlay">Traer la alarma al frente</string>
+    <string name="health_detail_overlay_ok">Permitido. Si sales de la pantalla de alarma mientras suena, volverá al frente.</string>
+    <string name="health_detail_overlay_off">La pantalla de alarma no puede volver sola si sales de ella mientras suena. Permite \"Mostrar sobre otras aplicaciones\" para WakeNudge.</string>
+    <string name="health_fix_overlay">Permitir mostrar sobre otras apps</string>
+</resources>

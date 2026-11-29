@@ -69,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -85,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.domain.model.TimeFormat
+import com.riyadm.wakenudge.domain.sleep.SleepScore
 import com.riyadm.wakenudge.engine.sleeptrack.TrackNotice
 import com.riyadm.wakenudge.engine.sleeptrack.TrackStatus
 import com.riyadm.wakenudge.ui.components.ConfirmDialog
@@ -241,9 +243,34 @@ fun SleepTrackScreen(onBack: () -> Unit, modifier: Modifier = Modifier, viewMode
                     }
                 }
                 state.lastNight?.let { night ->
+                    val goal = settings?.bedtime?.sleepGoalMinutes ?: SleepScore.DEFAULT_GOAL_MINUTES
+                    val nightScore = SleepScore.of(night.summary, goal)
                     item {
                         SectionCard(stringResource(R.string.sleeptrack_last_night)) {
-                            Text(nightTitle(night, zone, is24), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(nightTitle(night, zone, is24), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (nightScore != null) {
+                                        Text(
+                                            text = "${stringResource(R.string.sleeptrack_score_title)} · ${stringResource(sleepScoreBandRes(SleepScore.band(nightScore)))}",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = sleepScoreColor(nightScore),
+                                        )
+                                    }
+                                }
+                                if (nightScore != null) {
+                                    SleepScoreRing(
+                                        score = nightScore,
+                                        size = 58.dp,
+                                        strokeWidth = 5.dp,
+                                        modifier = Modifier.testTag("sleeptrack_last_night_score"),
+                                    )
+                                }
+                            }
                             NightNumbers(night)
                             if (night.summary.hasEstimate && night.summary.latencyMs != null) StageLegend(summary = night.summary)
                             FilledTonalButton(onClick = { nightOpen = night.sessionId }) { Text(stringResource(R.string.sleeptrack_view_night)) }

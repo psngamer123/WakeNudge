@@ -79,7 +79,7 @@ data class SnoozeSettings(
 data class WakeCheckSettings(
     val enabled: Boolean = false,
     val delayMinutes: Int = 5,
-    val responseSeconds: Int = 60,
+    val responseSeconds: Int = 100,
     /** How many consecutive "Still awake?" checks follow a dismissal. */
     val maxChecks: Int = 1,
     /** How many times an unanswered check may re-ring the alarm before giving up. */

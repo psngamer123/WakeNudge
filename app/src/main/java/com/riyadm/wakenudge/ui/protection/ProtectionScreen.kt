@@ -2,16 +2,23 @@ package com.riyadm.wakenudge.ui.protection
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,6 +32,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
@@ -32,6 +41,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -97,14 +107,67 @@ fun ProtectionScreen(onBack: () -> Unit, viewModel: ProtectionViewModel = hiltVi
 /** The whole setup as list items, from a state alone, so a test can show any combination. */
 fun LazyListScope.protectionContent(state: ProtectionUiState, actions: ProtectionActions) {
     val inputs = state.inputs ?: return
-    val steps = ProtectionPolicy.steps(inputs).associateBy { it.id }
+    val allSteps = ProtectionPolicy.steps(inputs)
+    val steps = allSteps.associateBy { it.id }
+    val doneCount = allSteps.count { it.state == StepState.DONE }
+    val percent = if (allSteps.isEmpty()) 100 else (doneCount * 100) / allSteps.size
     item(key = "status") {
         val left = ProtectionPolicy.stepsLeft(inputs)
-        Text(
-            if (left == 0) stringResource(R.string.protection_status_full) else pluralStringResource(R.plurals.protection_status_left, left, left),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp).testTag("protection_status"),
-        )
+        val scheme = MaterialTheme.colorScheme
+        val sweep by animateFloatAsState(targetValue = (percent / 100f) * 360f, label = "defenseSweep")
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = scheme.primaryContainer),
+        ) {
+            Row(
+                modifier = Modifier.padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
+                    Canvas(Modifier.fillMaxSize()) {
+                        val stroke = Stroke(width = 7.dp.toPx(), cap = StrokeCap.Round)
+                        drawArc(
+                            color = scheme.onPrimaryContainer.copy(alpha = 0.16f),
+                            startAngle = -90f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            style = stroke,
+                        )
+                        drawArc(
+                            color = scheme.primary,
+                            startAngle = -90f,
+                            sweepAngle = sweep,
+                            useCenter = false,
+                            style = stroke,
+                        )
+                    }
+                    Text(
+                        text = "$percent%",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.onPrimaryContainer,
+                    )
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(Icons.Outlined.Shield, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
+                        Text(
+                            text = stringResource(R.string.protection_readiness_title),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = scheme.onPrimaryContainer,
+                        )
+                    }
+                    Text(
+                        if (left == 0) stringResource(R.string.protection_status_full) else pluralStringResource(R.plurals.protection_status_left, left, left),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = scheme.onPrimaryContainer,
+                        modifier = Modifier.testTag("protection_status"),
+                    )
+                }
+            }
+        }
     }
     item(key = "overlay") {
         StepCard(R.string.protection_overlay_title, steps.getValue(StepId.OVERLAY).state, "step_overlay") {

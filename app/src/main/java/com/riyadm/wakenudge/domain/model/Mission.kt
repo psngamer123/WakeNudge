@@ -21,6 +21,14 @@ enum class MissionType(val defaultCount: Int, val needsSetup: Boolean) {
     FOCUS_TAP(defaultCount = 3, needsSetup = false),
     /** Expressive 3 rhythm pad sequence: watch and replay the wake-up beat. */
     RHYTHM(defaultCount = 3, needsSetup = false),
+    /** Mindful guided breathing cycles with interactive confirmation. */
+    BREATHE(defaultCount = 3, needsSetup = false),
+    /** Fast cognitive reflex test: tap only when the signal turns green. */
+    REACTION(defaultCount = 5, needsSetup = false),
+    /** Stroop interference challenge: match the ink color or word meaning despite mismatch. */
+    STROOP_COLOR(defaultCount = 5, needsSetup = false),
+    /** Ascending number sequence challenge: tap every value from lowest to highest. */
+    SEQUENCE_SORT(defaultCount = 3, needsSetup = false),
 }
 
 /** Sub-games of the puzzle mission, stored in [MissionConfig.params] under [MissionConfig.PARAM_PUZZLE]. */

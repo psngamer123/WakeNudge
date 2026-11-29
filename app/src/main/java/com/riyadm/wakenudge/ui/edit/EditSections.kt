@@ -365,7 +365,13 @@ fun SnoozeSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -
 
 /** "Still up?": the check a few minutes after the alarm was stopped. */
 @Composable
-fun StillUpSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -> Unit) {
+fun StillUpSection(
+    alarm: Alarm,
+    enabled: Boolean,
+    onChange: ((Alarm) -> Alarm) -> Unit,
+    failOnExit: Boolean = true,
+    onFailOnExitChange: ((Boolean) -> Unit)? = null,
+) {
     val w = alarm.wakeCheck
     fun set(block: (WakeCheckSettings) -> WakeCheckSettings) = onChange { it.copy(wakeCheck = block(it.wakeCheck)) }
     SettingsGroup {
@@ -399,16 +405,40 @@ fun StillUpSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) 
                 )
             }
             item { shape ->
-                val steps = listOf(15, 30, 60, 90, 120, 180, 300)
+                val steps = listOf(30, 60, 100, 120, 180, 300)
                 ChipChoiceRow(
                     title = stringResource(R.string.wake_check_response),
                     subtitle = stringResource(R.string.wake_check_response_hint),
                     options = withCurrent(steps, w.responseSeconds),
                     selected = w.responseSeconds,
                     onSelect = { sec -> set { it.copy(responseSeconds = sec) } },
-                    optionLabel = { fadeLabel(it) },
+                    optionLabel = { stringResource(R.string.unit_seconds, it) },
                     shape = shape, enabled = enabled,
                 )
+            }
+            item { shape ->
+                StepperRow(
+                    title = stringResource(R.string.wake_check_response_custom),
+                    valueText = stringResource(R.string.unit_seconds, w.responseSeconds),
+                    onMinus = { set { it.copy(responseSeconds = (w.responseSeconds - 5).coerceAtLeast(15)) } },
+                    onPlus = { set { it.copy(responseSeconds = (w.responseSeconds + 5).coerceAtMost(600)) } },
+                    canMinus = w.responseSeconds > 15,
+                    canPlus = w.responseSeconds < 600,
+                    shape = shape,
+                    enabled = enabled,
+                )
+            }
+            if (onFailOnExitChange != null) {
+                item { shape ->
+                    SwitchRow(
+                        title = stringResource(R.string.wake_check_fail_on_exit),
+                        subtitle = stringResource(R.string.wake_check_fail_on_exit_hint),
+                        checked = failOnExit,
+                        onCheckedChange = onFailOnExitChange,
+                        shape = shape,
+                        enabled = enabled,
+                    )
+                }
             }
             item { shape ->
                 StepperRow(

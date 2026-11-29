@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Temporizador -->
     <string name="timer_title">Temporizador</string>
     <string name="timer_new">Nuevo temporizador</string>
     <string name="timer_quick_start">Inicia un temporizador en un toque</string>
     <string name="timer_label">Etiqueta (opcional)</string>
     <string name="timer_add">Añadir</string>
     <string name="timer_start">Iniciar</string>
+    <string name="cd_backspace">Borrar último dígito</string>
 
+    <!-- Cronómetro -->
     <string name="stopwatch_title">Cronómetro</string>
     <string name="stopwatch_start">Iniciar</string>
     <string name="stopwatch_lap">Vuelta</string>
     <string name="stopwatch_lap_number">Vuelta %1$d</string>
 
+    <!-- Reloj mundial -->
     <string name="clock_title">Reloj mundial</string>
     <string name="clock_local">Aquí</string>
     <string name="clock_add_city">Añadir ciudad</string>
@@ -19,25 +23,75 @@
     <string name="clock_popular">Ciudades populares</string>
     <string name="clock_plan_ahead">Planificar</string>
     <string name="clock_now">Ahora</string>
+    <string name="clock_hours_ahead_back">%1$+d h · volver a ahora</string>
+    <string name="cd_remove_city">Quitar %1$s</string>
 
+    <!-- Panel matutino -->
     <string name="morning_title">Mañana</string>
     <string name="morning_clear">Borrar historial</string>
     <string name="morning_clear_title">¿Borrar el historial de despertares?</string>
     <string name="morning_clear_body">Las rachas y estadísticas vuelven a cero. Tus alarmas no se ven afectadas.</string>
+    <string name="morning_greeting_night">Buenas noches</string>
+    <string name="morning_greeting_morning">Buenos días</string>
+    <string name="morning_greeting_afternoon">Buenas tardes</string>
+    <string name="morning_greeting_evening">Buenas noches</string>
+    <string name="morning_nothing_today">Ninguna alarma ha sonado hoy todavía.</string>
+    <string name="morning_summary_up">Te levantaste a las %1$s tras %2$s.</string>
+    <string name="morning_summary_emergency">Usaste parada de emergencia esta mañana.</string>
+    <string name="morning_summary_missed">Tu alarma quedó sin respuesta esta mañana.</string>
+    <plurals name="morning_snoozes">
+        <item quantity="one">Pospuesta %1$d vez</item>
+        <item quantity="other">Pospuesta %1$d veces</item>
+    </plurals>
     <plurals name="morning_streak_days">
         <item quantity="one">día de racha</item>
         <item quantity="other">días de racha</item>
     </plurals>
     <string name="morning_streak_best">Mejor: %1$d</string>
+    <string name="morning_week_title">Tiempo para despertar</string>
+    <string name="morning_week_hint">Minutos desde el primer aviso hasta apagar en los últimos 7 días. Las barras rojas no fueron despertares limpios.</string>
+    <string name="morning_stat_success">Despertares limpios</string>
+    <string name="morning_stat_avg_up">Tiempo medio al apagar</string>
+    <string name="morning_stat_snoozes">Aplazamientos medios</string>
+    <string name="morning_stat_checks">Controles superados</string>
+    <string name="morning_history">Alarmas recientes</string>
+    <string name="morning_empty">Tus despertares aparecerán aquí cuando haya sonado una alarma.</string>
     <string name="morning_check_pending">Control de despertar activo</string>
     <string name="morning_check_waiting">Te preguntará a las %1$s.</string>
     <string name="morning_check_prompted">Esperando tu respuesta.</string>
+    <string name="outcome_dismissed">Apagada</string>
+    <string name="outcome_missed">Perdida</string>
+    <string name="outcome_emergency">Parada emergencia</string>
+    <string name="outcome_check_failed">Volvió a dormir</string>
+    <string name="outcome_ringing">Sonando</string>
+    <string name="badge_backup_fired">Sonó respaldo</string>
+    <string name="badge_check_passed">Control superado</string>
 
+    <!-- Planificador de sueño -->
     <string name="sleep_title">Planificador de sueño</string>
     <string name="sleep_mode_wake">Me despierto a las</string>
     <string name="sleep_mode_bed">Me acuesto a las</string>
+    <string name="sleep_fall_asleep">Tiempo para dormirte</string>
+    <string name="sleep_fall_asleep_hint">Se suma al plan sobre ciclos completos de 90 minutos.</string>
+    <string name="sleep_results_bed">Acuéstate a las</string>
+    <string name="sleep_results_wake">Mejores horas para despertar</string>
+    <string name="sleep_option_summary">%1$d ciclos · %2$s h de sueño</string>
+    <string name="sleep_recommended">Recomendado</string>
+    <string name="sleep_remind_me">Recordarme</string>
+    <string name="sleep_reminder_set">Recordatorio activado</string>
+    <string name="morning_chart_day">%1$s: %2$s</string>
+    <string name="morning_chart_no_alarm">sin alarma</string>
+    <string name="morning_chart_not_clean">despertar no limpio</string>
     <string name="sleep_set_alarm">Crear alarma</string>
+    <string name="sleep_reminder_section">Recordatorio al dormir</string>
+    <string name="sleep_reminder_title">Recordarme ir a dormir</string>
+    <string name="sleep_reminder_hint">Una notificación suave antes de acostarte en los días elegidos.</string>
+    <string name="sleep_low_battery_title">Avisar la noche anterior si una alarma puede fallar</string>
+    <string name="sleep_low_battery_hint">Unas 8 horas antes revisa permisos, No molestar, misiones y batería baja. Solo avisa si algo falla.</string>
+    <string name="sleep_bedtime">Hora de dormir</string>
+    <string name="sleep_lead">Avisarme</string>
 
+    <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_theme">Tema</string>
@@ -57,16 +111,25 @@
     <string name="week_saturday">Sábado</string>
     <string name="week_sunday">Domingo</string>
     <string name="settings_haptics">Vibración háptica</string>
-    <string name="settings_haptics_hint">Vibración suave al interactuar con controles.</string>
+    <string name="settings_haptics_hint">Vibración suave al girar selectores y activar interruptores.</string>
+    <string name="vk_volume">Cambiar volumen</string>
+    <string name="vk_snooze">Posponer</string>
+    <string name="vk_dismiss">Apagar</string>
+    <string name="vk_silence">Silenciar 30 s</string>
+    <string name="vk_nothing">Nada</string>
     <string name="settings_route">Salida de audio</string>
-    <string name="settings_route_hint">El altavoz del teléfono te despierta aunque haya auriculares.</string>
+    <string name="settings_route_hint">El altavoz del teléfono te despierta incluso con auriculares conectados.</string>
     <string name="route_speaker">Altavoz del teléfono</string>
     <string name="route_system">Seguir sistema</string>
     <string name="settings_hearing_cap">Proteger audición con auriculares</string>
-    <string name="settings_hearing_cap_hint">Limita el volumen máximo cuando hay auriculares conectados.</string>
+    <string name="settings_hearing_cap_hint">Limita el volumen cuando suena por auriculares.</string>
     <string name="settings_hearing_cap_level">Límite en auriculares</string>
     <string name="settings_defaults">Valores por defecto</string>
     <string name="settings_defaults_hint">Dificultad, sonido y vibración para nuevas alarmas.</string>
+    <string name="settings_vacation">Modo vacaciones</string>
+    <string name="settings_vacation_hint">Pausa las alarmas no marcadas para sonar igualmente.</string>
+    <string name="settings_vacation_resume">Reanudar el</string>
+    <string name="settings_vacation_manual">Cuando lo desactive</string>
     <string name="settings_groups">Perfiles</string>
     <string name="settings_groups_hint">Activa y desactiva grupos de alarmas a la vez.</string>
     <string name="settings_sleep">Sueño y descanso</string>
@@ -80,18 +143,161 @@
     <string name="settings_backup">Copia y restauración</string>
     <string name="settings_backup_hint">Guarda todo en un archivo local en tu dispositivo.</string>
     <string name="settings_about">Acerca de WakeNudge</string>
+    <string name="defaults_title">Valores de nueva alarma</string>
+    <string name="defaults_hint">Cada nueva alarma empieza así. Las existentes no cambian y cada una se ajusta en su editor.</string>
+
+    <!-- Perfiles -->
+    <string name="groups_title">Perfiles</string>
+    <string name="groups_hint">Agrupa alarmas en perfiles como “Laborables” o “Fin de semana” y activa o apaga todo con un toque.</string>
+    <string name="groups_new">Nuevo perfil</string>
+    <string name="groups_name">Nombre del perfil</string>
+    <string name="groups_rename">Renombrar</string>
+    <string name="groups_rename_named">Renombrar %1$s</string>
+    <string name="groups_delete_named">Eliminar %1$s</string>
+    <string name="groups_delete_title">¿Eliminar “%1$s”?</string>
+    <string name="groups_delete_body">Las alarmas de este perfil se mantienen sin grupo. Si estaba apagado, sus alarmas siguen apagadas.</string>
+
+    <!-- Excepciones -->
+    <string name="exceptions_title">Vacaciones y festivos</string>
+    <string name="exceptions_hint">Las alarmas repetitivas no suenan en estas fechas. Las únicas suenan siempre.</string>
+    <string name="exceptions_calendar">Desde tus calendarios</string>
+    <string name="exceptions_calendar_switch">Omitir festivos de mi calendario</string>
+    <string name="exceptions_calendar_hint">Lee eventos de todo el día en este teléfono y no los envía a ningún sitio.</string>
+    <string name="exceptions_no_calendars">No se encontraron calendarios en este dispositivo.</string>
+    <plurals name="exceptions_calendar_days">
+        <item quantity="one">Se omite %1$d día en el próximo año.</item>
+        <item quantity="other">Se omiten %1$d días en el próximo año.</item>
+    </plurals>
+    <string name="exceptions_dates">Tus fechas</string>
+    <string name="exceptions_none">Aún no hay fechas añadidas.</string>
+    <string name="exceptions_add">Añadir fecha</string>
+    <string name="exceptions_label_title">Nombrar %1$s</string>
+    <string name="exceptions_label">Nombre (opcional)</string>
+
+    <!-- Acerca de -->
+    <string name="about_name">WakeNudge</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_tagline">Despertador libre y de código abierto que te saca de la cama cuidando tus datos.</string>
+    <string name="about_privacy">Privacidad</string>
+    <string name="about_offline">Funciona en tu dispositivo</string>
+    <string name="about_offline_body">Alarmas, temporizadores y misiones funcionan en este teléfono. La única conexión opcional es buscar actualizaciones en Actualizaciones, y puedes desactivarla.</string>
+    <string name="about_no_tracking">Sin anuncios, cuentas ni rastreo</string>
+    <string name="about_no_tracking_body">No requiere registro ni pagos. Tus alarmas e historial quedan en tu teléfono y la comprobación no envía datos personales.</string>
+    <string name="about_permissions">Permisos solo cuando hacen falta</string>
+    <string name="about_permissions_body">Cámara, actividad física, NFC y calendario se solicitan únicamente cuando activas una función que los necesita.</string>
+    <string name="about_license">Licencia</string>
+    <string name="about_license_name">Apache License 2.0</string>
+    <string name="about_license_body">Eres libre de usar, estudiar, modificar y compartir esta aplicación. El código fuente es público.</string>
+    <string name="about_libraries">Bibliotecas de código abierto</string>
+
+    <!-- Bienvenida y permisos iniciales -->
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_welcome_title">Despierta de verdad</string>
+    <string name="onboarding_welcome_body">WakeNudge es un despertador pensado para que te levantes de la cama, con diseño limpio y sin distracciones.</string>
+    <string name="onboarding_reliable_title">Suena cuando toca</string>
+    <string name="onboarding_reliable_body">Pantalla bloqueada, modo silencio, ahorro de batería o reinicio nocturno: la alarma se programa al máximo nivel del sistema y se reactiva al reiniciar.</string>
+    <string name="onboarding_missions_title">Misiones, no toques al azar</string>
+    <string name="onboarding_missions_body">Elige la exigencia de cada alarma: Fácil, Normal, Difícil o Sin piedad. Desde Normal, completas una misión para apagarla. Cámbialo cuando quieras.</string>
+    <string name="onboarding_privacy_title">Privacidad por diseño</string>
+    <string name="onboarding_privacy_body">Sin anuncios, sin cuentas ni rastreo. Todo se guarda en tu dispositivo y la comprobación de actualizaciones es opcional y desactivable en Acerca de.</string>
+    <string name="onboarding_permissions_title">Un último paso</string>
+    <string name="onboarding_permissions_body">Estos permisos aseguran que la alarma pueda despertarte. Puedes ajustarlos después en Salud de alarmas.</string>
+    <string name="onboarding_perm_notifications">Notificaciones</string>
+    <string name="onboarding_perm_notifications_body">Necesario para mostrar la alarma en pantalla y sus botones de Posponer y Apagar.</string>
+    <string name="onboarding_perm_fullscreen">Alarma a pantalla completa</string>
+    <string name="onboarding_perm_fullscreen_body">Permite que la alarma encienda y muestre su pantalla sobre el bloqueo.</string>
+    <string name="onboarding_perm_battery">Batería sin restricciones</string>
+    <string name="onboarding_perm_battery_body">Opcional: si tu teléfono cierra apps en segundo plano, permite que WakeNudge funcione sin restricciones.</string>
+    <string name="onboarding_allow">Permitir</string>
+    <string name="onboarding_granted">Concedido</string>
+    <string name="onboarding_open_settings">Abrir ajustes</string>
+
+    <!-- Pantalla de Salud de alarmas -->
+    <string name="health_screen_title">Salud de alarmas</string>
+    <string name="health_recheck">Comprobar de nuevo</string>
+    <string name="health_checking">Comprobando configuración…</string>
+    <string name="health_summary_ok">Tus alarmas están listas para sonar</string>
+    <string name="health_summary_warning">Algunos ajustes podrían estorbar</string>
+    <string name="health_summary_error">Algo puede impedir que suene tu alarma</string>
+    <plurals name="health_problems">
+        <item quantity="one">%d problema</item>
+        <item quantity="other">%d problemas</item>
+    </plurals>
+    <plurals name="health_warnings">
+        <item quantity="one">%d aviso</item>
+        <item quantity="other">%d avisos</item>
+    </plurals>
+    <string name="health_severity_ok">Correcto</string>
+    <string name="health_severity_info">Nota</string>
+    <string name="health_severity_warning">Aviso</string>
+    <string name="health_severity_error">Problema</string>
+    <string name="health_badge_attention">Requiere atención</string>
+    <string name="health_checks">Comprobaciones</string>
+    <string name="health_test_title">Probar alarma</string>
+    <string name="health_test_body">Suena por el canal real de alarma, igual que por la mañana. Bloquea la pantalla tras pulsar el botón para probarlo completo.</string>
+    <string name="health_test_10">Sonar en 10 segundos</string>
+    <string name="health_test_60">Sonar en 1 minuto</string>
+    <string name="health_test_armed">La alarma de prueba sonará a las %1$s.</string>
+    <string name="health_diagnostics">Diagnóstico</string>
+    <string name="health_diagnostics_hint">Informe de texto para soporte. No incluye nombres de alarmas y solo sale del teléfono si tú lo compartes.</string>
+    <string name="health_copy">Copiar informe</string>
+    <string name="health_copied">Informe copiado</string>
+    <string name="health_share">Compartir informe</string>
+    <string name="health_show_events">Ver eventos recientes</string>
+    <string name="health_hide_events">Ocultar eventos recientes</string>
+    <string name="health_no_events">Sin eventos registrados todavía.</string>
+    <string name="health_clear_log">Limpiar registro</string>
+
+    <!-- Copia y restauración -->
+    <string name="backup_title">Copia y restauración</string>
+    <string name="backup_intro">Tus alarmas, perfiles, ajustes, relojes mundiales y festivos se guardan en un archivo local para restaurarlos después. Nada se sube a servidores.</string>
+    <string name="backup_export_title">Guardar copia</string>
+    <string name="backup_export_body">Elige dónde guardar el archivo en el siguiente paso.</string>
+    <string name="backup_include_history">Incluir historial de despertares</string>
+    <string name="backup_export_button">Guardar archivo</string>
+    <string name="backup_export_done">Copia guardada.</string>
+    <string name="backup_export_failed_file">No se pudo guardar ahí. Elige otra ubicación o libera espacio.</string>
+    <string name="backup_export_failed_other">No se pudo guardar la copia. Inténtalo de nuevo.</string>
+    <string name="backup_restore_title">Restaurar desde copia</string>
+    <string name="backup_restore_body">Sustituye tus alarmas y ajustes actuales con el contenido de un archivo de respaldo WakeNudge.</string>
+    <string name="backup_restore_button">Restaurar</string>
+    <string name="backup_confirm_title">¿Reemplazar todo con esta copia?</string>
+    <string name="backup_confirm_body">Se reemplazarán tus alarmas, perfiles y ajustes actuales. Esta acción no se puede deshacer.</string>
+    <string name="backup_restore_done">Restauradas %1$s y %2$s.</string>
+    <plurals name="backup_restore_alarms">
+        <item quantity="one">%d alarma</item>
+        <item quantity="other">%d alarmas</item>
+    </plurals>
+    <plurals name="backup_restore_profiles">
+        <item quantity="one">%d perfil</item>
+        <item quantity="other">%d perfiles</item>
+    </plurals>
+    <string name="backup_restore_failed">No se pudo restaurar: %1$s</string>
+    <string name="sound_preview_tip">Toca un sonido para escucharlo. Pulsa de nuevo para detenerlo.</string>
+    <string name="sound_preview_silent">El volumen de alarma está a cero, así que la vista previa es silenciosa. La alarma real sí sonará.</string>
+    <string name="sound_preview_failed">No se pudo reproducir ese sonido. Si falla al sonar, se usará el tono integrado de respaldo.</string>
+
+    <!-- Hub de Ajustes -->
     <string name="settings_group_alarms">Alarmas</string>
     <string name="settings_group_ringing">Sonido y temporizadores</string>
-    <string name="settings_group_look">Aspecto</string>
+    <string name="settings_group_look">Aspecto y compatibilidad</string>
     <string name="settings_group_about">Acerca de</string>
     <string name="settings_vacation_holidays">Vacaciones y festivos</string>
-    <string name="settings_vacation_holidays_hint">Pausa alarmas en viajes y omite festivos.</string>
+    <string name="settings_vacation_holidays_hint">Pausa alarmas en viajes y omite festivos del calendario.</string>
+    <string name="settings_vacation_until">Modo vacaciones activo hasta el %1$s</string>
+    <string name="settings_vacation_on">Modo vacaciones activado</string>
     <string name="settings_audio_page">Salida de audio y audición</string>
     <string name="settings_audio_hint">Altavoz o auriculares y límite de volumen.</string>
+    <string name="settings_hearing">Seguridad auditiva</string>
     <string name="settings_timers_hint">Sonido y vibración cuando termina un temporizador.</string>
+    <string name="settings_timers_when_done">Al terminar el temporizador</string>
     <string name="settings_appearance_page">Apariencia y formato</string>
     <string name="settings_appearance_summary">Tema: %1$s · Reloj: %2$s</string>
     <string name="settings_format">Reloj y calendario</string>
     <string name="settings_about_hint">Versión, privacidad y licencias.</string>
+    <string name="vacation_section">Modo vacaciones</string>
+    <string name="exceptions_title_days">Días a omitir</string>
     <string name="settings_source">Código fuente en GitHub</string>
 </resources>

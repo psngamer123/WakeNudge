@@ -65,6 +65,7 @@ import com.riyadm.wakenudge.ui.nav.AppearanceSettingsRoute
 import com.riyadm.wakenudge.ui.nav.AudioSettingsRoute
 import com.riyadm.wakenudge.ui.nav.BackupRoute
 import com.riyadm.wakenudge.ui.nav.DefaultsRoute
+import com.riyadm.wakenudge.ui.nav.DeviceCompatRoute
 import com.riyadm.wakenudge.ui.nav.ExceptionsRoute
 import com.riyadm.wakenudge.ui.nav.GroupsRoute
 import com.riyadm.wakenudge.ui.nav.HealthRoute
@@ -93,6 +94,7 @@ import com.riyadm.wakenudge.ui.settings.AboutScreen
 import com.riyadm.wakenudge.ui.settings.AppearanceSettingsScreen
 import com.riyadm.wakenudge.ui.settings.AudioSettingsScreen
 import com.riyadm.wakenudge.ui.settings.DefaultsScreen
+import com.riyadm.wakenudge.ui.settings.DeviceCompatScreen
 import com.riyadm.wakenudge.ui.settings.ExceptionsScreen
 import com.riyadm.wakenudge.ui.settings.GroupsScreen
 import com.riyadm.wakenudge.ui.settings.SettingsNav
@@ -123,6 +125,7 @@ fun WakeNudgeRoot(viewModel: MainViewModel) {
         dynamicColor = s.dynamicColor,
         expressiveTheme = s.expressiveTheme,
         haptics = s.haptics,
+        reduceMotion = s.lowSpecLegacyMode,
     ) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             if (!s.onboardingDone) {
@@ -264,6 +267,7 @@ private fun AppNavHost(nav: NavHostController) {
                     timers = dropUnlessResumed { nav.navigate(TimerSettingsRoute) },
                     missionLab = dropUnlessResumed { nav.navigate(MissionLabRoute) },
                     smartBulb = dropUnlessResumed { nav.navigate(SmartBulbRoute) },
+                    deviceCompat = dropUnlessResumed { nav.navigate(DeviceCompatRoute) },
                 ),
             )
         }
@@ -279,6 +283,7 @@ private fun AppNavHost(nav: NavHostController) {
         composable<TimerSettingsRoute> { TimerSettingsScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<MissionLabRoute> { MissionLabScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
         composable<SmartBulbRoute> { SmartBulbScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
+        composable<DeviceCompatRoute> { DeviceCompatScreen(onBack = dropUnlessResumed { nav.popBackStack() }) }
     }
 }
 

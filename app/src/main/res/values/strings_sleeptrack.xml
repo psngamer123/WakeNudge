@@ -105,4 +105,17 @@
     <string name="sleeptrack_notif_mic_on">Microphone on: listening for snoring on this phone. Movement is tracked too.</string>
     <string name="sleeptrack_notif_movement">Tracking movement. Microphone off.</string>
     <string name="sleeptrack_notif_mic_stopped">An alarm rang, so the microphone is off. Movement is still tracked until you dismiss it.</string>
+
+    <!-- Sleep score (0-100) -->
+    <string name="sleeptrack_score_title">Sleep score</string>
+    <string name="sleeptrack_score_last_night_sub">Last night: %1$s asleep</string>
+    <string name="sleeptrack_score_efficiency">%1$d%% of time in bed spent asleep</string>
+    <string name="sleeptrack_avg_score">Avg. sleep score</string>
+    <string name="sleeptrack_avg_score_sub">Based on %1$d tracked nights this week</string>
+    <string name="sleeptrack_score_value">%1$d/100</string>
+    <string name="sleeptrack_score_desc">Sleep score %1$d out of 100, %2$s</string>
+    <string name="sleeptrack_score_excellent">Excellent</string>
+    <string name="sleeptrack_score_good">Good</string>
+    <string name="sleeptrack_score_fair">Fair</string>
+    <string name="sleeptrack_score_low">Low</string>
 </resources>

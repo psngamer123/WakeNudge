@@ -76,4 +76,130 @@
     <string name="bulb_status_https_only">Solo se permiten URLs seguras https://.</string>
     <string name="bulb_status_error">Error al enviar: %1$s</string>
     <string name="bulb_cosy_life_guide">Nota del puente: los bombillos Wi-Fi (como Cosy Life / Tuya) usan webhooks en la nube o puente local. Apunta este endpoint HTTPS a Home Assistant, IFTTT o un relé TLS local; WakeNudge enviará event, power, colorHex y brightness automáticamente.</string>
+
+    <string name="theme_preset_indigo">Índigo Medianoche</string>
+    <string name="theme_preset_solar">Oro Solar</string>
+    <string name="theme_preset_sakura">Rosa Sakura</string>
+    <string name="theme_preset_lime">Lima Cyber</string>
+
+    <string name="quick_alarms_power_nap">Siesta rápida</string>
+    <string name="quick_alarms_power_nap_label">Siesta rápida (20 min)</string>
+    <string name="quick_alarms_full_cycle">Ciclo completo</string>
+    <string name="quick_alarms_full_cycle_label">Ciclo de sueño (90 min)</string>
+    <string name="quick_alarms_mission_label">Misión opcional al despertar</string>
+
+    <string name="edit_missions_count_breathe">Ciclos</string>
+    <string name="edit_missions_count_reaction">Toques</string>
+    <string name="mission_lab_roulette_title">Reto de misiones</string>
+    <string name="mission_lab_roulette_action">Ruleta de misión aleatoria</string>
+    <string name="mission_lab_practiced_count">%1$d practicadas</string>
+
+    <string name="protection_readiness_title">Nivel de blindaje</string>
+    <string name="morning_score_label">Puntaje matutino</string>
+    <string name="morning_grade_elite">Élite</string>
+    <string name="morning_grade_steady">Constante</string>
+    <string name="morning_grade_building">En progreso</string>
+    <string name="morning_grade_reset">Reinicio</string>
+    <string-array name="morning_daily_quotes">
+        <item>Gana los primeros cinco minutos y conquistarás todo el día.</item>
+        <item>La disciplina al amanecer te regala calma durante toda la jornada.</item>
+        <item>Pies en el suelo, agua en mano y energía en marcha.</item>
+        <item>Mañanas pequeñas y constantes construyen semanas extraordinarias.</item>
+        <item>Tu yo del futuro agradecerá que no hayas pospuesto hoy.</item>
+        <item>Luz, respiración y movimiento transforman el sueño en claridad.</item>
+    </string-array>
+
+    <string name="bulb_demo_start">Demo auto</string>
+    <string name="bulb_demo_stop">Detener demo</string>
+    <string name="bulb_scenes_title">Escenas de iluminación</string>
+    <string name="bulb_scene_sunrise">Calidez amanecer</string>
+    <string name="bulb_scene_daylight">Enfoque luz día</string>
+    <string name="bulb_scene_alert">Alerta intensa</string>
+    <string name="bulb_scene_relax">Relajación nocturna</string>
+    <string name="bulb_hub_templates">Plantillas rápidas de puente</string>
+    <string name="bulb_payload_title">Vista previa JSON en vivo</string>
+    <string name="bulb_payload_copy">Copiar</string>
+    <string name="bulb_payload_copied">Copiado</string>
+
+    <!-- Puntuación de sueño (0-100) -->
+    <string name="sleeptrack_score_title">Puntuación de sueño</string>
+    <string name="sleeptrack_score_last_night_sub">Anoche: %1$s dormido</string>
+    <string name="sleeptrack_score_efficiency">%1$d%% del tiempo en cama dormido</string>
+    <string name="sleeptrack_avg_score">Puntuación media</string>
+    <string name="sleeptrack_avg_score_sub">Según %1$d noches registradas esta semana</string>
+    <string name="sleeptrack_score_value">%1$d/100</string>
+    <string name="sleeptrack_score_desc">Puntuación de sueño %1$d sobre 100, %2$s</string>
+    <string name="sleeptrack_score_excellent">Excelente</string>
+    <string name="sleeptrack_score_good">Bueno</string>
+    <string name="sleeptrack_score_fair">Regular</string>
+    <string name="sleeptrack_score_low">Bajo</string>
+
+    <!-- v1.4 Menú de misiones y preajustes universales 2010+ -->
+    <string name="mission_cat_universal">Universal 2010+</string>
+    <string name="mission_search_hint">Buscar misiones…</string>
+    <string name="mission_presets_title">Rutinas rápidas</string>
+    <string name="mission_preset_brain">Mente rápida</string>
+    <string name="mission_preset_universal">Universal 2010+</string>
+    <string name="mission_preset_body">Cuerpo activo</string>
+    <string name="mission_preset_defense">Defensa total</string>
+    <string name="mission_badge_universal">Universal · 2010+</string>
+    <string name="mission_badge_hardware">Sensores / Cámara</string>
+
+    <!-- v1.4 Control de despertar 100s y fallo al salir -->
+    <string name="wake_check_failed_exited">Saliste sin confirmar que sigues despierto — la alarma vuelve a sonar.</string>
+    <string name="wake_check_exit_warning">Si sales antes de verificar, contará como alarma fallida y volverá a sonar.</string>
+    <string name="wake_check_response_custom">Tiempo exacto</string>
+    <string name="wake_check_fail_on_exit">Contar salida como alarma fallida</string>
+    <string name="wake_check_fail_on_exit_hint">Si sales con Inicio o Atrás sin verificar que estás despierto, se registra como fallo y vuelve a sonar.</string>
+
+    <!-- v1.4 Tabla de escapes y despertares fallidos -->
+    <string name="escape_table_title">Tabla de escapes y fallos</string>
+    <string name="escape_table_subtitle">Registra salidas de alarmas o controles, tiempos agotados y usos de emergencia.</string>
+    <string name="escape_table_empty">Sin escapes ni alarmas fallidas registradas.</string>
+    <string name="escape_table_clear">Limpiar tabla</string>
+    <string name="escape_col_time">Hora / Alarma</string>
+    <string name="escape_col_reason">Motivo</string>
+    <string name="escape_col_status">Estado</string>
+    <string name="escape_reason_check_exit">Salió del control despierto</string>
+    <string name="escape_reason_check_timeout">Control sin respuesta</string>
+    <string name="escape_reason_left_ring">Salió mientras sonaba</string>
+    <string name="escape_reason_killed">Cierre o reinicio</string>
+    <string name="escape_reason_emergency">Parada de emergencia</string>
+    <string name="escape_reason_way_out">Usó salida lenta</string>
+    <string name="escape_reason_missed">Perdida por tiempo límite</string>
+    <string name="escape_outcome_failed">Fallida</string>
+    <string name="escape_outcome_rerang">Resonó</string>
+    <string name="escape_outcome_pulled">Devuelta</string>
+    <string name="escape_outcome_bypassed">Omitida</string>
+
+    <!-- v1.4 Compatibilidad de dispositivos y exportación iPhone -->
+    <string name="compat_title">Dispositivos y multiplataforma</string>
+    <string name="compat_summary">Modo legado 2010+, misiones universales, sensores y exportación iOS</string>
+    <string name="compat_profile_title">Este dispositivo</string>
+    <string name="compat_profile_android">Android %1$s (API %2$d) · %3$d MB RAM</string>
+    <string name="compat_profile_screen">Ancho adaptable: %1$d dp (%2$s)</string>
+    <string name="compat_screen_tablet">Tableta / Plegable</string>
+    <string name="compat_screen_phone">Teléfono</string>
+    <string name="compat_legacy_recommended">Hardware ligero o antiguo detectado: se recomienda el modo legado.</string>
+    <string name="compat_hardware_title">Matriz de hardware</string>
+    <string name="compat_hw_camera">Cámara (QR / Foto)</string>
+    <string name="compat_hw_nfc">Lector NFC</string>
+    <string name="compat_hw_accel">Acelerómetro (Sacudir / Sentadillas)</string>
+    <string name="compat_hw_steps">Contador de pasos</string>
+    <string name="compat_hw_vibrator">Motor de vibración</string>
+    <string name="compat_hw_available">Disponible</string>
+    <string name="compat_hw_unavailable">No disponible</string>
+    <string name="compat_modes_title">Modos de compatibilidad</string>
+    <string name="compat_low_spec">Modo legado 2010+ / Bajo consumo</string>
+    <string name="compat_low_spec_hint">Reduce animaciones continuas para que la alarma funcione fluida en celulares antiguos.</string>
+    <string name="compat_universal">Solo misiones universales sin sensores</string>
+    <string name="compat_universal_hint">Oculta misiones de cámara, NFC y movimiento para funcionar en cualquier teléfono.</string>
+    <string name="compat_cross_title">iPhone y otros dispositivos</string>
+    <string name="compat_cross_body">Este paquete funciona de forma nativa en teléfonos Android antiguos o actuales, tabletas y plegables. Para llevar tus horarios a iPhone (Calendario iOS) u otro equipo sin cuentas en la nube, exporta un calendario .ics estándar o comparte tu horario.</string>
+    <string name="compat_export_ics">Exportar .ics (iPhone / Calendario)</string>
+    <string name="compat_share_text">Compartir horario</string>
+    <string name="compat_copy_text">Copiar horario</string>
+    <string name="compat_export_ok">Horario exportado</string>
+    <string name="compat_export_err">No se pudo exportar el archivo</string>
+    <string name="compat_copied">Horario copiado</string>
 </resources>

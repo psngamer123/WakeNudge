@@ -76,4 +76,127 @@
     <string name="bulb_status_https_only">Разрешены только защищённые ссылки https://.</string>
     <string name="bulb_status_error">Ошибка отправки: %1$s</string>
     <string name="bulb_cosy_life_guide">Справка: Wi-Fi лампы (Cosy Life / Tuya) управляются через облачный или локальный вебхук. Укажите HTTPS-адрес Home Assistant, IFTTT или TLS-ретранслятора; WakeNudge отправит event, power, colorHex и brightness в JSON.</string>
+
+    <string name="theme_preset_indigo">Полночный индиго</string>
+    <string name="theme_preset_solar">Солнечное золото</string>
+    <string name="theme_preset_sakura">Розовая сакура</string>
+    <string name="theme_preset_lime">Кибер-лайм</string>
+
+    <string name="quick_alarms_power_nap">Быстрый сон</string>
+    <string name="quick_alarms_power_nap_label">Быстрый сон (20 мин)</string>
+    <string name="quick_alarms_full_cycle">Полный цикл</string>
+    <string name="quick_alarms_full_cycle_label">Цикл сна (90 мин)</string>
+    <string name="quick_alarms_mission_label">Дополнительная миссия подъёма</string>
+
+    <string name="edit_missions_count_breathe">Циклы</string>
+    <string name="edit_missions_count_reaction">Нажатия</string>
+    <string name="mission_lab_roulette_title">Испытание миссий</string>
+    <string name="mission_lab_roulette_action">Случайная миссия</string>
+    <string name="mission_lab_practiced_count">Пройдено: %1$d</string>
+
+    <string name="protection_readiness_title">Уровень защиты</string>
+    <string name="morning_score_label">Индекс подъёма</string>
+    <string name="morning_grade_elite">Элита</string>
+    <string name="morning_grade_steady">Стабильно</string>
+    <string name="morning_grade_building">Рост</string>
+    <string name="morning_grade_reset">Перезапуск</string>
+    <string-array name="morning_daily_quotes">
+        <item>Выиграйте первые пять минут — и весь день сложится удачно.</item>
+        <item>Утренняя дисциплина дарит спокойствие на весь день.</item>
+        <item>Ноги на пол, стакан воды — и заряд энергии запущен.</item>
+        <item>Постоянные утренние победы складываются в сильные недели.</item>
+        <item>Будущий вы скажет спасибо за утро без лишних отсрочек.</item>
+        <item>Свет, дыхание и движение превращают сонливость в ясность.</item>
+    </string-array>
+
+    <string name="bulb_demo_start">Авто-демо</string>
+    <string name="bulb_demo_stop">Стоп демо</string>
+    <string name="bulb_scenes_title">Сцены освещения</string>
+    <string name="bulb_scene_sunrise">Тёплый рассвет</string>
+    <string name="bulb_scene_daylight">Дневной фокус</string>
+    <string name="bulb_scene_alert">Яркая тревога</string>
+    <string name="bulb_scene_relax">Вечерний отдых</string>
+    <string name="bulb_hub_templates">Быстрые шаблоны шлюза</string>
+    <string name="bulb_payload_title">Предпросмотр JSON</string>
+    <string name="bulb_payload_copy">Копировать</string>
+    <string name="bulb_payload_copied">Скопировано</string>
+
+    <!-- Оценка сна (0-100) -->
+    <string name="sleeptrack_score_title">Оценка сна</string>
+    <string name="sleeptrack_score_last_night_sub">Прошлой ночью: %1$s сна</string>
+    <string name="sleeptrack_score_efficiency">%1$d%% времени в постели во сне</string>
+    <string name="sleeptrack_avg_score">Средняя оценка сна</string>
+    <string name="sleeptrack_avg_score_sub">По %1$d ночам за эту неделю</string>
+    <string name="sleeptrack_score_value">%1$d/100</string>
+    <string name="sleeptrack_score_desc">Оценка сна %1$d из 100, %2$s</string>
+    <string name="sleeptrack_score_excellent">Отлично</string>
+    <string name="sleeptrack_score_good">Хорошо</string>
+    <string name="sleeptrack_score_fair">Средне</string>
+    <string name="sleeptrack_score_low">Низко</string>
+
+    <!-- v1.4 -->
+    <string name="mission_cat_universal">Универсальные 2010+</string>
+    <string name="mission_search_hint">Поиск миссий…</string>
+    <string name="mission_presets_title">Быстрые наборы</string>
+    <string name="mission_preset_brain">Быстрый мозг</string>
+    <string name="mission_preset_universal">Универсальный 2010+</string>
+    <string name="mission_preset_body">Бодрое тело</string>
+    <string name="mission_preset_defense">Полная защита</string>
+    <string name="mission_badge_universal">Универсал · 2010+</string>
+    <string name="mission_badge_hardware">Датчики / Камера</string>
+
+    <string name="wake_check_failed_exited">Вы вышли без подтверждения бодрости — будильник звонит снова.</string>
+    <string name="wake_check_exit_warning">Выход до подтверждения считается сбоем и перезапускает звонок.</string>
+    <string name="wake_check_response_custom">Точное время</string>
+    <string name="wake_check_fail_on_exit">Считать выход провалом подъёма</string>
+    <string name="wake_check_fail_on_exit_hint">При выходе кнопкой Домой или Назад до проверки фиксируется сбой и звонок повторяется.</string>
+
+    <string name="escape_table_title">Таблица обходов и сбоев</string>
+    <string name="escape_table_subtitle">Фиксирует выходы при звонке или проверке, тайм-ауты и аварийные остановки.</string>
+    <string name="escape_table_empty">Обходы и пропуски не зафиксированы.</string>
+    <string name="escape_table_clear">Очистить</string>
+    <string name="escape_col_time">Время / Будильник</string>
+    <string name="escape_col_reason">Причина</string>
+    <string name="escape_col_status">Итог</string>
+    <string name="escape_reason_check_exit">Выход из проверки</string>
+    <string name="escape_reason_check_timeout">Проверка истекла</string>
+    <string name="escape_reason_left_ring">Выход во время звонка</string>
+    <string name="escape_reason_killed">Закрытие или рестарт</string>
+    <string name="escape_reason_emergency">Экстренная пауза</string>
+    <string name="escape_reason_way_out">Использован обход</string>
+    <string name="escape_reason_missed">Пропущен по таймеру</string>
+    <string name="escape_outcome_failed">Сбой</string>
+    <string name="escape_outcome_rerang">Повтор</string>
+    <string name="escape_outcome_pulled">Возврат</string>
+    <string name="escape_outcome_bypassed">Пропущен</string>
+
+    <string name="compat_title">Устройства и совместимость</string>
+    <string name="compat_summary">Режим 2010+, универсальные миссии, датчики и экспорт iOS</string>
+    <string name="compat_profile_title">Это устройство</string>
+    <string name="compat_profile_android">Android %1$s (API %2$d) · %3$d МБ ОЗУ</string>
+    <string name="compat_profile_screen">Адаптивная ширина: %1$d dp (%2$s)</string>
+    <string name="compat_screen_tablet">Планшет / Складной</string>
+    <string name="compat_screen_phone">Телефон</string>
+    <string name="compat_legacy_recommended">Обнаружено мало ОЗУ или старое ПО: рекомендуется режим экономии.</string>
+    <string name="compat_hardware_title">Матрица датчиков</string>
+    <string name="compat_hw_camera">Камера (QR / Фото)</string>
+    <string name="compat_hw_nfc">NFC-модуль</string>
+    <string name="compat_hw_accel">Акселерометр</string>
+    <string name="compat_hw_steps">Счётчик шагов</string>
+    <string name="compat_hw_vibrator">Вибромотор</string>
+    <string name="compat_hw_available">Доступно</string>
+    <string name="compat_hw_unavailable">Недоступно</string>
+    <string name="compat_modes_title">Режимы совместимости</string>
+    <string name="compat_low_spec">Упрощённый режим 2010+</string>
+    <string name="compat_low_spec_hint">Отключает лишние анимации для плавной работы на старых телефонах.</string>
+    <string name="compat_universal">Только миссии без датчиков</string>
+    <string name="compat_universal_hint">Скрывает камеру, NFC и движение, чтобы будильник работал на любом устройстве.</string>
+    <string name="compat_cross_title">iPhone и перенос расписания</string>
+    <string name="compat_cross_body">Приложение работает на Android 2010+, планшетах и современных смартфонах. Для переноса расписания на iPhone (Календарь iOS) без облака экспортируйте файл .ics или текст.</string>
+    <string name="compat_export_ics">Экспорт .ics (iPhone / Календарь)</string>
+    <string name="compat_share_text">Поделиться текстом</string>
+    <string name="compat_copy_text">Копировать</string>
+    <string name="compat_export_ok">Файл сохранён</string>
+    <string name="compat_export_err">Ошибка сохранения</string>
+    <string name="compat_copied">Скопировано</string>
 </resources>

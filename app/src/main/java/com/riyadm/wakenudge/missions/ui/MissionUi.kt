@@ -479,6 +479,7 @@ internal fun SetupFrame(
  */
 object MissionAccessibility {
     val noTimedMissions = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val universalOnly = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     /** Switch Access and Voice Access, by package; neither gives spoken feedback, so the feedback type cannot find them. */
     private val STEP_BY_STEP_PACKAGES = setOf(

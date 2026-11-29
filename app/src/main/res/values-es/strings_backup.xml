@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_fail_not_json">Este archivo no es una copia de seguridad de WakeNudge: no es un JSON válido.</string>
+    <string name="backup_fail_wrong_app">Este archivo no fue creado por WakeNudge.</string>
+    <string name="backup_fail_newer_format">Esta copia usa el formato versión %1$d, pero esta versión de WakeNudge solo admite hasta la versión %2$d. Actualiza la app e inténtalo de nuevo.</string>
+    <string name="backup_fail_malformed">Este archivo de copia de seguridad está dañado (falta %1$s o no es válido).</string>
+    <string name="backup_fail_too_large">Este archivo es demasiado grande para ser una copia de seguridad de WakeNudge.</string>
+    <string name="backup_fail_unreadable">No se pudo leer el archivo: %1$s</string>
+    <string name="backup_fail_ring_active">Hay una alarma sonando. Atiéndela primero y luego restaura la copia.</string>
+    <string name="backup_fail_store">No se pudieron restaurar tus alarmas y no se modificó nada: %1$s</string>
+
+    <plurals name="backup_warn_alarms_skipped">
+        <item quantity="one">No se pudo leer %d alarma del archivo y se omitió.</item>
+        <item quantity="other">No se pudieron leer %d alarmas del archivo y se omitieron.</item>
+    </plurals>
+    <plurals name="backup_warn_groups_skipped">
+        <item quantity="one">No se pudo leer %d perfil del archivo y se omitió.</item>
+        <item quantity="other">No se pudieron leer %d perfiles del archivo y se omitieron.</item>
+    </plurals>
+    <plurals name="backup_warn_clocks_skipped">
+        <item quantity="one">Se omitió %d reloj mundial (ilegible, desconocido o duplicado).</item>
+        <item quantity="other">Se omitieron %d relojes mundiales (ilegibles, desconocidos o duplicados).</item>
+    </plurals>
+    <plurals name="backup_warn_dates_skipped">
+        <item quantity="one">Se omitió %d fecha excluida (ilegible, no válida o duplicada).</item>
+        <item quantity="other">Se omitieron %d fechas excluidas (ilegibles, no válidas o duplicadas).</item>
+    </plurals>
+    <plurals name="backup_warn_history_skipped">
+        <item quantity="one">No se pudo leer %d registro de historial y se omitió.</item>
+        <item quantity="other">No se pudieron leer %d registros de historial y se omitieron.</item>
+    </plurals>
+    <plurals name="backup_warn_missions_unknown">
+        <item quantity="one">Se quitó %d misión de un tipo que esta versión no conoce.</item>
+        <item quantity="other">Se quitaron %d misiones de tipos que esta versión no conoce.</item>
+    </plurals>
+    <plurals name="backup_warn_missions_dropped">
+        <item quantity="one">Se quitó %d misión que superaba el límite por alarma.</item>
+        <item quantity="other">Se quitaron %d misiones que superaban el límite por alarma.</item>
+    </plurals>
+    <plurals name="backup_warn_unknown_group">
+        <item quantity="one">%d alarma pertenecía a un perfil que no está en la copia y se movió fuera de perfiles.</item>
+        <item quantity="other">%d alarmas pertenecían a perfiles que no están en la copia y se movieron fuera de perfiles.</item>
+    </plurals>
+    <plurals name="backup_warn_renumbered">
+        <item quantity="one">%d entrada tenía un ID duplicado o inválido y se renumeró.</item>
+        <item quantity="other">%d entradas tenían IDs duplicados o inválidos y se renumeraron.</item>
+    </plurals>
+    <plurals name="backup_warn_switched_off">
+        <item quantity="one">%d alarma única tenía una fecha inválida y se desactivó.</item>
+        <item quantity="other">%d alarmas únicas tenían fechas inválidas y se desactivaron.</item>
+    </plurals>
+    <plurals name="backup_warn_clamped">
+        <item quantity="one">%d valor estaba fuera de rango y se ajustó al límite válido más cercano.</item>
+        <item quantity="other">%d valores estaban fuera de rango y se ajustaron al límite válido más cercano.</item>
+    </plurals>
+    <plurals name="backup_warn_device_sounds">
+        <item quantity="one">%d alarma usa un sonido del dispositivo anterior que podría no existir aquí. Si falta, sonará un tono integrado.</item>
+        <item quantity="other">%d alarmas usan sonidos del dispositivo anterior que podrían no existir aquí. Si falta alguno, sonará un tono integrado.</item>
+    </plurals>
+    <plurals name="backup_warn_way_out_restored">
+        <item quantity="one">%d alarma tenía desactivada la salida alternativa en el otro teléfono y aquí vuelve a tenerla por seguridad.</item>
+        <item quantity="other">%d alarmas tenían desactivada la salida alternativa en el otro teléfono y aquí vuelven a tenerla por seguridad.</item>
+    </plurals>
+    <plurals name="backup_warn_too_many_alarms">
+        <item quantity="one">Solo se restauró la primera %d alarma.</item>
+        <item quantity="other">Solo se restauraron las primeras %d alarmas.</item>
+    </plurals>
+    <plurals name="backup_warn_history_truncated">
+        <item quantity="one">Solo se restauró la entrada más reciente (%d).</item>
+        <item quantity="other">Solo se restauraron las %d entradas más recientes del historial.</item>
+    </plurals>
+    <string name="backup_warn_settings_unreadable">Los ajustes del archivo no se pudieron leer, así que se usaron los predeterminados.</string>
+    <string name="backup_warn_vacation">El modo vacaciones de la copia tenía una fecha de fin ilegible y se desactivó para no pausar tus alarmas indefinidamente.</string>
+    <string name="backup_warn_calendars">Los calendarios de festivos usan identificadores distintos entre dispositivos. Revisa las excepciones de calendario en Ajustes.</string>
+    <string name="backup_warn_mission_qr">Alarma %1$s: su misión de QR o código de barras no tiene código registrado. Configúrala de nuevo.</string>
+    <string name="backup_warn_mission_nfc">Alarma %1$s: su misión NFC no tiene etiqueta registrada. Configúrala de nuevo.</string>
+    <string name="backup_warn_mission_photo">Alarma %1$s: su misión de foto no tiene foto de referencia. Configúrala de nuevo.</string>
+    <string name="backup_warn_reschedule_failed">Las alarmas se restauraron pero no se pudieron reactivar enseguida. Abre Salud de alarmas o vuelve a guardar una alarma.</string>
+</resources>

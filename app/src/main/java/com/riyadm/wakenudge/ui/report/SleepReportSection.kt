@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -45,11 +46,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.domain.model.TimeFormat
+import com.riyadm.wakenudge.domain.sleep.SleepScore
 import com.riyadm.wakenudge.ui.components.HeroCard
 import com.riyadm.wakenudge.ui.sleeptrack.ClipRow
 import com.riyadm.wakenudge.ui.sleeptrack.NightDetailDialog
 import com.riyadm.wakenudge.ui.sleeptrack.SectionCard
 import com.riyadm.wakenudge.ui.sleeptrack.SleepReportViewModel
+import com.riyadm.wakenudge.ui.sleeptrack.SleepScoreCard
+import com.riyadm.wakenudge.ui.sleeptrack.SleepScorePill
 import com.riyadm.wakenudge.ui.sleeptrack.StageLegend
 import com.riyadm.wakenudge.ui.sleeptrack.StatTile
 import com.riyadm.wakenudge.ui.sleeptrack.WeekStageBars
@@ -110,6 +114,16 @@ fun SleepReportSection(nav: ReportNav, modifier: Modifier = Modifier, viewModel:
                 StatTile(stringResource(R.string.sleeptrack_avg_latency), state.averages.latencyMs?.let { TimeText.duration(it) } ?: none, Modifier.weight(1f))
             }
         }
+        state.averages.score?.let { avgScore ->
+            item {
+                SleepScoreCard(
+                    score = avgScore,
+                    title = stringResource(R.string.sleeptrack_avg_score),
+                    subtitle = stringResource(R.string.sleeptrack_avg_score_sub, state.averages.nights),
+                    modifier = Modifier.testTag("sleep_report_avg_score"),
+                )
+            }
+        }
         item {
             SectionCard(stringResource(R.string.sleeptrack_week_chart)) {
                 WeekStageBars(state.days, state.main, state.today)
@@ -138,15 +152,26 @@ fun SleepReportSection(nav: ReportNav, modifier: Modifier = Modifier, viewModel:
             item { Text(stringResource(R.string.sleeptrack_nights_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp, top = 4.dp).semantics { heading() }) }
             items(state.nights.reversed(), key = { it.sessionId }) { night ->
                 val none = stringResource(R.string.sleeptrack_none_value)
+                val score = SleepScore.of(night.summary, state.sleepGoalMinutes)
                 Surface(
                     shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerLow,
                     modifier = Modifier.fillMaxWidth().clickable(role = Role.Button) { nightOpen = night.sessionId },
                 ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(nightTitle(night, state.zone, is24), style = MaterialTheme.typography.titleSmall)
-                        val asleep = if (night.summary.hasEstimate) TimeText.duration(night.summary.asleepMs) else none
-                        Text(stringResource(R.string.sleeptrack_night_row, TimeText.duration(night.summary.inBedMs), asleep), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (night.short) Text(stringResource(R.string.sleeptrack_short), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(nightTitle(night, state.zone, is24), style = MaterialTheme.typography.titleSmall)
+                            val asleep = if (night.summary.hasEstimate) TimeText.duration(night.summary.asleepMs) else none
+                            Text(stringResource(R.string.sleeptrack_night_row, TimeText.duration(night.summary.inBedMs), asleep), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (night.short) Text(stringResource(R.string.sleeptrack_short), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                        }
+                        SleepScorePill(
+                            score = score,
+                            modifier = Modifier.testTag("sleep_report_night_score_${night.sessionId}"),
+                        )
                     }
                 }
             }

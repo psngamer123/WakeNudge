@@ -83,4 +83,122 @@
     <string name="bulb_status_https_only">Only secure https:// webhook URLs are permitted.</string>
     <string name="bulb_status_error">Dispatch failed: %1$s</string>
     <string name="bulb_cosy_life_guide">Bridge note: Wi-Fi bulbs (such as Cosy Life / Tuya) use cloud or local hub webhooks. Point this HTTPS endpoint to Home Assistant, IFTTT, or a local TLS relay; WakeNudge sends event, power, colorHex, and brightness JSON automatically.</string>
+
+    <!-- v1.2.0 Expressive 3 themes -->
+    <string name="theme_preset_indigo">Midnight Indigo</string>
+    <string name="theme_preset_solar">Solar Gold</string>
+    <string name="theme_preset_sakura">Sakura Rose</string>
+    <string name="theme_preset_lime">Cyber Lime</string>
+
+    <!-- v1.2.0 Quick Alarms & Naps -->
+    <string name="quick_alarms_power_nap">Power nap</string>
+    <string name="quick_alarms_power_nap_label">Power nap (20 min)</string>
+    <string name="quick_alarms_full_cycle">Full cycle</string>
+    <string name="quick_alarms_full_cycle_label">Full sleep cycle (90 min)</string>
+    <string name="quick_alarms_mission_label">Optional wake mission</string>
+
+    <!-- v1.2.0 Missions & Mission Lab -->
+    <string name="edit_missions_count_breathe">Cycles</string>
+    <string name="edit_missions_count_reaction">Fast taps</string>
+    <string name="mission_lab_roulette_title">Mission challenge</string>
+    <string name="mission_lab_roulette_action">Spin random mission</string>
+    <string name="mission_lab_practiced_count">%1$d practiced</string>
+
+    <!-- v1.2.0 Protection & Morning Score -->
+    <string name="protection_readiness_title">Defense readiness</string>
+    <string name="morning_score_label">Wake score</string>
+    <string name="morning_grade_elite">Elite</string>
+    <string name="morning_grade_steady">Steady</string>
+    <string name="morning_grade_building">Building</string>
+    <string name="morning_grade_reset">Fresh reset</string>
+    <string-array name="morning_daily_quotes">
+        <item>Win the first five minutes and the whole day follows.</item>
+        <item>Discipline in the morning buys calm for the rest of the day.</item>
+        <item>Feet on the floor, water in hand, momentum unlocked.</item>
+        <item>Small consistent mornings build extraordinary weeks.</item>
+        <item>Your future self will thank you for skipping snooze today.</item>
+        <item>Light, breath, and motion turn sleepy minutes into clarity.</item>
+    </string-array>
+
+    <!-- v1.2.0 Smart Bulb Studio Pro -->
+    <string name="bulb_demo_start">Auto demo</string>
+    <string name="bulb_demo_stop">Stop demo</string>
+    <string name="bulb_scenes_title">Lighting scenes</string>
+    <string name="bulb_scene_sunrise">Sunrise warmth</string>
+    <string name="bulb_scene_daylight">Daylight focus</string>
+    <string name="bulb_scene_alert">Alert strobe</string>
+    <string name="bulb_scene_relax">Evening relax</string>
+    <string name="bulb_hub_templates">Quick hub templates</string>
+    <string name="bulb_payload_title">Live JSON payload</string>
+    <string name="bulb_payload_copy">Copy</string>
+    <string name="bulb_payload_copied">Copied</string>
+
+    <!-- v1.4 Missions menu & 2010+ universal presets -->
+    <string name="mission_cat_universal">Universal 2010+</string>
+    <string name="mission_search_hint">Search missions…</string>
+    <string name="mission_presets_title">Quick routines</string>
+    <string name="mission_preset_brain">Quick Brain</string>
+    <string name="mission_preset_universal">Universal 2010+</string>
+    <string name="mission_preset_body">Morning Body</string>
+    <string name="mission_preset_defense">Total Defense</string>
+    <string name="mission_badge_universal">Universal · 2010+</string>
+    <string name="mission_badge_hardware">Sensors / Camera</string>
+
+    <!-- v1.4 Wake check 100s & fail on exit -->
+    <string name="wake_check_failed_exited">You left without confirming you\'re awake — alarm re-ringing.</string>
+    <string name="wake_check_exit_warning">Exiting before verifying marks this alarm failed and re-rings.</string>
+    <string name="wake_check_response_custom">Exact countdown</string>
+    <string name="wake_check_fail_on_exit">Count exiting as failed alarm</string>
+    <string name="wake_check_fail_on_exit_hint">If you press Home or Back before proving you are awake, log it as failed and ring again.</string>
+
+    <!-- v1.4 Escape & failed-wake audit table -->
+    <string name="escape_table_title">Escape &amp; failed-wake table</string>
+    <string name="escape_table_subtitle">Logs exits during alarms or wake checks, timeouts, and fallback triggers.</string>
+    <string name="escape_table_empty">No early exits or failed wake-ups recorded.</string>
+    <string name="escape_table_clear">Clear log</string>
+    <string name="escape_col_time">Time / Alarm</string>
+    <string name="escape_col_reason">Reason</string>
+    <string name="escape_col_status">Outcome</string>
+    <string name="escape_reason_check_exit">Exited wake check</string>
+    <string name="escape_reason_check_timeout">Wake check expired</string>
+    <string name="escape_reason_left_ring">Left while ringing</string>
+    <string name="escape_reason_killed">Killed or restarted</string>
+    <string name="escape_reason_emergency">Emergency hold stop</string>
+    <string name="escape_reason_way_out">Slow way-out used</string>
+    <string name="escape_reason_missed">Missed / timed out</string>
+    <string name="escape_outcome_failed">Failed</string>
+    <string name="escape_outcome_rerang">Re-rang</string>
+    <string name="escape_outcome_pulled">Pulled back</string>
+    <string name="escape_outcome_bypassed">Bypassed</string>
+
+    <!-- v1.4 Device compatibility & iPhone / cross-device export -->
+    <string name="compat_title">Device &amp; cross-platform</string>
+    <string name="compat_summary">Legacy 2010+ mode, universal missions, hardware check, iOS export</string>
+    <string name="compat_profile_title">This device</string>
+    <string name="compat_profile_android">Android %1$s (API %2$d) · %3$d MB RAM</string>
+    <string name="compat_profile_screen">Adaptive width: %1$d dp (%2$s)</string>
+    <string name="compat_screen_tablet">Tablet / Foldable</string>
+    <string name="compat_screen_phone">Phone</string>
+    <string name="compat_legacy_recommended">Low-RAM or legacy hardware detected: Legacy mode recommended.</string>
+    <string name="compat_hardware_title">Hardware capability matrix</string>
+    <string name="compat_hw_camera">Camera (QR / Photo)</string>
+    <string name="compat_hw_nfc">NFC tag reader</string>
+    <string name="compat_hw_accel">Accelerometer (Shake / Squats)</string>
+    <string name="compat_hw_steps">Step counter</string>
+    <string name="compat_hw_vibrator">Vibration motor</string>
+    <string name="compat_hw_available">Available</string>
+    <string name="compat_hw_unavailable">Unavailable</string>
+    <string name="compat_modes_title">Compatibility modes</string>
+    <string name="compat_low_spec">Legacy 2010+ / Low-spec mode</string>
+    <string name="compat_low_spec_hint">Reduces continuous animations for smooth alarms on older or entry-level devices.</string>
+    <string name="compat_universal">Universal zero-sensor missions only</string>
+    <string name="compat_universal_hint">Hides camera, NFC, and motion missions so every wake-up challenge works on any phone.</string>
+    <string name="compat_cross_title">iPhone &amp; cross-device portability</string>
+    <string name="compat_cross_body">This app package runs natively on Android phones, tablets, foldables, and legacy devices. To mirror your alarms on an iPhone (iOS Calendar) or another device without cloud accounts, export a standard .ics schedule or share your schedule text.</string>
+    <string name="compat_export_ics">Export .ics (iPhone / Calendar)</string>
+    <string name="compat_share_text">Share text schedule</string>
+    <string name="compat_copy_text">Copy schedule</string>
+    <string name="compat_export_ok">Schedule exported</string>
+    <string name="compat_export_err">Could not export file</string>
+    <string name="compat_copied">Schedule copied</string>
 </resources>

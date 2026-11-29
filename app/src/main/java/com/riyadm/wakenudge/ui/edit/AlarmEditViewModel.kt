@@ -221,6 +221,11 @@ class AlarmEditViewModel @Inject constructor(
         pickLevel(Hardness.NO_MERCY)
     }
 
+    /** Controls whether leaving the "Still awake?" prompt counts as a failed alarm and triggers re-ring. */
+    fun setWakeCheckFailOnExit(enabled: Boolean) {
+        viewModelScope.launch { runCatching { settingsRepo.update { it.copy(wakeCheckFailOnExit = enabled) } } }
+    }
+
     private val notices = Channel<EditNotice>(Channel.BUFFERED)
 
     /** What the level rules did or refused, to be said on screen. */

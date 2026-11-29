@@ -265,4 +265,47 @@
     <string name="mission_anticheat_mechanical">Mouvement mécanique répétitif détecté — bougez naturellement à rythme varié.</string>
     <string name="mission_anticheat_dark_lens">Objectif couvert ou trop sombre — découvrez la caméra ou allumez la lumière.</string>
     <string name="mission_anticheat_squat_depth">Amplitude complète requise : tenez le téléphone contre la poitrine et fléchissez bien.</string>
+
+    <string name="mission_title_breathe">Respiration guidée</string>
+    <string name="mission_desc_breathe">Réveillez votre corps par cycles guidés d\'inspiration, rétention et expiration.</string>
+    <string name="mission_breathe_tap_start">Touchez pour commencer</string>
+    <string name="mission_breathe_inhale">Inspirez lentement…</string>
+    <string name="mission_breathe_hold">Retenez…</string>
+    <string name="mission_breathe_exhale">Expirez profondément…</string>
+    <string name="mission_breathe_ready_hint">Touchez la sphère lumineuse pour lancer le cycle suivant.</string>
+    <string name="mission_breathe_countdown">%1$d secondes restantes</string>
+    <string name="mission_breathe_progress">Cycle %1$d sur %2$d</string>
+
+    <string name="mission_title_reaction">Réflexes éclair</string>
+    <string name="mission_desc_reaction">Attendez sur l\'ambre et touchez dès que le signal passe au vert.</string>
+    <string name="mission_reaction_wait">Attendez…</string>
+    <string name="mission_reaction_go">TOUCHEZ !</string>
+    <string name="mission_reaction_too_early">Trop tôt !</string>
+    <string name="mission_reaction_too_slow">Trop lent (%1$d ms)</string>
+    <string name="mission_reaction_wait_hint">Ne touchez pas avant le vert (limite : %1$d ms).</string>
+    <string name="mission_reaction_go_hint">Touchez le cercle vert immédiatement !</string>
+    <string name="mission_reaction_retry_hint">Nouvel essai — restez concentré…</string>
+    <string name="mission_reaction_progress">%1$d sur %2$d réflexes réussis</string>
+    <string name="mission_reaction_last_ms">Dernier : %1$d ms</string>
+    <string name="mission_reaction_best_ms">Record : %1$d ms</string>
+
+    <string name="mission_title_stroop">Piège Stroop</string>
+    <string name="mission_desc_stroop">Ne vous laissez pas piéger : choisissez la couleur d\'encre ou le mot écrit.</string>
+    <string name="mission_stroop_ask_ink">Touchez la couleur d\'ENCRE</string>
+    <string name="mission_stroop_ask_word">Touchez le MOT écrit</string>
+    <string name="mission_stroop_hint_ink">Ignorez le texte — choisissez la couleur affichée.</string>
+    <string name="mission_stroop_hint_word">Ignorez la couleur — choisissez ce que le mot indique.</string>
+    <string name="mission_stroop_progress">%1$d sur %2$d réussis</string>
+    <string name="mission_stroop_red">Rouge</string>
+    <string name="mission_stroop_blue">Bleu</string>
+    <string name="mission_stroop_green">Vert</string>
+    <string name="mission_stroop_yellow">Jaune</string>
+    <string name="mission_stroop_purple">Violet</string>
+    <string name="mission_stroop_orange">Orange</string>
+
+    <string name="mission_title_sort">Ordre croissant</string>
+    <string name="mission_desc_sort">Repérez les nombres mélangés et touchez-les du plus petit au plus grand.</string>
+    <string name="mission_sort_prompt">Du plus petit au plus grand</string>
+    <string name="mission_sort_hint">Plus que %1$d dans cette manche — toute erreur réinitialise.</string>
+    <string name="mission_sort_progress">Manche %1$d sur %2$d</string>
 </resources>

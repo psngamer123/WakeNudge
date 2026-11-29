@@ -157,8 +157,11 @@ class MissionPickerTest {
         for (type in listOf(MissionType.QR_BARCODE, MissionType.MATH, MissionType.PHOTO, MissionType.STEPS)) assertTrue(type.name, MissionInfo.noteRes(type) != null)
     }
 
-    @Test fun `Rhythm Wake appends to the list, so what older files and rows hold keeps its meaning`() {
-        assertEquals(MissionType.entries.last(), MissionType.RHYTHM)
-        assertEquals(12, MissionType.entries.size)
+    @Test fun `new missions append to the list, so what older files and rows hold keeps its meaning`() {
+        assertEquals(MissionType.SEQUENCE_SORT, MissionType.entries.last())
+        assertTrue(MissionType.BREATHE in MissionType.entries)
+        assertTrue(MissionType.STROOP_COLOR in MissionType.entries)
+        assertTrue(MissionType.SEQUENCE_SORT in MissionType.entries)
+        assertEquals(16, MissionType.entries.size)
     }
 }

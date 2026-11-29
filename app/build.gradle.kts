@@ -175,7 +175,7 @@ android {
             signingConfig = signingConfigs.getByName("debugConfig")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "WakeNudge Debug")
+            resValue("string", "app_name", "WakeNudge")
         }
         release {
             isMinifyEnabled = true

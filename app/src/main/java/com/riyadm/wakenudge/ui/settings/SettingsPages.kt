@@ -115,7 +115,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, 
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 items(ExpressiveTheme.entries, key = { it.name }) { preset ->
                                     val selected = s.expressiveTheme == preset
-                                    val swatch = presetSwatchColor(preset)
+                                    val (primarySwatch, accentSwatch) = presetSwatchColors(preset)
                                     Surface(
                                         onClick = { viewModel.update { it.copy(expressiveTheme = preset) } },
                                         shape = RoundedCornerShape(18.dp),
@@ -128,7 +128,9 @@ fun AppearanceSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, 
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         ) {
-                                            Box(Modifier.size(20.dp).clip(CircleShape).background(swatch))
+                                            Box(Modifier.size(22.dp).clip(CircleShape).background(primarySwatch), contentAlignment = Alignment.BottomEnd) {
+                                                Box(Modifier.size(10.dp).clip(CircleShape).background(accentSwatch))
+                                            }
                                             Text(
                                                 text = stringResource(expressivePresetLabel(preset)),
                                                 style = MaterialTheme.typography.labelLarge,
@@ -198,13 +200,17 @@ fun AppearanceSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, 
     }
 }
 
-private fun presetSwatchColor(preset: ExpressiveTheme): Color = when (preset) {
-    ExpressiveTheme.DEFAULT -> Color(0xFF4F6628)
-    ExpressiveTheme.SUNRISE_CORAL -> Color(0xFFB33B24)
-    ExpressiveTheme.AURORA_VIOLET -> Color(0xFF6B3FA0)
-    ExpressiveTheme.OCEAN_TEAL -> Color(0xFF00696B)
-    ExpressiveTheme.FOREST_EMERALD -> Color(0xFF146C3B)
-    ExpressiveTheme.CRIMSON_EMBER -> Color(0xFFBA1A2B)
+private fun presetSwatchColors(preset: ExpressiveTheme): Pair<Color, Color> = when (preset) {
+    ExpressiveTheme.DEFAULT -> Color(0xFF5646C4) to Color(0xFF9A4524)
+    ExpressiveTheme.SUNRISE_CORAL -> Color(0xFFD84315) to Color(0xFFB36B00)
+    ExpressiveTheme.AURORA_VIOLET -> Color(0xFF7B2CBF) to Color(0xFF006A6A)
+    ExpressiveTheme.OCEAN_TEAL -> Color(0xFF00677F) to Color(0xFF3B6644)
+    ExpressiveTheme.FOREST_EMERALD -> Color(0xFF156D3F) to Color(0xFF256488)
+    ExpressiveTheme.CRIMSON_EMBER -> Color(0xFFB81D38) to Color(0xFF8E4E00)
+    ExpressiveTheme.MIDNIGHT_INDIGO -> Color(0xFF283593) to Color(0xFF006780)
+    ExpressiveTheme.SOLAR_GOLD -> Color(0xFF8C5D00) to Color(0xFF52643D)
+    ExpressiveTheme.SAKURA_ROSE -> Color(0xFFAD2866) to Color(0xFF7E5537)
+    ExpressiveTheme.CYBER_LIME -> Color(0xFF4C6700) to Color(0xFF386663)
 }
 
 private fun expressivePresetLabel(preset: ExpressiveTheme): Int = when (preset) {
@@ -214,6 +220,10 @@ private fun expressivePresetLabel(preset: ExpressiveTheme): Int = when (preset) 
     ExpressiveTheme.OCEAN_TEAL -> R.string.theme_preset_ocean
     ExpressiveTheme.FOREST_EMERALD -> R.string.theme_preset_emerald
     ExpressiveTheme.CRIMSON_EMBER -> R.string.theme_preset_crimson
+    ExpressiveTheme.MIDNIGHT_INDIGO -> R.string.theme_preset_indigo
+    ExpressiveTheme.SOLAR_GOLD -> R.string.theme_preset_solar
+    ExpressiveTheme.SAKURA_ROSE -> R.string.theme_preset_sakura
+    ExpressiveTheme.CYBER_LIME -> R.string.theme_preset_lime
 }
 
 private fun languageLabel(tag: String): Int = when (tag) {

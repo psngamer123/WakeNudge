@@ -13,6 +13,7 @@ import com.riyadm.wakenudge.data.sleep.SnoreClip
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
 import com.riyadm.wakenudge.domain.sleep.Night
+import com.riyadm.wakenudge.domain.sleep.SleepScore
 import com.riyadm.wakenudge.domain.sleep.SleepWeeks
 import com.riyadm.wakenudge.engine.sleeptrack.ClipPlayer
 import com.riyadm.wakenudge.engine.sleeptrack.MovementSensor
@@ -27,12 +28,15 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -136,9 +140,10 @@ data class SleepWeekState(
     val days: List<LocalDate> = emptyList(),
     val nights: List<Night> = emptyList(),
     val main: Map<LocalDate, Night> = emptyMap(),
-    val averages: SleepWeeks.Averages = SleepWeeks.Averages(0, null, null, null),
+    val averages: SleepWeeks.Averages = SleepWeeks.Averages(0, null, null, null, null),
     val loudest: SnoreClip? = null,
     val zone: ZoneId = ZoneId.systemDefault(),
+    val sleepGoalMinutes: Int = SleepScore.DEFAULT_GOAL_MINUTES,
 )
 
 @HiltViewModel
@@ -156,6 +161,7 @@ class SleepReportViewModel @Inject constructor(
     private val firstDay = MutableStateFlow<DayOfWeek?>(null)
 
     val settings: StateFlow<AppSettings?> = settings.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    private val goalMinutes: Flow<Int> = settings.settings.map { it.bedtime.sleepGoalMinutes }.distinctUntilChanged()
 
     /** Set by the screen from the locale and the app's "week starts on" setting. */
     fun setFirstDay(day: DayOfWeek) {
@@ -177,13 +183,14 @@ class SleepReportViewModel @Inject constructor(
             val start = SleepWeeks.weekStart(today, day).minusWeeks(back.toLong())
             val from = start.atStartOfDay(zone).toInstant().toEpochMilli()
             val to = start.plusDays(7).atStartOfDay(zone).toInstant().toEpochMilli()
-            combine(repo.observeNights(from, to), repo.observeHasAny(), repo.observeClips { time.nowMillis() }) { nights, any, clips ->
+            combine(repo.observeNights(from, to), repo.observeHasAny(), repo.observeClips { time.nowMillis() }, goalMinutes) { nights, any, clips, goal ->
                 val main = SleepWeeks.mainNights(nights, start, zone)
                 SleepWeekState(
                     loaded = first != null, hasAny = any, weekStart = start, today = today,
                     canGoForward = SleepWeeks.canGoForward(start, today, day), days = SleepWeeks.days(start),
-                    nights = nights.sortedBy { it.endedAt }, main = main, averages = SleepWeeks.averages(main.values),
+                    nights = nights.sortedBy { it.endedAt }, main = main, averages = SleepWeeks.averages(main.values, goal),
                     loudest = clips.filter { it.recordedAt in from until to }.maxByOrNull { it.aboveFloorDb }, zone = zone,
+                    sleepGoalMinutes = goal,
                 )
             }
         }

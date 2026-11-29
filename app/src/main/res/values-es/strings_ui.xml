@@ -194,5 +194,151 @@
     <string name="puzzle_pattern">Trazar patrón</string>
     <string name="edit_missions_count_rounds">Rondas</string>
     <string name="edit_missions_rotate">Cambiar misión cada mañana</string>
+    <string name="edit_missions_rotate_hint">Una misión distinta cada mañana en lugar de todas seguidas.</string>
     <string name="ring_today_mission">Hoy: %1$s</string>
+
+    <!-- Control de despertar, volumen, vibración, posponer y extras -->
+    <string name="wake_check_response">Tiempo para responder</string>
+    <string name="wake_check_response_hint">Si no respondes a tiempo, la alarma vuelve a sonar.</string>
+    <string name="wake_check_count">Número de controles</string>
+    <string name="wake_check_count_hint">Cuántas veces seguidas se volverá a comprobar.</string>
+    <string name="wake_check_rerings">Límite de re-timbres</string>
+    <string name="wake_check_rerings_hint">Máximo de veces que volverá a sonar si no confirmas.</string>
+    <string name="notif_wake_check_text_proof">Abre y demuestra que estás despierto, o volverá a sonar.</string>
+    <string name="wake_check_proof_body">Completa una ronda de Toque rápido para confirmar que estás despierto.</string>
+    <string name="wake_check_proof_body_sums">Resuelve tres sumas para confirmar que estás despierto.</string>
+    <string name="section_vibration">Vibración</string>
+    <string name="section_snooze">Posponer</string>
+    <string name="vibration_title">Vibrar</string>
+    <string name="vibration_unavailable">Este dispositivo no tiene motor de vibración.</string>
+    <string name="vibration_pattern">Patrón</string>
+    <string name="vibration_strength">Intensidad</string>
+    <string name="vibration_try">Probar patrón</string>
+    <string name="vib_classic">Clásico</string>
+    <string name="vib_pulse">Pulso</string>
+    <string name="vib_heartbeat">Latido</string>
+    <string name="vib_sos">SOS</string>
+    <string name="vib_wave">Ola</string>
+    <string name="vib_strong">Continuo</string>
+    <string name="vib_escalating">Creciente</string>
+    <string name="vib_custom">Mi ritmo</string>
+    <string name="snooze_title">Permitir posponer</string>
+    <string name="snooze_length">Duración</string>
+    <string name="snooze_limit">Límite de aplazamientos</string>
+    <string name="snooze_limit_hint">Al superar este límite solo podrás apagar la alarma.</string>
+    <string name="snooze_unlimited">Ilimitado</string>
+    <string name="snooze_decreasing">Más corto cada vez</string>
+    <string name="snooze_decreasing_hint">Cada aplazamiento dura menos que el anterior.</string>
+    <string name="snooze_decrease_step">Reducir en</string>
+    <string name="sound_title">Sonido de alarma</string>
+    <string name="extras_respect_exceptions">Omitir festivos</string>
+    <string name="extras_respect_exceptions_hint">No suena en días festivos ni fechas excluidas.</string>
+    <string name="extras_ignore_vacation">Sonar en vacaciones</string>
+    <string name="extras_ignore_vacation_hint">Mantiene esta alarma aunque el modo vacaciones esté activo.</string>
+    <string name="extras_upcoming">Aviso previo</string>
+    <string name="extras_upcoming_hint">Muestra una notificación antes de sonar con acceso para omitir.</string>
+    <string name="extras_delete_after">Eliminar tras sonar</string>
+    <string name="extras_delete_after_hint">Borra esta alarma única después de apagarla.</string>
+
+    <string name="cd_alarm_summary">Alarma a las %1$s, %2$s</string>
+    <string name="cd_alarm_switch">Alarma a las %1$s</string>
+    <string name="cd_decrease">Disminuir %1$s</string>
+    <string name="cd_increase">Aumentar %1$s</string>
+    <string name="cd_rhythm_record">Toca para grabar el ritmo</string>
+    <string name="stopwatch_fastest">Más rápido</string>
+    <string name="stopwatch_slowest">Más lento</string>
+    <string name="timer_unit_h">h</string>
+    <string name="timer_unit_m">m</string>
+    <string name="timer_unit_s">s</string>
+    <string name="timer_delete_title">¿Eliminar este temporizador?</string>
+    <string name="timer_delete_body">Todavía le quedan %1$s.</string>
+    <plurals name="spoken_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+
+    <string name="edit_alarm_gone">Esta alarma se eliminó mientras la editabas.</string>
+    <string name="picker_hour">Hora</string>
+    <string name="picker_minute">Minuto</string>
+    <string name="picker_am_pm">AM o PM</string>
+    <string name="picker_type_time">Escribir hora</string>
+
+    <string name="sound_mode">Elegir modo</string>
+    <string name="sound_mode_single">Un sonido</string>
+    <string name="sound_mode_random_bundled">Sorpréndeme (cambia cada mañana)</string>
+    <string name="sound_mode_random_custom">Aleatorio de mi música</string>
+    <string name="tone_group_gentle">Suave</string>
+    <string name="tone_group_standard">Estándar</string>
+    <string name="tone_group_loud">Fuerte</string>
+    <string name="sound_more">Más sonidos</string>
+    <string name="sound_system_sounds">Sonidos del sistema…</string>
+    <string name="sound_system_picker_title">Sonido de alarma</string>
+    <string name="sound_my_audio">Un archivo de mi dispositivo…</string>
+    <string name="sound_current">Seleccionado: %1$s</string>
+    <plurals name="sound_random_bundled_summary">
+        <item quantity="one">Sorpréndeme, %1$d tono</item>
+        <item quantity="other">Sorpréndeme, %1$d tonos</item>
+    </plurals>
+    <plurals name="sound_random_custom_summary">
+        <item quantity="one">Aleatorio de %1$d canción</item>
+        <item quantity="other">Aleatorio de %1$d canciones</item>
+    </plurals>
+    <string name="sound_random_custom_empty">Sin canciones aún; sonará un tono integrado</string>
+    <string name="sound_custom_fallback">Tu sonido</string>
+    <string name="sound_random_bundled_hint">Un tono distinto cada mañana. Desmarca los que no quieras en la rotación.</string>
+    <string name="sound_random_custom_hint">Reproduce tu propia música al azar en este dispositivo. Si falta un archivo, usa un tono integrado.</string>
+    <string name="sound_add_songs">Añadir canciones…</string>
+
+    <string name="voice_subtitle">Habla con la voz del teléfono mientras suena la alarma.</string>
+    <string name="voice_announce_time">Decir la hora</string>
+    <string name="voice_announce_label">Decir la etiqueta</string>
+    <string name="voice_repeat">Repetir cada</string>
+
+    <string name="volume_start">Volumen inicial</string>
+    <string name="volume_extra_loud">Extra fuerte</string>
+    <string name="volume_extra_loud_hint">Empuje extra sobre el volumen. No se aplica en auriculares con protección auditiva activa.</string>
+    <string name="volume_use_max_hint">Usar siempre el volumen máximo que permite el teléfono.</string>
+    <string name="volume_safety_note">Con auriculares conectados, el volumen se limita para proteger tu oído (puedes cambiarlo en Ajustes).</string>
+
+    <string name="vibration_no_amplitude">Este motor solo admite intensidad máxima.</string>
+    <string name="vibration_custom">Tu ritmo</string>
+    <string name="vibration_custom_empty">Toca para grabar un ritmo</string>
+    <plurals name="vibration_custom_set">
+        <item quantity="one">%1$d toque · toca para volver a grabar</item>
+        <item quantity="other">%1$d toques · toca para volver a grabar</item>
+    </plurals>
+    <string name="rhythm_title">Grabar un ritmo</string>
+    <string name="rhythm_hint">Toca el panel con el ritmo que quieras. Pausas y duraciones se copian tal cual.</string>
+    <plurals name="rhythm_taps">
+        <item quantity="one">%1$d toque grabado</item>
+        <item quantity="other">%1$d toques grabados</item>
+    </plurals>
+
+    <string name="ao_hold_hint">Evita apagarla por accidente: debes mantener pulsado el botón.</string>
+    <string name="ao_emergency_note">Toda restricción es reversible. Siempre hay botón de Emergencia para llamadas y una misión incompatible se sustituye por una alternativa.</string>
+    <string name="ao_emergency_note_off">Alarma estricta. Si el teléfono no puede hacer una misión, la reemplaza una alternativa más larga y nunca se salta.</string>
+    <string name="sunrise_hint">La pantalla se ilumina suavemente como un amanecer antes de sonar.</string>
+    <string name="sunrise_lead">Empezar brillo</string>
+    <string name="clock_same_time">Misma hora</string>
+    <string name="clock_offset_h">%1$s%2$d h</string>
+    <string name="clock_offset_hm">%1$s%2$d h %3$d min</string>
+    <string name="safe_ring_note">La pantalla de alarma tuvo un problema y se muestra esta vista simple. Resuelve las sumas para detenerla.</string>
+    <string name="ring_emergency_body">La alarma queda en silencio 3 minutos para que puedas llamar o usar el teléfono. No detiene la alarma.</string>
+    <string name="ring_emergency_body_loud">La alarma queda apartada 3 minutos. Ya la pausaste dos veces, así que el sonido seguirá salvo durante una llamada.</string>
+    <string name="edit_missions_move_up_named">Subir %1$s</string>
+    <string name="edit_missions_move_down_named">Bajar %1$s</string>
+    <string name="lock_message_window">Protección de edición: la alarma suena en %1$s y no puede cambiarse hasta entonces.</string>
+    <string name="lock_message_ringing">Esta alarma está sonando o pospuesta y no puede cambiarse hasta terminar.</string>
+    <string name="lock_duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="lock_duration_hours">%1$d h</string>
+    <string name="lock_banner_unlock_mission">Hacer la misión</string>
+    <string name="lock_override_mission_title">Completa la misión de esta alarma para desbloquearla</string>
 </resources>

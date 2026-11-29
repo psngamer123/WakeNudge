@@ -95,4 +95,5 @@ abstract class RepositoryModule {
     @Binds abstract fun wakeChecks(impl: com.riyadm.wakenudge.data.repo.WakeCheckRepositoryImpl): com.riyadm.wakenudge.domain.repository.WakeCheckRepository
     @Binds abstract fun settings(impl: com.riyadm.wakenudge.data.prefs.SettingsRepositoryImpl): com.riyadm.wakenudge.domain.repository.SettingsRepository
     @Binds abstract fun diagnostics(impl: com.riyadm.wakenudge.data.repo.DiagnosticsLogImpl): com.riyadm.wakenudge.domain.repository.DiagnosticsLog
+    @Binds abstract fun escapeAudit(impl: com.riyadm.wakenudge.data.repo.EscapeAuditRepository): com.riyadm.wakenudge.data.repo.EscapeAuditStore
 }

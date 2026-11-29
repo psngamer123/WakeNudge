@@ -277,4 +277,47 @@
     <string name="mission_anticheat_mechanical">Обнаружено монотонное движение — двигайтесь естественно в разном темпе.</string>
     <string name="mission_anticheat_dark_lens">Камера закрыта или слишком темно — откройте объектив или включите свет.</string>
     <string name="mission_anticheat_squat_depth">Нужен полный присед: держите телефон у груди и приседайте плавно.</string>
+
+    <string name="mission_title_breathe">Дыхательная зарядка</string>
+    <string name="mission_desc_breathe">Взбодрите тело циклами вдоха, задержки и глубокого выдоха.</string>
+    <string name="mission_breathe_tap_start">Нажмите для старта</string>
+    <string name="mission_breathe_inhale">Медленный вдох…</string>
+    <string name="mission_breathe_hold">Задержка дыхания…</string>
+    <string name="mission_breathe_exhale">Глубокий выдох…</string>
+    <string name="mission_breathe_ready_hint">Нажмите на светящуюся сферу, чтобы начать цикл.</string>
+    <string name="mission_breathe_countdown">Осталось %1$d сек.</string>
+    <string name="mission_breathe_progress">Цикл %1$d из %2$d</string>
+
+    <string name="mission_title_reaction">Тест реакции</string>
+    <string name="mission_desc_reaction">Дождитесь зелёного сигнала и нажмите как можно быстрее.</string>
+    <string name="mission_reaction_wait">Ждите…</string>
+    <string name="mission_reaction_go">ЖМИТЕ!</string>
+    <string name="mission_reaction_too_early">Слишком рано!</string>
+    <string name="mission_reaction_too_slow">Медленно (%1$d мс)</string>
+    <string name="mission_reaction_wait_hint">Не нажимайте до зелёного (лимит: %1$d мс).</string>
+    <string name="mission_reaction_go_hint">Нажмите на зелёный круг прямо сейчас!</string>
+    <string name="mission_reaction_retry_hint">Повтор попытки — будьте внимательны…</string>
+    <string name="mission_reaction_progress">%1$d из %2$d быстрых нажатий</string>
+    <string name="mission_reaction_last_ms">Последнее: %1$d мс</string>
+    <string name="mission_reaction_best_ms">Лучшее: %1$d мс</string>
+
+    <string name="mission_title_stroop">Тест Струпа</string>
+    <string name="mission_desc_stroop">Не поддавайтесь ловушке: выбирайте цвет шрифта или значение слова.</string>
+    <string name="mission_stroop_ask_ink">Нажмите ЦВЕТ текста</string>
+    <string name="mission_stroop_ask_word">Нажмите СЛОВО</string>
+    <string name="mission_stroop_hint_ink">Не читайте смысл — выберите цвет, которым слово написано.</string>
+    <string name="mission_stroop_hint_word">Не смотрите на цвет — выберите само написанное слово.</string>
+    <string name="mission_stroop_progress">Решено %1$d из %2$d</string>
+    <string name="mission_stroop_red">Красный</string>
+    <string name="mission_stroop_blue">Синий</string>
+    <string name="mission_stroop_green">Зелёный</string>
+    <string name="mission_stroop_yellow">Жёлтый</string>
+    <string name="mission_stroop_purple">Фиолетовый</string>
+    <string name="mission_stroop_orange">Оранжевый</string>
+
+    <string name="mission_title_sort">По возрастанию</string>
+    <string name="mission_desc_sort">Нажимайте перемешанные числа строго от меньшего к большему.</string>
+    <string name="mission_sort_prompt">От меньшего к большему</string>
+    <string name="mission_sort_hint">Осталось %1$d в раунде — ошибка сбрасывает прогресс.</string>
+    <string name="mission_sort_progress">Раунд %1$d из %2$d</string>
 </resources>

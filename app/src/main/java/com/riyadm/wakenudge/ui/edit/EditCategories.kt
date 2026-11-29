@@ -108,6 +108,8 @@ class CategoryOptions(
     /** The way-out removal and the link to the Protection setup. */
     val protection: ProtectionLink? = null,
     val groups: List<com.riyadm.wakenudge.domain.model.AlarmGroup> = emptyList(),
+    val wakeCheckFailOnExit: Boolean = true,
+    val onWakeCheckFailOnExitChange: ((Boolean) -> Unit)? = null,
 )
 
 /** [rehearsed]: this alarm, with the missions it has now, had a finished rehearsal, which removing its way out needs. */
@@ -156,7 +158,13 @@ fun LazyListScope.alarmCategories(
                     AlarmCategory.STOPPING -> StoppingSection(alarm, enabled, onChange, options.protection)
                     AlarmCategory.LEAVING -> LeavingSection(alarm, enabled, onChange, options.protection)
                     AlarmCategory.LIGHT -> LightSection(alarm, enabled, onChange)
-                    AlarmCategory.STILL_UP -> StillUpSection(alarm, enabled, onChange)
+                    AlarmCategory.STILL_UP -> StillUpSection(
+                        alarm = alarm,
+                        enabled = enabled,
+                        onChange = onChange,
+                        failOnExit = options.wakeCheckFailOnExit,
+                        onFailOnExitChange = options.onWakeCheckFailOnExitChange,
+                    )
                     AlarmCategory.RULES -> ExtrasSection(alarm, enabled, onChange, options.groups)
                 }
             }
@@ -310,6 +318,7 @@ fun categorySummary(category: AlarmCategory, alarm: Alarm): String {
             if (!w.enabled) stringResource(R.string.state_off)
             else listOfNotNull(
                 stringResource(R.string.cat_check_after, minutesLabel(w.delayMinutes)),
+                stringResource(R.string.unit_seconds, w.responseSeconds),
                 if (w.requireProof) stringResource(R.string.cat_with_proof) else null,
             ).joinToString(separator)
         }

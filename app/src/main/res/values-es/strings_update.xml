@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_open_source">Código abierto · %1$s</string>
+    <string name="onboarding_open_source_cd">Código abierto. Disponible en %1$s</string>
+    <string name="onboarding_website_cd">Sitio web. %1$s</string>
+    <string name="link_opens_browser">Se abre en el navegador</string>
+    <string name="link_no_browser">No se encontró aplicación para abrir este enlace.</string>
+    <string name="about_project">Código abierto</string>
+    <string name="about_website">Sitio web</string>
+    <string name="about_source_code">Código fuente en GitHub</string>
+    <string name="about_report_problem">Informar de un problema</string>
+    <string name="about_privacy_policy">Política de privacidad</string>
+
+    <string name="update_dialog_title">Actualización disponible</string>
+    <string name="update_dialog_body">WakeNudge %1$s está disponible. Tienes %2$s.</string>
+    <string name="update_notes_title">Novedades</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_skip">Omitir esta versión</string>
+
+    <string name="update_section">Actualizaciones</string>
+    <string name="update_switch">Buscar actualizaciones</string>
+    <string name="update_switch_body">Como máximo una vez por hora al abrir WakeNudge. Si lo apagas, no se conecta por su cuenta.</string>
+    <string name="update_check_now">Comprobar ahora</string>
+    <string name="update_idle">Comprobar si hay una versión nueva</string>
+    <string name="update_checking">Comprobando…</string>
+    <string name="update_up_to_date">Estás al día</string>
+    <string name="update_available_row">Versión %1$s disponible</string>
+    <string name="update_failed">No se pudo comprobar ahora</string>
+    <string name="update_last_checked">Última comprobación %1$s</string>
+    <string name="update_never_checked">Aún no comprobado</string>
+    <string name="update_disclosure_title">Qué consulta</string>
+    <string name="update_disclosure">WakeNudge consulta GitHub (api.github.com) para ver la última versión al abrir la app o al pulsar Comprobar ahora. No se envían datos personales ni de tus alarmas.</string>
+</resources>

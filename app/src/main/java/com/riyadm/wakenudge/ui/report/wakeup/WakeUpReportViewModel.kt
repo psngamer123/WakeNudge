@@ -3,9 +3,11 @@ package com.riyadm.wakenudge.ui.report.wakeup
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riyadm.wakenudge.core.TimeSource
+import com.riyadm.wakenudge.data.repo.EscapeAuditStore
 import com.riyadm.wakenudge.domain.model.Alarm
 import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.model.AlarmEvent
+import com.riyadm.wakenudge.domain.model.EscapeEvent
 import com.riyadm.wakenudge.domain.model.WakeCheck
 import com.riyadm.wakenudge.domain.repository.AlarmRepository
 import com.riyadm.wakenudge.domain.repository.HistoryRepository
@@ -50,6 +52,7 @@ data class WakeUpReportUiState(
     val howWeek: HowItWent = HowItWent(),
     val dailyReport: WakeDayReport? = null,
     val selectedDay: LocalDate? = null,
+    val escapeEvents: List<EscapeEvent> = emptyList(),
 )
 
 @HiltViewModel
@@ -60,6 +63,7 @@ class WakeUpReportViewModel @Inject constructor(
     settings: SettingsRepository,
     private val checkController: WakeCheckController,
     private val time: TimeSource,
+    private val escapeAudit: EscapeAuditStore,
 ) : ViewModel() {
 
     private val weekOffset = MutableStateFlow(0)
@@ -72,6 +76,7 @@ class WakeUpReportViewModel @Inject constructor(
         settings.settings,
         weekOffset,
         selectedDay,
+        escapeAudit.events,
     ) { args ->
         @Suppress("UNCHECKED_CAST")
         build(
@@ -81,6 +86,7 @@ class WakeUpReportViewModel @Inject constructor(
             args[3] as AppSettings,
             args[4] as Int,
             args[5] as LocalDate?,
+            args[6] as List<EscapeEvent>,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WakeUpReportUiState())
 
@@ -91,6 +97,7 @@ class WakeUpReportViewModel @Inject constructor(
         settings: AppSettings,
         offset: Int,
         selected: LocalDate?,
+        escapeEvents: List<EscapeEvent>,
     ): WakeUpReportUiState {
         val now = time.now()
         val zone = now.zone
@@ -122,6 +129,7 @@ class WakeUpReportViewModel @Inject constructor(
             howWeek = HowItWent.of(lastWeek),
             dailyReport = daily,
             selectedDay = selected,
+            escapeEvents = escapeEvents,
         )
     }
 
@@ -142,7 +150,11 @@ class WakeUpReportViewModel @Inject constructor(
     }
 
     fun cancelCheck(alarmId: Long) = viewModelScope.launch { checkController.cancelByUser(alarmId) }
-    fun clearHistory() = viewModelScope.launch { history.clear() }
+    fun clearHistory() = viewModelScope.launch {
+        history.clear()
+        escapeAudit.clear()
+    }
+    fun clearEscapeAudit() = viewModelScope.launch { escapeAudit.clear() }
 
     private companion object {
         const val HISTORY_WINDOW_MS = 120L * 24 * 3_600_000

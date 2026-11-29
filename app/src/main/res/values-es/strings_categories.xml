@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cat_volume">Volumen y vibración</string>
+    <string name="cat_snooze">Posponer</string>
+    <string name="cat_rules">Reglas de horario</string>
+
+    <string name="cat_expand">Mostrar opciones</string>
+    <string name="cat_collapse">Ocultar opciones</string>
+    <string name="cat_state_expanded">Expandido</string>
+    <string name="cat_state_collapsed">Contraído</string>
+
+    <string name="cat_separator" translatable="false">" · "</string>
+    <string name="cat_announces">Anuncio por voz</string>
+    <string name="cat_sunrise">Amanecer</string>
+    <string name="cat_fade_in">Subida en %1$s</string>
+    <string name="cat_system_volume">Volumen del teléfono</string>
+    <string name="cat_extra_loud">Extra fuerte %1$d%%</string>
+    <string name="cat_vibration_off">Sin vibración</string>
+    <plurals name="cat_snooze_limit">
+        <item quantity="one">hasta %d vez</item>
+        <item quantity="other">hasta %d veces</item>
+    </plurals>
+    <string name="cat_hold">Mantener %1$s para apagar</string>
+    <string name="cat_backup_in">Respaldo tras %1$s</string>
+    <string name="cat_edit_lock">Bloqueo %1$s antes</string>
+    <string name="cat_skips_holidays">Omite festivos</string>
+    <string name="cat_ignores_vacation">Ignora vacaciones</string>
+    <string name="cat_notice">Aviso %1$s antes</string>
+    <string name="cat_deletes">Se elimina tras sonar</string>
+    <string name="cat_defaults">Por defecto</string>
+
+    <string name="cat_snooze_switch">Permitir posponer</string>
+    <string name="cat_no_emergency_stop">Salida lenta</string>
+    <string name="cat_no_way_out">Sin salida fácil</string>
+    <string name="cat_floor">Mínimo %1$d%%</string>
+    <string name="cat_keeps_ringing">Sigue sonando</string>
+    <string name="cat_stops_after">Se detiene tras %1$s</string>
+    <string name="cat_comes_back">Vuelve si sales</string>
+    <string name="cat_reminds">Avisa si sales</string>
+    <plurals name="cat_restarts">
+        <item quantity="one">Vuelve tras %d reinicio</item>
+        <item quantity="other">Vuelve hasta %d reinicios</item>
+    </plurals>
+    <string name="cat_bright">Brillo al máximo</string>
+    <string name="cat_torch">Linterna parpadea</string>
+    <string name="cat_check_after">Tras %1$s</string>
+    <string name="cat_with_proof">con prueba</string>
+</resources>

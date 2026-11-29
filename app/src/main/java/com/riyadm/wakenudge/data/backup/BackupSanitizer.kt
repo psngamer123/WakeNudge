@@ -83,6 +83,7 @@ object BackupSanitizer {
         MissionType.MATH to 20, MissionType.MEMORY to 20, MissionType.TYPING to 10, MissionType.QR_BARCODE to 5,
         MissionType.NFC to 5, MissionType.SHAKE to 500, MissionType.STEPS to 1_000, MissionType.SQUATS to 200,
         MissionType.PUZZLE to 10, MissionType.PHOTO to 5, MissionType.FOCUS_TAP to 10, MissionType.RHYTHM to 10,
+        MissionType.BREATHE to 10, MissionType.REACTION to 15, MissionType.STROOP_COLOR to 20, MissionType.SEQUENCE_SORT to 12,
     )
 
     fun sanitize(file: BackupFile): Sanitized {

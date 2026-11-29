@@ -10,7 +10,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,9 +27,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Send
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,17 +46,26 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -60,9 +74,14 @@ import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.domain.model.SmartBulbSettings
 import com.riyadm.wakenudge.engine.bulb.BulbDispatchResult
 import com.riyadm.wakenudge.engine.bulb.BulbPhase
+import com.riyadm.wakenudge.engine.bulb.SmartBulbController
 import com.riyadm.wakenudge.ui.components.rememberReduceMotion
 import com.riyadm.wakenudge.ui.theme.WakeMotion
+import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 private val PHASE_PRESET_HEXES = listOf(
     "#FF9E44", // Warm Amber
@@ -71,6 +90,31 @@ private val PHASE_PRESET_HEXES = listOf(
     "#34D399", // Fresh Emerald
     "#38BDF8", // Daylight Sky
     "#F472B6", // Coral Rose
+    "#FACC15", // Solar Gold
+    "#FFFFFF", // Pure Daylight
+)
+
+private data class BulbScenePreset(
+    val id: String,
+    val labelRes: Int,
+    val brightness: Int,
+    val sunriseHex: String,
+    val ringHex: String,
+    val drowsyHex: String,
+    val awakeHex: String,
+)
+
+private val BULB_SCENES = listOf(
+    BulbScenePreset("sunrise", R.string.bulb_scene_sunrise, 85, "#FF9E44", "#FF3B30", "#A855F7", "#34D399"),
+    BulbScenePreset("daylight", R.string.bulb_scene_daylight, 100, "#FACC15", "#38BDF8", "#A855F7", "#FFFFFF"),
+    BulbScenePreset("alert", R.string.bulb_scene_alert, 100, "#FF9E44", "#FF3B30", "#FF3B30", "#38BDF8"),
+    BulbScenePreset("relax", R.string.bulb_scene_relax, 60, "#F472B6", "#FF9E44", "#A855F7", "#34D399"),
+)
+
+private val HUB_TEMPLATES = listOf(
+    "Home Assistant" to "https://home.example/api/webhook/wakenudge_bulb",
+    "IFTTT" to "https://maker.ifttt.com/trigger/wakenudge_bulb/with/key/YOUR_KEY",
+    "Cosy Life Relay" to "https://relay.example/cosylife/v1/bulb",
 )
 
 @Composable
@@ -81,6 +125,27 @@ fun SmartBulbScreen(
 ) {
     val cfg by viewModel.bulbSettings.collectAsStateWithLifecycle()
     val live by viewModel.liveState.collectAsStateWithLifecycle()
+    var autoDemo by remember { mutableStateOf(false) }
+    var copiedPayload by remember { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+
+    LaunchedEffect(autoDemo) {
+        if (!autoDemo) return@LaunchedEffect
+        val cycle = listOf(BulbPhase.SUNRISE, BulbPhase.RINGING, BulbPhase.DROWSY_ALERT, BulbPhase.WAKE_COMPLETE)
+        var idx = 0
+        while (autoDemo) {
+            viewModel.previewPhase(cycle[idx % cycle.size])
+            idx++
+            delay(1_700)
+        }
+    }
+
+    LaunchedEffect(copiedPayload) {
+        if (copiedPayload) {
+            delay(2_000)
+            copiedPayload = false
+        }
+    }
 
     Scaffold(
         modifier = modifier,
@@ -110,8 +175,46 @@ fun SmartBulbScreen(
                     phase = live.phase,
                     colorHex = live.colorHex,
                     brightness = live.brightnessPercent,
-                    onSelectPhase = viewModel::previewPhase,
+                    autoDemo = autoDemo,
+                    onToggleAutoDemo = { autoDemo = !autoDemo },
+                    onSelectPhase = {
+                        autoDemo = false
+                        viewModel.previewPhase(it)
+                    },
                 )
+            }
+            item(key = "scenes") {
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    modifier = Modifier.fillMaxWidth().testTag("bulb_scenes_card"),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                            Text(stringResource(R.string.bulb_scenes_title), style = MaterialTheme.typography.titleMedium)
+                        }
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(BULB_SCENES, key = { it.id }) { scene ->
+                                AssistChip(
+                                    onClick = {
+                                        viewModel.update {
+                                            it.copy(
+                                                brightnessPercent = scene.brightness,
+                                                sunriseHex = scene.sunriseHex,
+                                                ringHex = scene.ringHex,
+                                                drowsyHex = scene.drowsyHex,
+                                                awakeHex = scene.awakeHex,
+                                            )
+                                        }
+                                    },
+                                    label = { Text(stringResource(scene.labelRes)) },
+                                    modifier = Modifier.testTag("bulb_scene_${scene.id}"),
+                                )
+                            }
+                        }
+                    }
+                }
             }
             item(key = "enable") {
                 Surface(
@@ -146,6 +249,19 @@ fun SmartBulbScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(
+                            text = stringResource(R.string.bulb_hub_templates),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(HUB_TEMPLATES, key = { it.first }) { (name, templateUrl) ->
+                                AssistChip(
+                                    onClick = { viewModel.update { it.copy(webhookUrl = templateUrl) } },
+                                    label = { Text(name) },
+                                )
+                            }
+                        }
                         OutlinedTextField(
                             value = cfg.webhookUrl,
                             onValueChange = { url -> viewModel.update { it.copy(webhookUrl = url) } },
@@ -209,6 +325,58 @@ fun SmartBulbScreen(
             item(key = "colors") {
                 PhaseColorsCard(cfg = cfg, onUpdate = viewModel::update)
             }
+            item(key = "payload") {
+                var showJson by remember { mutableStateOf(false) }
+                val samplePayload = remember(live.phase, live.colorHex, live.brightnessPercent) {
+                    SmartBulbController.buildPayloadJson(
+                        phase = live.phase,
+                        colorHex = live.colorHex,
+                        brightness = live.brightnessPercent,
+                        alarmLabel = "Morning Alarm",
+                        timestamp = 1_700_000_000_000L,
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.fillMaxWidth().testTag("bulb_payload_card"),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(stringResource(R.string.bulb_payload_title), style = MaterialTheme.typography.titleSmall)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(onClick = { showJson = !showJson }) {
+                                    Text(stringResource(if (showJson) R.string.cat_collapse else R.string.cat_expand))
+                                }
+                                if (showJson) {
+                                    TextButton(
+                                        onClick = {
+                                            clipboard.setText(AnnotatedString(samplePayload))
+                                            copiedPayload = true
+                                        },
+                                        modifier = Modifier.testTag("bulb_copy_payload"),
+                                    ) {
+                                        Icon(Icons.Outlined.ContentCopy, null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.size(4.dp))
+                                        Text(stringResource(if (copiedPayload) R.string.bulb_payload_copied else R.string.bulb_payload_copy))
+                                    }
+                                }
+                            }
+                        }
+                        if (showJson) {
+                            Text(
+                                text = samplePayload,
+                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
             item(key = "guide") {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
@@ -238,6 +406,8 @@ private fun BulbSimulatorCard(
     phase: BulbPhase,
     colorHex: String,
     brightness: Int,
+    autoDemo: Boolean,
+    onToggleAutoDemo: () -> Unit,
     onSelectPhase: (BulbPhase) -> Unit,
 ) {
     val reduceMotion = rememberReduceMotion()
@@ -266,8 +436,22 @@ private fun BulbSimulatorCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(stringResource(R.string.bulb_simulator_title), style = MaterialTheme.typography.titleMedium)
-            Box(Modifier.size(160.dp), contentAlignment = Alignment.Center) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.bulb_simulator_title), style = MaterialTheme.typography.titleMedium)
+                FilledTonalButton(
+                    onClick = onToggleAutoDemo,
+                    modifier = Modifier.testTag("bulb_auto_demo_btn"),
+                ) {
+                    Icon(if (autoDemo) Icons.Outlined.Stop else Icons.Outlined.PlayArrow, null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(4.dp))
+                    Text(stringResource(if (autoDemo) R.string.bulb_demo_stop else R.string.bulb_demo_start))
+                }
+            }
+            Box(Modifier.size(172.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val radius = (size.minDimension / 2f) * glowFactor.coerceAtMost(1.05f)
@@ -285,10 +469,31 @@ private fun BulbSimulatorCard(
                             center = center,
                             radius = radius,
                         )
+                        val rayCount = 12
+                        val innerR = size.minDimension * 0.30f
+                        val outerR = size.minDimension * (0.37f + 0.06f * level)
+                        for (i in 0 until rayCount) {
+                            val angle = (i * 2.0 * PI / rayCount)
+                            val start = Offset(
+                                center.x + (cos(angle) * innerR).toFloat(),
+                                center.y + (sin(angle) * innerR).toFloat(),
+                            )
+                            val end = Offset(
+                                center.x + (cos(angle) * outerR).toFloat(),
+                                center.y + (sin(angle) * outerR).toFloat(),
+                            )
+                            drawLine(
+                                color = animatedColor.copy(alpha = 0.55f * level),
+                                start = start,
+                                end = end,
+                                strokeWidth = 3.dp.toPx(),
+                                cap = StrokeCap.Round,
+                            )
+                        }
                     }
                     drawCircle(
                         color = if (phase == BulbPhase.OFF) Color(0xFF374151) else animatedColor,
-                        radius = size.minDimension * 0.25f,
+                        radius = size.minDimension * 0.24f,
                         center = center,
                     )
                 }
@@ -360,20 +565,16 @@ private fun ColorSwatchRow(
     selectedHex: String,
     onPick: (String) -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PHASE_PRESET_HEXES.forEach { hex ->
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyMedium)
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(PHASE_PRESET_HEXES, key = { it }) { hex ->
                 val selected = selectedHex.equals(hex, ignoreCase = true)
                 Surface(
                     onClick = { onPick(hex) },
                     shape = CircleShape,
                     color = parseHexColor(hex),
-                    border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else null,
+                    border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.size(32.dp).clip(CircleShape),
                 ) {}
             }

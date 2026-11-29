@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_problems">Problemas de alarma</string>
+    <string name="channel_problems_desc">Te avisa cuando WakeNudge no pudo programar una alarma para que no te quedes dormido.</string>
+
+    <string name="channel_ring_fallback">Respaldo de sonido</string>
+    <string name="channel_ring_fallback_desc">Hace sonar la alarma por sí sola en el raro caso de que WakeNudge no pueda iniciar su servicio.</string>
+
+    <string name="notif_scheduling_problem_title">Una alarma podría no sonar</string>
+    <string name="notif_alarms_late_title">Las alarmas podrían retrasarse</string>
+    <string name="notif_alarms_late_text">El permiso \"Alarmas y recordatorios\" está desactivado para WakeNudge, así que Android puede retrasarla hasta una hora. Abre Salud de alarmas para activarlo.</string>
+    <plurals name="notif_scheduling_problem_text">
+        <item quantity="one">Android rechazó programar %d alarma. Abre WakeNudge y revisa Salud de alarmas.</item>
+        <item quantity="other">Android rechazó programar %d alarmas. Abre WakeNudge y revisa Salud de alarmas.</item>
+    </plurals>
+
+    <string name="health_title_scheduling_problem">Programación de alarmas</string>
+    <string name="health_detail_scheduling_problem">El %1$s: %2$s Las alarmas programadas así pueden sonar algo tarde o no mostrarse en la barra de estado. Reiniciar el teléfono suele solucionarlo.</string>
+    <string name="health_title_audio_problem">Sonido de alarma</string>
+    <string name="health_detail_audio_problem">El %1$s no se pudo reproducir el tono elegido y se usó un respaldo: %2$s. Elige otro sonido o verifica que el archivo siga existiendo.</string>
+    <string name="health_title_ring_crash">Estabilidad de alarma</string>
+    <string name="health_detail_ring_crash">La alarma se detuvo de forma inesperada mientras sonaba el %1$s. WakeNudge la reactivó de inmediato, pero envía un informe de soporte desde esta pantalla.</string>
+    <string name="health_title_battery_saver">Ahorro de batería</string>
+    <string name="health_detail_battery_saver">El ahorro de batería está activo. Las alarmas siguen sonando, pero los temporizadores y recordatorios pueden retrasarse. En ahorro extremo, añade WakeNudge como app esencial.</string>
+
+    <string name="notif_tonight_title">%1$s: tu alarma podría fallar</string>
+    <string name="notif_tonight_with_more">%1$s %2$s</string>
+    <plurals name="notif_tonight_more">
+        <item quantity="one">%d problema más en Salud de alarmas.</item>
+        <item quantity="other">%d problemas más en Salud de alarmas.</item>
+    </plurals>
+    <string name="notif_tonight_fix">Corregir</string>
+    <string name="notif_tonight_open_alarm">Abrir alarmas</string>
+    <string name="notif_tonight_dnd">El modo No molestar la silenciaría.</string>
+    <string name="notif_tonight_exact">\"Alarmas y recordatorios\" está desactivado, así que puede sonar tarde.</string>
+    <string name="notif_tonight_permission">La misión %1$s necesita acceso a la cámara y está desactivado.</string>
+    <string name="notif_tonight_nfc">La misión %1$s necesita NFC y está desactivado.</string>
+    <string name="notif_tonight_not_set_up">La misión %1$s aún no está configurada.</string>
+    <string name="notif_tonight_no_hardware">La misión %1$s no puede ejecutarse en este teléfono.</string>
+    <string name="notif_tonight_notifications">Las notificaciones están desactivadas, así que la pantalla de alarma puede no aparecer.</string>
+    <string name="notif_tonight_full_screen">La pantalla de alarma no tiene permiso para abrirse por sí sola.</string>
+    <string name="notif_tonight_background">Android está restringiendo esta aplicación en segundo plano.</string>
+    <string name="notif_tonight_low_battery">La batería está baja y no está cargando.</string>
+
+    <string name="ledger_section">Alarmas recientes con incidencias</string>
+    <string name="notif_ledger_missed_title">%1$s: tu alarma no sonó</string>
+    <string name="notif_ledger_late_title">%1$s: tu alarma sonó tarde</string>
+    <string name="ledger_force_stopped">La aplicación fue forzada a detenerse, por lo que Android canceló la alarma hasta volver a abrirla.</string>
+    <string name="ledger_force_stopped_late">La aplicación fue forzada a detenerse y Android canceló la alarma. Sonó al abrir de nuevo la app.</string>
+    <string name="ledger_phone_off">El teléfono estaba apagado o reiniciándose cuando debía sonar la alarma.</string>
+    <string name="ledger_phone_off_late">El teléfono estaba apagado o reiniciándose cuando debía sonar. Sonó al encenderse.</string>
+    <string name="ledger_killed">Android cerró la aplicación poco antes de la hora de la alarma.</string>
+    <plurals name="ledger_late">
+        <item quantity="one">Android la entregó %d minuto tarde.</item>
+        <item quantity="other">Android la entregó %d minutos tarde.</item>
+    </plurals>
+    <string name="ledger_unexplained">No sonó y el sistema no registró el motivo.</string>
+    <plurals name="ledger_restarted">
+        <item quantity="one">El teléfono se reinició %d vez durante esta alarma.</item>
+        <item quantity="other">El teléfono se reinició %d veces durante esta alarma.</item>
+    </plurals>
+    <string name="ledger_stopped">La aplicación se detuvo mientras sonaba.</string>
+    <string name="ledger_killed_during">Android cerró la aplicación mientras sonaba.</string>
+    <string name="ledger_sound">El tono elegido no pudo reproducirse, así que se usó un sonido de respaldo: %1$s</string>
+</resources>

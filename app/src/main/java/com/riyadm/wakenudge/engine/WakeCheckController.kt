@@ -1,7 +1,11 @@
 package com.riyadm.wakenudge.engine
 
 import com.riyadm.wakenudge.core.TimeSource
+import com.riyadm.wakenudge.data.repo.EscapeAuditStore
 import com.riyadm.wakenudge.domain.model.Alarm
+import com.riyadm.wakenudge.domain.model.EscapeEvent
+import com.riyadm.wakenudge.domain.model.EscapeOutcome
+import com.riyadm.wakenudge.domain.model.EscapeReason
 import com.riyadm.wakenudge.domain.model.WakeCheck
 import com.riyadm.wakenudge.domain.model.WakeCheckStatus
 import com.riyadm.wakenudge.domain.repository.AlarmRepository
@@ -42,6 +46,7 @@ class WakeCheckController @Inject constructor(
     private val runtime: RuntimeState,
     private val steps: StepTotal,
     @AppScope private val scope: CoroutineScope,
+    private val escapeAudit: EscapeAuditStore = EscapeAuditStore.noop(),
 ) {
     /** Where the extra delay of a check that needs proof comes from; tests pin it. */
     internal var random: Random = Random.Default
@@ -155,18 +160,81 @@ class WakeCheckController @Inject constructor(
         if (check.deadlineAt <= 0) return@withLock null
         notifier.cancelWakeCheck(alarmId)
         val alarm = alarms.getAlarm(alarmId)
-        if (alarm == null || check.reRings >= alarm.wakeCheck.maxReRings) {
+        val event = history.get(check.eventId)
+        val now = time.nowMillis()
+        val canReRing = alarm != null && check.reRings < alarm.wakeCheck.maxReRings
+        runCatching {
+            escapeAudit.record(
+                EscapeEvent(
+                    id = "wc-timeout-$alarmId-$now",
+                    timestampMillis = now,
+                    alarmId = alarmId,
+                    alarmLabel = alarm?.label ?: event?.label.orEmpty(),
+                    scheduledAtMillis = event?.scheduledAt ?: now,
+                    reason = EscapeReason.WAKE_CHECK_TIMED_OUT,
+                    outcome = if (canReRing) EscapeOutcome.RE_RANG else EscapeOutcome.FAILED_ALARM,
+                    details = "Countdown expired before awake verification",
+                ),
+            )
+        }
+        if (!canReRing) {
             abandonLocked(alarmId, WakeCheckStatus.FAILED, checkOver = true)
             diagnostics.warn("WakeCheck", "alarm $alarmId: no answer and re-ring limit reached")
             return@withLock null
         }
         checks.save(check.copy(reRings = check.reRings + 1, deadlineAt = 0))
-        val event = history.get(check.eventId)
         if (event != null) {
             history.update(event.copy(outcome = com.riyadm.wakenudge.domain.model.AlarmOutcome.RINGING, endedAt = null, wakeCheckReRings = check.reRings + 1))
         }
-        diagnostics.warn("WakeCheck", "alarm $alarmId: no answer, ringing again (${check.reRings + 1}/${alarm.wakeCheck.maxReRings})")
-        RingRequest(alarmId, check.eventId, event?.scheduledAt ?: time.nowMillis(), RingKind.WAKE_CHECK_RERING)
+        diagnostics.warn("WakeCheck", "alarm $alarmId: no answer, ringing again (${check.reRings + 1}/${alarm!!.wakeCheck.maxReRings})")
+        RingRequest(alarmId, check.eventId, event?.scheduledAt ?: now, RingKind.WAKE_CHECK_RERING)
+    }
+
+    /**
+     * User closed or left the "Still awake?" verification screen without confirming awake.
+     * Records the exit event and, when [failOnExit] is active, fails verification and returns a re-ring request if within limit.
+     */
+    suspend fun onExitUnverified(alarmId: Long, failOnExit: Boolean = true): RingRequest? = mutex.withLock {
+        if (!failOnExit) return@withLock null
+        val check = checks.get(alarmId) ?: return@withLock null
+        pending.cancel(TriggerKind.WAKE_CHECK_DEADLINE, alarmId)
+        notifier.cancelWakeCheck(alarmId)
+        val alarm = alarms.getAlarm(alarmId)
+        val event = history.get(check.eventId)
+        val now = time.nowMillis()
+        val canReRing = alarm != null && check.reRings < alarm.wakeCheck.maxReRings
+        runCatching {
+            escapeAudit.record(
+                EscapeEvent(
+                    id = "wc-exit-$alarmId-$now",
+                    timestampMillis = now,
+                    alarmId = alarmId,
+                    alarmLabel = alarm?.label ?: event?.label.orEmpty(),
+                    scheduledAtMillis = event?.scheduledAt ?: now,
+                    reason = EscapeReason.WAKE_CHECK_EXITED,
+                    outcome = if (canReRing) EscapeOutcome.RE_RANG else EscapeOutcome.FAILED_ALARM,
+                    details = "User left Still Awake check without verifying",
+                ),
+            )
+        }
+        if (!canReRing) {
+            abandonLocked(alarmId, WakeCheckStatus.FAILED, checkOver = true)
+            diagnostics.warn("WakeCheck", "alarm $alarmId: user exited unverified; failed alarm")
+            return@withLock null
+        }
+        checks.save(check.copy(reRings = check.reRings + 1, deadlineAt = 0))
+        if (event != null) {
+            history.update(
+                event.copy(
+                    outcome = com.riyadm.wakenudge.domain.model.AlarmOutcome.RINGING,
+                    endedAt = null,
+                    wakeCheck = WakeCheckStatus.FAILED,
+                    wakeCheckReRings = check.reRings + 1,
+                ),
+            )
+        }
+        diagnostics.warn("WakeCheck", "alarm $alarmId: exited unverified, ringing again (${check.reRings + 1}/${alarm!!.wakeCheck.maxReRings})")
+        RingRequest(alarmId, check.eventId, event?.scheduledAt ?: now, RingKind.WAKE_CHECK_RERING)
     }
 
     /**

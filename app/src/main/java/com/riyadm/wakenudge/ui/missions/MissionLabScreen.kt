@@ -18,7 +18,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Casino
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -30,12 +37,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -52,22 +61,22 @@ import com.riyadm.wakenudge.missions.MissionSetup
 import com.riyadm.wakenudge.ui.theme.Blobs
 import com.riyadm.wakenudge.ui.theme.PolygonShape
 
-private enum class LabCategory(val labelRes: Int) {
-    ALL(R.string.mission_cat_all),
-    BRAIN(R.string.mission_cat_brain),
-    BODY(R.string.mission_cat_body),
-    CAMERA(R.string.mission_cat_camera),
+private enum class LabCategory(val labelRes: Int, val icon: ImageVector) {
+    ALL(R.string.mission_cat_all, Icons.Outlined.GridView),
+    BRAIN(R.string.mission_cat_brain, Icons.Outlined.Psychology),
+    BODY(R.string.mission_cat_body, Icons.Outlined.FitnessCenter),
+    CAMERA(R.string.mission_cat_camera, Icons.Outlined.PhotoCamera),
 }
 
 private fun MissionType.labCategory(): LabCategory = when (this) {
-    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS -> LabCategory.BODY
+    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE -> LabCategory.BODY
     MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> LabCategory.CAMERA
     else -> LabCategory.BRAIN
 }
 
 /**
- * Interactive Mission Lab allowing users to select difficulty, browse by category, and practice any mission
- * immediately without waiting for an alarm to ring.
+ * Interactive Mission Lab allowing users to select difficulty, browse by category, spin a Random Mission
+ * Roulette challenge, and practice any mission immediately without waiting for an alarm to ring.
  */
 @Composable
 fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -76,9 +85,13 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var difficulty by remember { mutableStateOf(Difficulty.MEDIUM) }
     var setupConfig by remember { mutableStateOf<MissionConfig?>(null) }
     var previewConfig by remember { mutableStateOf<MissionConfig?>(null) }
+    var sessionPracticed by remember { mutableIntStateOf(0) }
 
     val missions = remember(category) {
         MissionInfo.pickerOrder.filter { category == LabCategory.ALL || it.labCategory() == category }
+    }
+    val instantPlayable = remember(missions) {
+        missions.filter { !it.needsSetup && MissionInfo.isSupported(context, it) }
     }
 
     Scaffold(
@@ -104,13 +117,60 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             ),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "subtitle") {
-                Text(
-                    text = stringResource(R.string.mission_lab_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
-                )
+            item(key = "roulette-banner") {
+                Surface(
+                    shape = RoundedCornerShape(28.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth().testTag("lab_roulette_card"),
+                ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.mission_lab_roulette_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Icon(Icons.Outlined.Verified, null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                                    Text(
+                                        text = stringResource(R.string.mission_lab_practiced_count, sessionPracticed),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            text = stringResource(R.string.mission_lab_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                        )
+                        Button(
+                            onClick = {
+                                val pick = instantPlayable.randomOrNull() ?: return@Button
+                                previewConfig = MissionConfig(type = pick, difficulty = difficulty)
+                            },
+                            enabled = instantPlayable.isNotEmpty(),
+                            modifier = Modifier.fillMaxWidth().testTag("lab_roulette_button"),
+                        ) {
+                            Icon(Icons.Outlined.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.size(8.dp))
+                            Text(stringResource(R.string.mission_lab_roulette_action))
+                        }
+                    }
+                }
             }
             item(key = "difficulty") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -140,6 +200,7 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         FilterChip(
                             selected = category == cat,
                             onClick = { category = cat },
+                            leadingIcon = { Icon(cat.icon, contentDescription = null, modifier = Modifier.size(16.dp)) },
                             label = { Text(stringResource(cat.labelRes)) },
                             modifier = Modifier.testTag("lab_cat_${cat.name.lowercase()}"),
                         )
@@ -219,7 +280,13 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
     previewConfig?.let { cfg ->
         LabDialog(onDismiss = { previewConfig = null }) {
-            MissionPreview(config = cfg, onClose = { previewConfig = null })
+            MissionPreview(
+                config = cfg,
+                onClose = {
+                    sessionPracticed++
+                    previewConfig = null
+                },
+            )
         }
     }
 }

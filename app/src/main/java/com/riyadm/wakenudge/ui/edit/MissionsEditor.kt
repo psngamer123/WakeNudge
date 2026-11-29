@@ -26,9 +26,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -36,6 +39,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,7 +54,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -63,9 +69,9 @@ import com.riyadm.wakenudge.domain.model.MissionConfig
 import com.riyadm.wakenudge.domain.model.MissionType
 import com.riyadm.wakenudge.domain.model.PuzzleKind
 import com.riyadm.wakenudge.missions.MissionInfo
-
 import com.riyadm.wakenudge.missions.MissionPreview
 import com.riyadm.wakenudge.missions.MissionSetup
+import com.riyadm.wakenudge.missions.ui.MissionAccessibility
 import com.riyadm.wakenudge.ui.components.ChipChoiceRow
 import com.riyadm.wakenudge.ui.components.SectionTitle
 import com.riyadm.wakenudge.ui.components.StepperRow
@@ -73,6 +79,39 @@ import com.riyadm.wakenudge.ui.components.SwitchRow
 import com.riyadm.wakenudge.ui.theme.Blobs
 import com.riyadm.wakenudge.ui.theme.LocalWakeHaptics
 import com.riyadm.wakenudge.ui.theme.PolygonShape
+
+private enum class MissionRoutinePreset(val labelRes: Int, val missions: List<MissionConfig>) {
+    QUICK_BRAIN(
+        R.string.mission_preset_brain,
+        listOf(
+            MissionConfig(MissionType.MATH, Difficulty.EASY, count = 2),
+            MissionConfig(MissionType.MEMORY, Difficulty.MEDIUM, count = 2),
+        ),
+    ),
+    UNIVERSAL_2010(
+        R.string.mission_preset_universal,
+        listOf(
+            MissionConfig(MissionType.MATH, Difficulty.MEDIUM, count = 3),
+            MissionConfig(MissionType.TYPING, Difficulty.MEDIUM, count = 2),
+            MissionConfig(MissionType.SEQUENCE_SORT, Difficulty.MEDIUM, count = 2),
+        ),
+    ),
+    MORNING_BODY(
+        R.string.mission_preset_body,
+        listOf(
+            MissionConfig(MissionType.STEPS, Difficulty.MEDIUM, count = 20),
+            MissionConfig(MissionType.SQUATS, Difficulty.MEDIUM, count = 5),
+        ),
+    ),
+    TOTAL_DEFENSE(
+        R.string.mission_preset_defense,
+        listOf(
+            MissionConfig(MissionType.STROOP_COLOR, Difficulty.HARD, count = 5),
+            MissionConfig(MissionType.REACTION, Difficulty.HARD, count = 5),
+            MissionConfig(MissionType.MATH, Difficulty.HARD, count = 3),
+        ),
+    ),
+}
 
 /**
  * Edits an ordered list of wake-up missions: add, remove, reorder, tune difficulty and count, run the one-time setup
@@ -94,6 +133,8 @@ fun MissionListEditor(
 ) {
     val context = LocalContext.current
     val haptics = LocalWakeHaptics.current
+    val noTimed by MissionAccessibility.noTimedMissions.collectAsState()
+    val universalOnly by MissionAccessibility.universalOnly.collectAsState()
     var picking by remember { mutableStateOf(false) }
     var setupIndex by remember { mutableStateOf<Int?>(null) }
     var previewIndex by remember { mutableStateOf<Int?>(null) }
@@ -115,6 +156,36 @@ fun MissionListEditor(
 
     SectionTitle(title)
     Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+    if (enabled && maxMissions >= 2) {
+        Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                stringResource(R.string.mission_presets_title),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
+            ) {
+                items(MissionRoutinePreset.entries, key = { it.name }) { preset ->
+                    AssistChip(
+                        onClick = {
+                            haptics.tick()
+                            val allowed = MissionInfo.pickable(noTimed, universalOnly).toSet()
+                            val resolved = preset.missions
+                                .filter { it.type in allowed && MissionInfo.isSupported(context, it.type) }
+                                .ifEmpty { listOf(MissionConfig(MissionType.MATH, Difficulty.MEDIUM, count = 2)) }
+                                .take(maxMissions)
+                            onChange(resolved)
+                        },
+                        leadingIcon = { Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        label = { Text(stringResource(preset.labelRes), maxLines = 1, softWrap = false) },
+                    )
+                }
+            }
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
         missions.forEachIndexed { index, mission ->
             MissionCard(
@@ -227,6 +298,7 @@ private fun MissionCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val usesDifficulty = mission.type !in setOf(MissionType.QR_BARCODE, MissionType.NFC)
+    val isUniversal = MissionInfo.isUniversal(mission.type)
     Surface(shape = RoundedCornerShape(28.dp), color = scheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 12.dp)) {
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -234,9 +306,22 @@ private fun MissionCard(
                     Icon(MissionInfo.icon(mission.type), null, tint = scheme.onPrimaryContainer)
                 }
                 // The whole width for the name and description; the move and remove buttons are in the bottom row.
-                Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("${index + 1}. ${stringResource(MissionInfo.titleRes(mission.type))}", style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(MissionInfo.descriptionRes(mission.type)), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (isUniversal) scheme.secondaryContainer else scheme.surfaceContainerHighest,
+                    ) {
+                        Text(
+                            text = stringResource(if (isUniversal) R.string.mission_badge_universal else R.string.mission_badge_hardware),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isUniversal) scheme.onSecondaryContainer else scheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        )
+                    }
                 }
             }
             if (usesDifficulty) {
@@ -312,13 +397,14 @@ private fun setupSummary(mission: MissionConfig): String = when (mission.type) {
 
 private enum class PickerCategory(val labelRes: Int) {
     ALL(R.string.mission_cat_all),
+    UNIVERSAL(R.string.mission_cat_universal),
     BRAIN(R.string.mission_cat_brain),
     BODY(R.string.mission_cat_body),
     CAMERA(R.string.mission_cat_camera),
 }
 
 private fun MissionType.pickerCategory(): PickerCategory = when (this) {
-    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS -> PickerCategory.BODY
+    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE -> PickerCategory.BODY
     MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> PickerCategory.CAMERA
     else -> PickerCategory.BRAIN
 }
@@ -326,30 +412,60 @@ private fun MissionType.pickerCategory(): PickerCategory = when (this) {
 @Composable
 private fun MissionPicker(onPick: (MissionType) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    // "I can't do timed or physical missions" leaves those out here; alarms that have them keep them.
-    val noTimed by com.riyadm.wakenudge.missions.ui.MissionAccessibility.noTimedMissions.collectAsState()
+    val resources = LocalResources.current
+    val noTimed by MissionAccessibility.noTimedMissions.collectAsState()
+    val universalOnly by MissionAccessibility.universalOnly.collectAsState()
     var selectedCategory by remember { mutableStateOf(PickerCategory.ALL) }
-    val allMissions = remember(noTimed) { MissionInfo.pickable(noTimed) }
-    val filtered = remember(allMissions, selectedCategory) {
-        if (selectedCategory == PickerCategory.ALL) allMissions
-        else allMissions.filter { it.pickerCategory() == selectedCategory }
+    var query by remember { mutableStateOf("") }
+    val allMissions = remember(noTimed, universalOnly) { MissionInfo.pickable(noTimed, universalOnly) }
+    val filtered = remember(allMissions, selectedCategory, query) {
+        val catFiltered = when (selectedCategory) {
+            PickerCategory.ALL -> allMissions
+            PickerCategory.UNIVERSAL -> allMissions.filter { MissionInfo.isUniversal(it) }
+            else -> allMissions.filter { it.pickerCategory() == selectedCategory }
+        }
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) catFiltered
+        else catFiltered.filter { type ->
+            resources.getString(MissionInfo.titleRes(type)).contains(trimmed, ignoreCase = true) ||
+                resources.getString(MissionInfo.descriptionRes(type)).contains(trimmed, ignoreCase = true)
+        }
     }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         LazyColumn(Modifier.navigationBarsPadding(), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text(stringResource(R.string.edit_missions_pick_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)) }
+            item {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = { Text(stringResource(R.string.mission_search_hint)) },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    trailingIcon = if (query.isNotEmpty()) {
+                        {
+                            IconButton(onClick = { query = "" }) {
+                                Icon(Icons.Filled.Close, contentDescription = null)
+                            }
+                        }
+                    } else null,
+                    singleLine = true,
+                    shape = RoundedCornerShape(20.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                )
+            }
             item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(PickerCategory.entries, key = { it.name }) { category ->
                         FilterChip(
                             selected = selectedCategory == category,
                             onClick = { selectedCategory = category },
-                            label = { Text(stringResource(category.labelRes)) },
+                            label = { Text(stringResource(category.labelRes), maxLines = 1, softWrap = false) },
                         )
                     }
                 }
             }
             items(filtered, key = { it.name }) { type ->
                 val supported = MissionInfo.isSupported(context, type)
+                val isUniversal = MissionInfo.isUniversal(type)
                 Surface(
                     onClick = { if (supported) onPick(type) },
                     enabled = supported,
@@ -360,8 +476,28 @@ private fun MissionPicker(onPick: (MissionType) -> Unit, onDismiss: () -> Unit) 
                         Box(Modifier.size(48.dp).clip(PolygonShape(Blobs.Flower)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
                             Icon(MissionInfo.icon(type), null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         }
-                        Column(Modifier.weight(1f).padding(start = 16.dp)) {
-                            Text(stringResource(MissionInfo.titleRes(type)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (supported) 1f else 0.5f))
+                        Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    stringResource(MissionInfo.titleRes(type)),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (supported) 1f else 0.5f),
+                                    modifier = Modifier.weight(1f, fill = false),
+                                )
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = if (isUniversal) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                                ) {
+                                    Text(
+                                        text = stringResource(if (isUniversal) R.string.mission_badge_universal else R.string.mission_badge_hardware),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (isUniversal) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                    )
+                                }
+                            }
                             Text(
                                 stringResource(if (supported) MissionInfo.descriptionRes(type) else MissionInfo.unsupportedReasonRes(type)),
                                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -370,7 +506,7 @@ private fun MissionPicker(onPick: (MissionType) -> Unit, onDismiss: () -> Unit) 
                                 Text(
                                     stringResource(note), style = MaterialTheme.typography.bodyMedium,
                                     color = if (type == MissionType.QR_BARCODE) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 4.dp),
+                                    modifier = Modifier.padding(top = 2.dp),
                                 )
                             }
                         }
@@ -394,6 +530,10 @@ private fun countRange(type: MissionType) = when (type) {
     MissionType.PUZZLE, MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> CountRange(1, 3, 1)
     MissionType.FOCUS_TAP -> CountRange(1, 5, 1)
     MissionType.RHYTHM -> CountRange(1, 6, 1)
+    MissionType.BREATHE -> CountRange(2, 8, 1)
+    MissionType.REACTION -> CountRange(3, 12, 1)
+    MissionType.STROOP_COLOR -> CountRange(3, 15, 1)
+    MissionType.SEQUENCE_SORT -> CountRange(1, 6, 1)
 }
 
 private fun countLabel(type: MissionType) = when (type) {
@@ -403,8 +543,10 @@ private fun countLabel(type: MissionType) = when (type) {
     MissionType.SHAKE -> R.string.edit_missions_count_shake
     MissionType.STEPS -> R.string.edit_missions_count_steps
     MissionType.SQUATS -> R.string.edit_missions_count_squats
-    MissionType.FOCUS_TAP -> R.string.edit_missions_count_rounds
+    MissionType.FOCUS_TAP, MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT -> R.string.edit_missions_count_rounds
     MissionType.RHYTHM -> R.string.edit_missions_count_rhythm
+    MissionType.BREATHE -> R.string.edit_missions_count_breathe
+    MissionType.REACTION -> R.string.edit_missions_count_reaction
     else -> R.string.edit_missions_count_times
 }
 

@@ -64,4 +64,32 @@ class AlarmOptimizerTest {
         )
         assertEquals(OptimizationKind.BALANCED, balanced.recommendation)
     }
+
+    @Test fun `wake score and grade respond to streak, snoozes, and missed mornings`() {
+        val fresh = AlarmOptimizer.analyze(stats(), HowItWent(), dayOfYear = 42)
+        assertEquals(80, fresh.wakeScore)
+        assertEquals(WakeGrade.STEADY, fresh.grade)
+        assertEquals(42, fresh.quoteIndex)
+
+        val elite = AlarmOptimizer.analyze(
+            stats(currentStreak = 10, totalWakeUps = 12, averageSnoozes = 0.0f),
+            HowItWent(rings = 7),
+            dayOfYear = 100,
+        )
+        assertEquals(WakeGrade.ELITE, elite.grade)
+        assertEquals(100, elite.wakeScore)
+
+        val building = AlarmOptimizer.analyze(
+            stats(currentStreak = 0, totalWakeUps = 4, averageSnoozes = 1.5f),
+            HowItWent(rings = 4, wayOuts = 1),
+        )
+        assertEquals(52, building.wakeScore)
+        assertEquals(WakeGrade.BUILDING, building.grade)
+
+        val reset = AlarmOptimizer.analyze(
+            stats(currentStreak = 0, totalWakeUps = 5, averageSnoozes = 3.0f),
+            HowItWent(rings = 5, missed = 2, wayOuts = 1),
+        )
+        assertEquals(WakeGrade.RESET, reset.grade)
+    }
 }

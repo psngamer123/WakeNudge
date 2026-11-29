@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.BeachAccess
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.FolderSpecial
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Info
@@ -63,6 +64,7 @@ class SettingsNav(
     val timers: () -> Unit,
     val missionLab: () -> Unit = {},
     val smartBulb: () -> Unit = {},
+    val deviceCompat: () -> Unit = {},
 )
 
 /**
@@ -146,6 +148,9 @@ fun SettingsScreen(nav: SettingsNav, modifier: Modifier = Modifier, viewModel: S
                             onCheckedChange = { on -> viewModel.update { it.copy(noTimedMissions = on) } },
                             shape = shape,
                         )
+                    }
+                    item { shape ->
+                        NavRow(stringResource(R.string.compat_title), shape, nav.deviceCompat, summary = stringResource(R.string.compat_summary), icon = Icons.Outlined.Devices)
                     }
                 }
             }

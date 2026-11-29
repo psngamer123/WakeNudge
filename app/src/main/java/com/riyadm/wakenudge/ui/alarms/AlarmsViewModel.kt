@@ -9,6 +9,8 @@ import com.riyadm.wakenudge.core.TimeSource
 import com.riyadm.wakenudge.domain.model.Alarm
 import com.riyadm.wakenudge.domain.model.AlarmGroup
 import com.riyadm.wakenudge.domain.model.AppSettings
+import com.riyadm.wakenudge.domain.model.MissionConfig
+import com.riyadm.wakenudge.domain.model.MissionType
 import com.riyadm.wakenudge.domain.model.VacationMode
 import com.riyadm.wakenudge.domain.repository.AlarmRepository
 import com.riyadm.wakenudge.domain.repository.ExceptionRepository
@@ -243,7 +245,7 @@ class AlarmsViewModel @Inject constructor(
         (global.replaceVacation(previous) as? ActionResult.Locked)?.let { _events.send(AlarmsEvent.Locked(it.lock)) }
     }
 
-    fun createQuickAlarm(minutes: Int, label: String) = viewModelScope.launch {
+    fun createQuickAlarm(minutes: Int, label: String, missionType: MissionType? = null) = viewModelScope.launch {
         val safeMinutes = minutes.coerceIn(1, 720)
         val target = time.now().plusMinutes(safeMinutes.toLong())
         val base = settings.current().defaults.newAlarm(Alarm()).copy(
@@ -254,6 +256,7 @@ class AlarmsViewModel @Inject constructor(
             enabled = true,
             deleteAfterUse = true,
             label = label,
+            missions = if (missionType != null) listOf(MissionConfig(type = missionType)) else emptyList(),
         )
         when (val r = actions.save(base)) {
             is ActionResult.Done -> _events.send(AlarmsEvent.TurnedOn(scheduler.nextTriggerOf(r.value), null))

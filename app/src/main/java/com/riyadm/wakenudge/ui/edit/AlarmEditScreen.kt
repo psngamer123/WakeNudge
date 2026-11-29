@@ -248,7 +248,13 @@ fun AlarmEditScreen(
             if (moreOpen) {
                 alarmCategories(
                     alarm = alarm, enabled = enabled, expanded = expanded,
-                    options = CategoryOptions(missionSlots = missionSlots, protection = ProtectionLink(viewModel::isRehearsed, onOpenProtection), groups = groups),
+                    options = CategoryOptions(
+                        missionSlots = missionSlots,
+                        protection = ProtectionLink(viewModel::isRehearsed, onOpenProtection),
+                        groups = groups,
+                        wakeCheckFailOnExit = settings.wakeCheckFailOnExit,
+                        onWakeCheckFailOnExitChange = viewModel::setWakeCheckFailOnExit,
+                    ),
                     vibrator = viewModel.vibrator, onChange = update,
                 )
             }

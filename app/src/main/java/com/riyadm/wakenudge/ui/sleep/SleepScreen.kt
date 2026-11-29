@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -47,6 +48,7 @@ import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.domain.model.Alarm
 import com.riyadm.wakenudge.domain.scheduling.SleepOption
 import com.riyadm.wakenudge.domain.scheduling.SleepPlanner
+import com.riyadm.wakenudge.domain.sleep.SleepScore
 import com.riyadm.wakenudge.ui.components.AlarmTimePicker
 import com.riyadm.wakenudge.ui.components.DayChip
 import com.riyadm.wakenudge.ui.components.NavRow
@@ -56,6 +58,7 @@ import com.riyadm.wakenudge.ui.components.StepperRow
 import com.riyadm.wakenudge.ui.components.SwitchRow
 import com.riyadm.wakenudge.ui.components.ValueRow
 import com.riyadm.wakenudge.ui.components.TimeEntryDialog
+import com.riyadm.wakenudge.ui.sleeptrack.SleepScoreCard
 import com.riyadm.wakenudge.ui.util.Formatters
 import com.riyadm.wakenudge.ui.util.minutesLabel
 import com.riyadm.wakenudge.ui.util.rememberIs24Hour
@@ -76,8 +79,12 @@ fun SleepScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val nextWake by viewModel.nextWake.collectAsStateWithLifecycle()
+    val lastNight by viewModel.lastNight.collectAsStateWithLifecycle()
     val is24 = rememberIs24Hour(settings.timeFormat)
     val bed = settings.bedtime
+    val lastNightScore = remember(lastNight, bed.sleepGoalMinutes) {
+        lastNight?.let { SleepScore.of(it.summary, bed.sleepGoalMinutes) }
+    }
     var mode by rememberSaveable { mutableStateOf(PlannerMode.WAKE_AT) }
     var hour by rememberSaveable { mutableIntStateOf(7) }
     var minute by rememberSaveable { mutableIntStateOf(0) }
@@ -127,6 +134,20 @@ fun SleepScreen(
                             onClick = onOpenSleepSounds,
                         )
                     }
+                }
+            }
+            if (lastNight != null && lastNightScore != null) {
+                item {
+                    SleepScoreCard(
+                        score = lastNightScore,
+                        title = stringResource(R.string.sleeptrack_score_title),
+                        subtitle = stringResource(
+                            R.string.sleeptrack_score_last_night_sub,
+                            TimeText.duration(lastNight!!.summary.asleepMs),
+                        ),
+                        onClick = onOpenSleepTracking,
+                        modifier = Modifier.testTag("sleep_screen_score_card"),
+                    )
                 }
             }
             item {

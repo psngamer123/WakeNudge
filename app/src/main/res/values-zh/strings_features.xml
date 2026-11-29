@@ -76,4 +76,127 @@
     <string name="bulb_status_https_only">仅允许安全的 https:// Webhook 地址。</string>
     <string name="bulb_status_error">发送失败：%1$s</string>
     <string name="bulb_cosy_life_guide">桥接说明：Cosy Life / Tuya 等 Wi-Fi 智能灯泡通常通过云端或本地网关 Webhook 控制。将此 HTTPS 地址指向 Home Assistant、IFTTT 或本地 TLS 中继，WakeNudge 会自动发送 event、power、colorHex 与 brightness JSON。</string>
+
+    <string name="theme_preset_indigo">午夜靛蓝</string>
+    <string name="theme_preset_solar">曜金日光</string>
+    <string name="theme_preset_sakura">樱花绯粉</string>
+    <string name="theme_preset_lime">赛博青柠</string>
+
+    <string name="quick_alarms_power_nap">高效小憩</string>
+    <string name="quick_alarms_power_nap_label">高效小憩 (20 分钟)</string>
+    <string name="quick_alarms_full_cycle">完整周期</string>
+    <string name="quick_alarms_full_cycle_label">完整睡眠周期 (90 分钟)</string>
+    <string name="quick_alarms_mission_label">可选起床任务</string>
+
+    <string name="edit_missions_count_breathe">呼吸次数</string>
+    <string name="edit_missions_count_reaction">快速点击</string>
+    <string name="mission_lab_roulette_title">随机任务挑战</string>
+    <string name="mission_lab_roulette_action">抽取随机任务</string>
+    <string name="mission_lab_practiced_count">已练习 %1$d 次</string>
+
+    <string name="protection_readiness_title">防作弊就绪度</string>
+    <string name="morning_score_label">起床评分</string>
+    <string name="morning_grade_elite">卓越</string>
+    <string name="morning_grade_steady">稳健</string>
+    <string name="morning_grade_building">进步中</string>
+    <string name="morning_grade_reset">重新启程</string>
+    <string-array name="morning_daily_quotes">
+        <item>赢下清晨的前五分钟，一整天都会顺风顺水。</item>
+        <item>早晨的自律，会为全天换来从容与清醒。</item>
+        <item>双脚落地、喝一口水，活力即刻开启。</item>
+        <item>每个稳健的清晨，都会累积成非凡的一周。</item>
+        <item>未来的自己，会感谢今天没有贪睡的你。</item>
+        <item>光线、呼吸与律动，能把困意化为专注。</item>
+    </string-array>
+
+    <string name="bulb_demo_start">自动演示</string>
+    <string name="bulb_demo_stop">停止演示</string>
+    <string name="bulb_scenes_title">灯光场景预设</string>
+    <string name="bulb_scene_sunrise">暖阳晨光</string>
+    <string name="bulb_scene_daylight">日光专注</string>
+    <string name="bulb_scene_alert">强力唤醒</string>
+    <string name="bulb_scene_relax">夜间舒缓</string>
+    <string name="bulb_hub_templates">快捷网关模板</string>
+    <string name="bulb_payload_title">实时 JSON 载荷预览</string>
+    <string name="bulb_payload_copy">复制</string>
+    <string name="bulb_payload_copied">已复制</string>
+
+    <!-- 睡眠评分 (0-100) -->
+    <string name="sleeptrack_score_title">睡眠评分</string>
+    <string name="sleeptrack_score_last_night_sub">昨晚睡眠时长：%1$s</string>
+    <string name="sleeptrack_score_efficiency">卧床时间中 %1$d%% 处于睡眠状态</string>
+    <string name="sleeptrack_avg_score">平均睡眠评分</string>
+    <string name="sleeptrack_avg_score_sub">基于本周 %1$d 晚记录</string>
+    <string name="sleeptrack_score_value">%1$d/100</string>
+    <string name="sleeptrack_score_desc">睡眠评分 %1$d 分（满分 100），%2$s</string>
+    <string name="sleeptrack_score_excellent">极佳</string>
+    <string name="sleeptrack_score_good">良好</string>
+    <string name="sleeptrack_score_fair">一般</string>
+    <string name="sleeptrack_score_low">偏低</string>
+
+    <!-- v1.4 -->
+    <string name="mission_cat_universal">通用 2010+</string>
+    <string name="mission_search_hint">搜索任务…</string>
+    <string name="mission_presets_title">快捷组合</string>
+    <string name="mission_preset_brain">快速醒脑</string>
+    <string name="mission_preset_universal">通用 2010+</string>
+    <string name="mission_preset_body">晨间运动</string>
+    <string name="mission_preset_defense">全面防睡</string>
+    <string name="mission_badge_universal">通用 · 2010+</string>
+    <string name="mission_badge_hardware">传感器 / 相机</string>
+
+    <string name="wake_check_failed_exited">您未确认清醒便退出，闹钟正在重新响铃。</string>
+    <string name="wake_check_exit_warning">未验证就退出将记为失败并立即重响。</string>
+    <string name="wake_check_response_custom">精确秒数</string>
+    <string name="wake_check_fail_on_exit">退出复检记为失败闹钟</string>
+    <string name="wake_check_fail_on_exit_hint">若未验证清醒就按主页或返回键离开，记录为失败并再次响铃。</string>
+
+    <string name="escape_table_title">逃避与失败记录表</string>
+    <string name="escape_table_subtitle">记录响铃或清醒复检时的退出、超时和备用方式。</string>
+    <string name="escape_table_empty">暂无逃避或失败闹钟记录。</string>
+    <string name="escape_table_clear">清空记录</string>
+    <string name="escape_col_time">时间 / 闹钟</string>
+    <string name="escape_col_reason">原因</string>
+    <string name="escape_col_status">结果</string>
+    <string name="escape_reason_check_exit">退出清醒复检</string>
+    <string name="escape_reason_check_timeout">复检超时未答</string>
+    <string name="escape_reason_left_ring">响铃期间离开</string>
+    <string name="escape_reason_killed">进程关闭或重启</string>
+    <string name="escape_reason_emergency">长按紧急停止</string>
+    <string name="escape_reason_way_out">使用备用退出</string>
+    <string name="escape_reason_missed">超时未响答</string>
+    <string name="escape_outcome_failed">失败</string>
+    <string name="escape_outcome_rerang">已重响</string>
+    <string name="escape_outcome_pulled">已拉回</string>
+    <string name="escape_outcome_bypassed">已跳过</string>
+
+    <string name="compat_title">设备与跨平台兼容</string>
+    <string name="compat_summary">2010+ 怀旧兼容、通用任务、硬件检测与 iOS 导出</string>
+    <string name="compat_profile_title">当前设备</string>
+    <string name="compat_profile_android">Android %1$s (API %2$d) · %3$d MB 内存</string>
+    <string name="compat_profile_screen">自适应宽度：%1$d dp (%2$s)</string>
+    <string name="compat_screen_tablet">平板 / 折叠屏</string>
+    <string name="compat_screen_phone">手机</string>
+    <string name="compat_legacy_recommended">检测到低内存或旧款设备：建议开启兼容轻量模式。</string>
+    <string name="compat_hardware_title">硬件能力矩阵</string>
+    <string name="compat_hw_camera">相机 (扫码 / 拍照)</string>
+    <string name="compat_hw_nfc">NFC 读卡器</string>
+    <string name="compat_hw_accel">加速度计</string>
+    <string name="compat_hw_steps">计步传感器</string>
+    <string name="compat_hw_vibrator">振动马达</string>
+    <string name="compat_hw_available">可用</string>
+    <string name="compat_hw_unavailable">不可用</string>
+    <string name="compat_modes_title">兼容模式</string>
+    <string name="compat_low_spec">2010+ 旧机 / 轻量模式</string>
+    <string name="compat_low_spec_hint">减少持续动画，让旧款或低配手机响铃更流畅。</string>
+    <string name="compat_universal">仅限零传感器通用任务</string>
+    <string name="compat_universal_hint">隐藏相机、NFC 与体感任务，确保所有手机都可执行。</string>
+    <string name="compat_cross_title">iPhone 与跨设备导出</string>
+    <string name="compat_cross_body">此应用适配各类新旧 Android 手机、平板与折叠屏。无需云账号即可导出标准 .ics 日历文件或分享文本日程到 iPhone (iOS 日历)。</string>
+    <string name="compat_export_ics">导出 .ics (iPhone / 日历)</string>
+    <string name="compat_share_text">分享文本日程</string>
+    <string name="compat_copy_text">复制日程</string>
+    <string name="compat_export_ok">日程已导出</string>
+    <string name="compat_export_err">无法导出文件</string>
+    <string name="compat_copied">日程已复制</string>
 </resources>

@@ -110,7 +110,7 @@ class HardnessPresetsTest {
                 }
                 if (level in vibrationOn) assertTrue("$level vibrates", a.vibration.enabled) else assertEquals(start.vibration, a.vibration)
                 checks[level]?.let { n ->
-                    assertEquals(WakeCheckSettings(enabled = true, delayMinutes = 5, responseSeconds = 60, maxChecks = n, maxReRings = 10, requireProof = true), a.wakeCheck)
+                    assertEquals(WakeCheckSettings(enabled = true, delayMinutes = 5, responseSeconds = 100, maxChecks = n, maxReRings = 10, requireProof = true), a.wakeCheck)
                 }
                 if (level == Hardness.NO_MERCY) assertEquals(100, a.volume.extraLoudPercent)
                 if (level == Hardness.EASY) assertTrue(a.missions.isEmpty()) else assertTrue("$level has a mission", a.missions.isNotEmpty())

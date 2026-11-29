@@ -26,6 +26,7 @@ fun WakeNudgeTheme(
     expressiveTheme: ExpressiveTheme = ExpressiveTheme.DEFAULT,
     dynamicColor: Boolean = true,
     haptics: Boolean = true,
+    reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -53,7 +54,10 @@ fun WakeNudgeTheme(
         }
     }
 
-    CompositionLocalProvider(LocalWakeHaptics provides rememberWakeHaptics(haptics)) {
+    CompositionLocalProvider(
+        LocalWakeHaptics provides rememberWakeHaptics(haptics),
+        com.riyadm.wakenudge.ui.components.LocalReduceMotionOverride provides reduceMotion,
+    ) {
         MaterialTheme(colorScheme = scheme, typography = WakeTypography, shapes = WakeShapes, content = content)
     }
 }

@@ -15,6 +15,7 @@ object LocaleHelper {
     private const val KEY_TAG = "language_tag"
 
     val SUPPORTED_TAGS = listOf("", "en", "es", "fr", "it", "ru", "zh")
+    private val initialSystemLocales: LocaleList = LocaleList.getDefault()
 
     fun normalize(tag: String): String {
         val cleaned = tag.trim().lowercase(Locale.ROOT)
@@ -31,7 +32,14 @@ object LocaleHelper {
 
     fun wrap(base: Context): Context {
         val tag = get(base)
-        if (tag.isEmpty()) return base
+        if (tag.isEmpty()) {
+            val systemLocale = initialSystemLocales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+            Locale.setDefault(systemLocale)
+            val config = Configuration(base.resources.configuration)
+            config.setLocales(initialSystemLocales)
+            config.setLayoutDirection(systemLocale)
+            return base.createConfigurationContext(config)
+        }
         val locale = Locale.forLanguageTag(tag)
         Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)

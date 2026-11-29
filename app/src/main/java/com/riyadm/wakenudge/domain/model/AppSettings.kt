@@ -14,6 +14,10 @@ enum class ExpressiveTheme {
     OCEAN_TEAL,
     FOREST_EMERALD,
     CRIMSON_EMBER,
+    MIDNIGHT_INDIGO,
+    SOLAR_GOLD,
+    SAKURA_ROSE,
+    CYBER_LIME,
 }
 
 @Serializable
@@ -163,6 +167,12 @@ data class AppSettings(
      * every mission uses its screen-reader form, chains are sums and typing, and the still-awake check asks for sums.
      */
     val noTimedMissions: Boolean = false,
+    /** Reduces continuous animations and shader effects for older or low-RAM Android devices (2010+ style mode). */
+    val lowSpecLegacyMode: Boolean = false,
+    /** Restricts pickable missions to universal touch/math/cognitive tasks that require zero sensors, camera, or NFC. */
+    val universalNoSensorMode: Boolean = false,
+    /** Counts leaving or closing the "Still awake?" verification screen before proving awake as a failed alarm and triggers re-ring. */
+    val wakeCheckFailOnExit: Boolean = true,
 ) {
     /**
      * The three update fields describe this installation, not the user's alarm setup, so a backup neither carries

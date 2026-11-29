@@ -42,3 +42,4 @@ data class AlarmEditRoute(
 @Serializable data object ProtectionRoute
 @Serializable data object MissionLabRoute
 @Serializable data object SmartBulbRoute
+@Serializable data object DeviceCompatRoute
