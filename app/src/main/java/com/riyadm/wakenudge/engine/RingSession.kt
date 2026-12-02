@@ -90,6 +90,8 @@ data class RingSession(
     val lastProgressAt: Long = 0,
     /** When the running mute began, on the elapsed clock; 0 when none. A mute ends early without mission progress. */
     val muteStartedAt: Long = 0,
+    /** Auto-mute while actively solving missions, on the elapsed clock; 0 when none. Independent of manual mute budget. */
+    val missionQuietUntil: Long = 0,
 ) {
     /** Whether an Emergency pause is running at [elapsedNow]. */
     fun pausedAt(elapsedNow: Long): Boolean = pausedUntil > elapsedNow

@@ -34,20 +34,27 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Snooze
+import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +74,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -121,6 +129,10 @@ class RingActions(
     val onMissionInput: () -> Unit = onInteraction,
     /** The mission's mute button, which spends the alarm's mute budget. */
     val onMute: () -> Unit = {},
+    /** 1-tap immediate exit shown only during Test / Preview rings. */
+    val onExitTest: () -> Unit = {},
+    /** Called when entering mission-solving mode so auto-mute can silence alarm audio while solving. */
+    val onEnterMissionMode: () -> Unit = {},
 )
 
 @Composable
@@ -166,8 +178,20 @@ fun RingScreen(
         },
         tween(1200), label = "ringBottom",
     )
+    LaunchedEffect(mode) {
+        if (mode == RingMode.DismissMissions || mode == RingMode.SnoozeMissions) {
+            actions.onEnterMissionMode()
+        }
+    }
+
+    val useWallpaper = !sunrise && (session.snoozeCount == 0 || settings.snoozeWallpaperEnabled)
     // The gradient's lower end can be light or dark depending on the wallpaper palette; pick readable text for it.
-    val onBottom = if (bottom.luminance() > 0.5f) scheme.onTertiaryContainer else scheme.onPrimaryContainer
+    val headerTextColor = if (useWallpaper) Color.White else scheme.onPrimaryContainer
+    val onBottom = when {
+        useWallpaper -> Color.White
+        bottom.luminance() > 0.5f -> scheme.onTertiaryContainer
+        else -> scheme.onPrimaryContainer
+    }
     val pulse = rememberInfiniteTransition(label = "ring-pulse")
     val spin by pulse.animateFloat(0f, 360f, infiniteRepeatable(tween(50_000, easing = LinearEasing), RepeatMode.Restart), label = "spin")
     val breathe by pulse.animateFloat(
@@ -183,10 +207,21 @@ fun RingScreen(
     )
 
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(top, bottom)))) {
+        if (useWallpaper) {
+            AlarmWallpaperBackdrop(
+                wallpaper = settings.alarmWallpaper,
+                customPhotoUri = settings.customWallpaperUri,
+                modifier = Modifier.fillMaxSize(),
+                scrimAlpha = if (mode == RingMode.Home) 0.34f else 0.54f,
+            )
+            if (session.intensified) {
+                Box(Modifier.fillMaxSize().background(scheme.error.copy(alpha = 0.24f)))
+            }
+        }
         Canvas(Modifier.fillMaxSize()) {
             val center = Offset(size.width / 2f, size.height * 0.42f)
             val baseR = size.minDimension * 0.46f * (if (reduceMotion) 1f else breathe)
-            val waveColor = if (session.intensified) scheme.error else scheme.primary
+            val waveColor = if (session.intensified) scheme.error else if (useWallpaper) Color.White else scheme.primary
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(waveColor.copy(alpha = 0.16f * glow), Color.Transparent),
@@ -210,7 +245,7 @@ fun RingScreen(
                 .scale(if (reduceMotion) 1f else haloScale)
                 .rotate(if (reduceMotion) 0f else -spin * 0.6f)
                 .clip(PolygonShape(Blobs.Flower))
-                .background((if (session.intensified) scheme.error else scheme.tertiary).copy(alpha = 0.08f + 0.07f * glow)),
+                .background((if (session.intensified) scheme.error else if (useWallpaper) Color.White else scheme.tertiary).copy(alpha = 0.08f + 0.06f * glow)),
         )
         Box(
             Modifier
@@ -219,7 +254,7 @@ fun RingScreen(
                 .scale(if (reduceMotion) 1f else breathe)
                 .rotate(if (reduceMotion) 0f else spin)
                 .clip(PolygonShape(Blobs.Sunny))
-                .background((if (session.intensified) scheme.error else scheme.primary).copy(alpha = 0.12f + 0.08f * glow)),
+                .background((if (session.intensified) scheme.error else if (useWallpaper) Color.White else scheme.primary).copy(alpha = 0.10f + 0.06f * glow)),
         )
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val wide = maxWidth > maxHeight && maxWidth > 600.dp
@@ -229,13 +264,21 @@ fun RingScreen(
                 // inside a scrolling column, which gave the mission no height at all, and switching layouts on rotation
                 // (or when a keyboard changed the window's shape) threw away the mission in progress.
                 Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 8.dp)) {
-                    MissionTopBar(session, settings, now, mode, onBack = { mode = RingMode.Home })
+                    MissionTopBar(
+                        session = session,
+                        settings = settings,
+                        now = now,
+                        mode = mode,
+                        textColor = headerTextColor,
+                        onBack = { mode = RingMode.Home },
+                        onExitTest = if (session.isTest) actions.onExitTest else null,
+                    )
                     Controls(session, settings, now, mode, { mode = it }, actions, missionContent, onBottom, Modifier.weight(1f))
                 }
             } else if (wide) {
                 Row(Modifier.fillMaxSize().padding(24.dp), horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                     Column(Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
-                        Header(session, settings, now)
+                        Header(session, settings, now, textColor = headerTextColor, onExitTest = if (session.isTest) actions.onExitTest else null)
                     }
                     Column(Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
                         Controls(session, settings, now, mode, { mode = it }, actions, missionContent, onBottom)
@@ -247,7 +290,7 @@ fun RingScreen(
                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = viewport).padding(horizontal = 24.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Header(session, settings, now, compact = false)
+                    Header(session, settings, now, compact = false, textColor = headerTextColor, onExitTest = if (session.isTest) actions.onExitTest else null)
                     Controls(session, settings, now, mode, { mode = it }, actions, missionContent, onBottom)
                 }
             }
@@ -256,32 +299,74 @@ fun RingScreen(
 }
 
 @Composable
-private fun Header(session: RingSession, settings: AppSettings, now: Long, compact: Boolean = false) {
+private fun Header(
+    session: RingSession,
+    settings: AppSettings,
+    now: Long,
+    compact: Boolean = false,
+    textColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    onExitTest: (() -> Unit)? = null,
+) {
     val is24 = rememberIs24Hour(settings.timeFormat)
     val zoned = java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault())
     val (digits, suffix) = TimeText.parts(zoned.toLocalTime(), is24)
     val scheme = MaterialTheme.colorScheme
+    val elapsedMinutes = ((now - session.scheduledAt).coerceAtLeast(0L) / 60_000L).toInt()
+    val showTimePressure = settings.voiceTimePressure && !session.isTimer && session.phase != RingPhase.SUNRISE && elapsedMinutes >= 1
+
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (session.isTest && onExitTest != null) {
+            FilledTonalButton(
+                onClick = onExitTest,
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = scheme.errorContainer.copy(alpha = 0.92f),
+                    contentColor = scheme.onErrorContainer,
+                ),
+                modifier = Modifier.padding(bottom = 10.dp).heightIn(min = 48.dp).testTag("ring_exit_test_btn"),
+            ) {
+                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.padding(end = 6.dp).size(18.dp))
+                Text(stringResource(R.string.ring_exit_test), style = MaterialTheme.typography.labelLarge)
+            }
+        }
         // Wraps instead of running off the edge when two badges meet a large font.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             badgeTexts(session).forEach { Badge(it) }
+            if (showTimePressure) {
+                Surface(
+                    shape = CircleShape,
+                    color = scheme.errorContainer.copy(alpha = 0.92f),
+                    contentColor = scheme.onErrorContainer,
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(Icons.Outlined.Timer, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Text(
+                            stringResource(R.string.ring_time_pressure_badge, elapsedMinutes),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
+            }
         }
         if (session.phase == RingPhase.SUNRISE) {
-            Text(stringResource(R.string.ring_sunrise), style = MaterialTheme.typography.titleMedium, color = scheme.onPrimaryContainer, modifier = Modifier.padding(top = 8.dp))
+            Text(stringResource(R.string.ring_sunrise), style = MaterialTheme.typography.titleMedium, color = textColor, modifier = Modifier.padding(top = 8.dp))
         }
-        Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(top = if (compact) 4.dp else 32.dp)) {
+        Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(top = if (compact) 4.dp else 28.dp)) {
             AnimatedClockText(
                 digits,
                 if (compact) ClockType.Card else ClockType.Hero,
-                color = scheme.onPrimaryContainer,
+                color = textColor,
                 spokenText = TimeText.format(zoned.toLocalTime(), is24),
             )
             if (suffix.isNotEmpty()) {
-                Text(suffix, style = ClockType.CardSuffix, color = scheme.onPrimaryContainer, modifier = Modifier.padding(start = 8.dp, bottom = if (compact) 10.dp else 22.dp))
+                Text(suffix, style = ClockType.CardSuffix, color = textColor, modifier = Modifier.padding(start = 8.dp, bottom = if (compact) 10.dp else 22.dp))
             }
         }
         if (!compact) {
-            Text(Formatters.fullDate(zoned), style = MaterialTheme.typography.titleMedium, color = scheme.onPrimaryContainer.copy(alpha = 0.85f))
+            Text(Formatters.fullDate(zoned), style = MaterialTheme.typography.titleMedium, color = textColor.copy(alpha = 0.88f))
         }
         val title = when {
             session.isTimer -> session.alarm.label.ifBlank { stringResource(R.string.ring_timer_done) }
@@ -292,9 +377,32 @@ private fun Header(session: RingSession, settings: AppSettings, now: Long, compa
             // the room the mission needs.
             Text(
                 title, style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
-                color = scheme.onPrimaryContainer, textAlign = TextAlign.Center, modifier = Modifier.padding(top = if (compact) 4.dp else 12.dp),
+                color = textColor, textAlign = TextAlign.Center, modifier = Modifier.padding(top = if (compact) 4.dp else 12.dp),
                 maxLines = if (compact) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (!compact && settings.customVoiceReminder.isNotBlank()) {
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = Color.Black.copy(alpha = 0.32f),
+                contentColor = Color.White,
+                modifier = Modifier.padding(top = 12.dp).widthIn(max = 360.dp),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Outlined.Campaign, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
+                    Text(
+                        settings.customVoiceReminder,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
         }
     }
 }
@@ -338,7 +446,15 @@ private fun Badge(text: String) {
  * mission keeps the height it needs (a maths keypad, a puzzle board) even on a small phone.
  */
 @Composable
-private fun MissionTopBar(session: RingSession, settings: AppSettings, now: Long, mode: RingMode, onBack: () -> Unit) {
+private fun MissionTopBar(
+    session: RingSession,
+    settings: AppSettings,
+    now: Long,
+    mode: RingMode,
+    textColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    onBack: () -> Unit,
+    onExitTest: (() -> Unit)? = null,
+) {
     val is24 = rememberIs24Hour(settings.timeFormat)
     val time = TimeText.format(java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault()).toLocalTime(), is24)
     val scheme = MaterialTheme.colorScheme
@@ -351,18 +467,31 @@ private fun MissionTopBar(session: RingSession, settings: AppSettings, now: Long
     )
     val notes = (listOf(purpose) + badgeTexts(session)).joinToString(" · ")
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, null, Modifier.padding(end = 8.dp))
+        TextButton(onClick = onBack, colors = ButtonDefaults.textButtonColors(contentColor = textColor)) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, null, Modifier.padding(end = 6.dp))
             Text(stringResource(R.string.action_back))
+        }
+        if (session.isTest && onExitTest != null) {
+            FilledTonalButton(
+                onClick = onExitTest,
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = scheme.errorContainer.copy(alpha = 0.92f),
+                    contentColor = scheme.onErrorContainer,
+                ),
+                modifier = Modifier.padding(start = 4.dp).heightIn(min = 48.dp).testTag("ring_mission_exit_test_btn"),
+            ) {
+                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.padding(end = 4.dp).size(16.dp))
+                Text(stringResource(R.string.ring_exit_test), style = MaterialTheme.typography.labelMedium)
+            }
         }
         Column(Modifier.weight(1f).padding(start = 8.dp), horizontalAlignment = Alignment.End) {
             Text(
                 listOfNotNull(time, session.alarm.label.takeIf { it.isNotBlank() }).joinToString(" · "),
-                style = MaterialTheme.typography.titleLarge, color = scheme.onPrimaryContainer,
+                style = MaterialTheme.typography.titleLarge, color = textColor,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(
-                notes, style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer.copy(alpha = 0.85f),
+                notes, style = MaterialTheme.typography.labelLarge, color = textColor.copy(alpha = 0.86f),
                 textAlign = TextAlign.End, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -514,15 +643,44 @@ private fun Controls(
  */
 @Composable
 private fun MissionMute(session: RingSession, onMute: () -> Unit, hintColor: Color) {
-    val budget = session.alarm.antiOversleep.muteBudget
-    if (budget <= 0 || !session.hasMissions) return
-    val left = (budget - session.mutesUsed).coerceAtLeast(0)
     val elapsed by produceState(android.os.SystemClock.elapsedRealtime()) {
         while (true) {
             delay(500)
             value = android.os.SystemClock.elapsedRealtime()
         }
     }
+    val autoQuietMs = session.missionQuietUntil - elapsed
+    if (autoQuietMs > 0L) {
+        val secLeft = ((autoQuietMs + 999L) / 1000L).toInt().coerceAtLeast(1)
+        val progress = (autoQuietMs / 15_000f).coerceIn(0f, 1f)
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = Color.Black.copy(alpha = 0.30f),
+            contentColor = hintColor,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("mission_auto_mute_card"),
+        ) {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.AutoMirrored.Filled.VolumeOff, contentDescription = null, tint = hintColor, modifier = Modifier.size(18.dp))
+                    Text(
+                        stringResource(R.string.ring_auto_muted_solving, secLeft),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = hintColor,
+                    )
+                }
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    trackColor = hintColor.copy(alpha = 0.22f),
+                )
+            }
+        }
+        return
+    }
+    val budget = session.alarm.antiOversleep.muteBudget
+    if (budget <= 0 || !session.hasMissions) return
+    val left = (budget - session.mutesUsed).coerceAtLeast(0)
     val mutedFor = session.silencedUntil - elapsed
     val seconds = (RingPolicy.muteMs(session) / 1000).toInt()
     val haptics = LocalWakeHaptics.current

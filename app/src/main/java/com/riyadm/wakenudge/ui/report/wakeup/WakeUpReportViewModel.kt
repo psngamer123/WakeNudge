@@ -14,7 +14,10 @@ import com.riyadm.wakenudge.domain.repository.HistoryRepository
 import com.riyadm.wakenudge.domain.repository.SettingsRepository
 import com.riyadm.wakenudge.domain.repository.WakeCheckRepository
 import com.riyadm.wakenudge.domain.stats.HowItWent
+import com.riyadm.wakenudge.domain.stats.MorningClockHighlights
+import com.riyadm.wakenudge.domain.stats.ReportOutcomeFilter
 import com.riyadm.wakenudge.domain.stats.WakeDayReport
+import com.riyadm.wakenudge.domain.stats.WakeEventFilter
 import com.riyadm.wakenudge.domain.stats.WakeReportCalculator
 import com.riyadm.wakenudge.domain.stats.WakeStats
 import com.riyadm.wakenudge.domain.stats.WakeStatsCalculator
@@ -47,6 +50,8 @@ data class WakeUpReportUiState(
     val isThisWeek: Boolean = true,
     val canGoNext: Boolean = false,
     val stats: WakeStats? = null,
+    val highlights: MorningClockHighlights = MorningClockHighlights(),
+    val outcomeFilter: ReportOutcomeFilter = ReportOutcomeFilter.ALL,
     val pendingChecks: List<PendingCheck> = emptyList(),
     val howToday: HowItWent = HowItWent(),
     val howWeek: HowItWent = HowItWent(),
@@ -68,6 +73,7 @@ class WakeUpReportViewModel @Inject constructor(
 
     private val weekOffset = MutableStateFlow(0)
     private val selectedDay = MutableStateFlow<LocalDate?>(null)
+    private val outcomeFilter = MutableStateFlow(ReportOutcomeFilter.ALL)
 
     val state: StateFlow<WakeUpReportUiState> = combine(
         history.observeSince(time.nowMillis() - HISTORY_WINDOW_MS),
@@ -77,6 +83,7 @@ class WakeUpReportViewModel @Inject constructor(
         weekOffset,
         selectedDay,
         escapeAudit.events,
+        outcomeFilter,
     ) { args ->
         @Suppress("UNCHECKED_CAST")
         build(
@@ -87,33 +94,39 @@ class WakeUpReportViewModel @Inject constructor(
             args[4] as Int,
             args[5] as LocalDate?,
             args[6] as List<EscapeEvent>,
+            args[7] as ReportOutcomeFilter,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WakeUpReportUiState())
 
     private fun build(
-        events: List<AlarmEvent>,
+        rawEvents: List<AlarmEvent>,
         checks: List<WakeCheck>,
         alarmList: List<Alarm>,
         settings: AppSettings,
         offset: Int,
         selected: LocalDate?,
         escapeEvents: List<EscapeEvent>,
+        filter: ReportOutcomeFilter,
     ): WakeUpReportUiState {
+        // Strictly exclude countdown timers or non-alarm records from all morning reports.
+        val alarmOnlyEvents = WakeEventFilter.excludeTimers(rawEvents)
+        val filteredEvents = WakeEventFilter.filterByOutcome(alarmOnlyEvents, filter)
+
         val now = time.now()
         val zone = now.zone
         val today = now.toLocalDate()
         val firstDay = settings.firstDayOfWeek(WeekFields.of(Locale.getDefault()).firstDayOfWeek)
         val thisWeekStart = WakeReportCalculator.weekStart(today, firstDay)
         val weekStart = thisWeekStart.plusWeeks(offset.toLong())
-        // The zone in force now is the best record available for past rings; durations stay epoch-based.
-        val week = WakeReportCalculator.weekReport(events, weekStart, zone)
-        val stats = WakeStatsCalculator.compute(events, zone)
+        val week = WakeReportCalculator.weekReport(filteredEvents, weekStart, zone)
+        val stats = WakeStatsCalculator.compute(alarmOnlyEvents, zone)
+        val highlights = WakeEventFilter.highlights(alarmOnlyEvents)
         val labels = alarmList.associate { it.id to it.label }
         val needsProof = alarmList.filter { it.wakeCheck.requireProof }.map { it.id }.toSet()
-        val todays = events.filter { Instant.ofEpochMilli(it.firedAt).atZone(zone).toLocalDate() == today }
+        val todays = alarmOnlyEvents.filter { Instant.ofEpochMilli(it.firedAt).atZone(zone).toLocalDate() == today }
         val weekStartDate = today.minusDays(6)
-        val lastWeek = events.filter { !Instant.ofEpochMilli(it.firedAt).atZone(zone).toLocalDate().isBefore(weekStartDate) }
-        val daily = selected?.let { WakeReportCalculator.dayReport(events, it, zone) }
+        val lastWeek = alarmOnlyEvents.filter { !Instant.ofEpochMilli(it.firedAt).atZone(zone).toLocalDate().isBefore(weekStartDate) }
+        val daily = selected?.let { WakeReportCalculator.dayReport(filteredEvents, it, zone) }
         return WakeUpReportUiState(
             loaded = true,
             settings = settings,
@@ -124,6 +137,8 @@ class WakeUpReportViewModel @Inject constructor(
             isThisWeek = offset == 0,
             canGoNext = offset < 0,
             stats = stats,
+            highlights = highlights,
+            outcomeFilter = filter,
             pendingChecks = checks.map { PendingCheck(it, labels[it.alarmId].orEmpty(), cancellable = it.alarmId !in needsProof) },
             howToday = HowItWent.of(todays),
             howWeek = HowItWent.of(lastWeek),
@@ -131,6 +146,10 @@ class WakeUpReportViewModel @Inject constructor(
             selectedDay = selected,
             escapeEvents = escapeEvents,
         )
+    }
+
+    fun setOutcomeFilter(filter: ReportOutcomeFilter) {
+        outcomeFilter.value = filter
     }
 
     fun previousWeek() {

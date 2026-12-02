@@ -92,9 +92,37 @@ class Rehearsals @Inject constructor(
         return at
     }
 
+    /** Prepares the rehearsal copy and returns a direct [RingRequest] when launching from the foreground. */
+    fun prepareDirect(alarm: Alarm): com.riyadm.wakenudge.engine.RingRequest {
+        val now = time.nowMillis()
+        runtime.testAlarmJson = WakeJson.instance.encodeToString(Alarm.serializer(), copyFor(alarm))
+        record.begin(alarm.id)
+        diagnostics.info("Protection", "rehearsal of alarm ${alarm.id} started directly from foreground")
+        return com.riyadm.wakenudge.engine.RingRequest(
+            alarmId = RingIds.TEST_ALARM_ID,
+            eventId = -1L,
+            scheduledAt = now,
+            kind = com.riyadm.wakenudge.engine.RingKind.TEST,
+        )
+    }
+
     companion object {
         const val DELAY_SECONDS = 5
         const val TIMEOUT_MINUTES = 10
+        const val QUICK_REHEARSAL_ALARM_ID = 9_999_999L
+
+        /** Built-in lightweight rehearsal alarm so Step 5 works even before creating a mission alarm. */
+        fun quickDemoAlarm(label: String): Alarm = Alarm(
+            id = QUICK_REHEARSAL_ALARM_ID,
+            label = label,
+            missions = listOf(
+                com.riyadm.wakenudge.domain.model.MissionConfig(
+                    type = com.riyadm.wakenudge.domain.model.MissionType.MATH,
+                    difficulty = com.riyadm.wakenudge.domain.model.Difficulty.EASY,
+                    count = 1,
+                ),
+            ),
+        )
 
         /** The ring a rehearsal plays: the alarm as it is, minus what a trial must not have. */
         fun copyFor(alarm: Alarm): Alarm = alarm.copy(

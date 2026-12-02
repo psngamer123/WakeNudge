@@ -158,10 +158,14 @@ class MissionPickerTest {
     }
 
     @Test fun `new missions append to the list, so what older files and rows hold keeps its meaning`() {
-        assertEquals(MissionType.SEQUENCE_SORT, MissionType.entries.last())
+        assertEquals(MissionType.BALANCE_HOLD, MissionType.entries.last())
         assertTrue(MissionType.BREATHE in MissionType.entries)
         assertTrue(MissionType.STROOP_COLOR in MissionType.entries)
         assertTrue(MissionType.SEQUENCE_SORT in MissionType.entries)
-        assertEquals(16, MissionType.entries.size)
+        assertTrue(MissionType.WORD_SCRAMBLE in MissionType.entries)
+        assertTrue(MissionType.ODD_ONE_OUT in MissionType.entries)
+        assertTrue(MissionType.EQUATION_TRUE_FALSE in MissionType.entries)
+        assertTrue(MissionType.BALANCE_HOLD in MissionType.entries)
+        assertEquals(20, MissionType.entries.size)
     }
 }

@@ -17,21 +17,30 @@ class VoiceAnnouncer(
     private val onProblem: (String) -> Unit,
 ) {
     private var tts: TextToSpeech? = null
-    private var ready = false
-    private var failed = false
-    private var queued: String? = null
+    @Volatile private var ready = false
+    @Volatile private var failed = false
+    @Volatile private var closed = false
+    @Volatile private var queued: String? = null
     private val appContext = context.applicationContext
 
     init {
         tts = TextToSpeech(appContext) { status ->
+            if (closed) {
+                runCatching { tts?.stop(); tts?.shutdown() }
+                tts = null
+                queued = null
+                return@TextToSpeech
+            }
             if (status != TextToSpeech.SUCCESS) {
                 failed = true
+                queued = null
                 onProblem("TextToSpeech init failed ($status)")
             } else {
                 configure()
                 ready = true
-                queued?.let { speak(it) }
+                val pending = queued
                 queued = null
+                if (!closed && pending != null) speak(pending)
             }
         }
     }
@@ -53,7 +62,7 @@ class VoiceAnnouncer(
         }.getOrNull()
         if (offline != null) engine.voice = offline
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) = onSpeaking(true)
+            override fun onStart(utteranceId: String?) { if (!closed) onSpeaking(true) }
             override fun onDone(utteranceId: String?) = onSpeaking(false)
 
             @Deprecated("Deprecated in Java")
@@ -62,7 +71,7 @@ class VoiceAnnouncer(
     }
 
     fun speak(text: String) {
-        if (failed) return
+        if (failed || closed || text.isBlank()) return
         if (!ready) {
             queued = text
             return
@@ -71,13 +80,22 @@ class VoiceAnnouncer(
         if (result != TextToSpeech.SUCCESS) onProblem("TTS speak failed ($result)")
     }
 
+    /** Immediately silences any in-flight or queued speech without destroying the TTS engine. */
+    fun stopSpeaking() {
+        queued = null
+        runCatching { tts?.stop() }
+        onSpeaking(false)
+    }
+
     fun shutdown() {
+        closed = true
+        queued = null
+        ready = false
         runCatching {
             tts?.stop()
             tts?.shutdown()
         }
         tts = null
-        ready = false
         onSpeaking(false)
     }
 }

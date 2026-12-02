@@ -667,9 +667,35 @@ class RingController @Inject constructor(
     }
 
     /** Something happened in a mission (an answer, a tap on its board, a scan, a step): it calms the alarm and keeps a mute going. */
-    fun noteProgress() {
+    fun noteProgress() = noteMissionProgress(autoMute = false)
+
+    /**
+     * Records mission activity; when [autoMute] is enabled, silently holds alarm audio and TTS for
+     * 15 seconds of active solving without consuming the alarm's manual mute budget.
+     */
+    fun noteMissionProgress(autoMute: Boolean) {
         val now = time.elapsedMillis()
-        store.update { s -> calmed(s, now).let { if (now - it.lastProgressAt < 1_000) it else it.copy(lastProgressAt = now) } }
+        store.update { s ->
+            val base = calmed(s, now).let { if (now - it.lastProgressAt < 1_000) it else it.copy(lastProgressAt = now) }
+            if (autoMute && !s.isTimer && s.phase == RingPhase.RINGING) {
+                base.copy(missionQuietUntil = now + 15_000L)
+            } else {
+                base
+            }
+        }
+    }
+
+    /** Called when the user opens a mission stage; silences audio immediately when auto-mute is enabled. */
+    fun enterMissionAudioQuiet(autoMute: Boolean) {
+        if (!autoMute) return
+        val now = time.elapsedMillis()
+        store.update { s ->
+            if (!s.isTimer && s.phase == RingPhase.RINGING) {
+                s.copy(missionQuietUntil = now + 15_000L, lastProgressAt = maxOf(s.lastProgressAt, now))
+            } else {
+                s
+            }
+        }
     }
 
     private fun calmed(s: RingSession, now: Long): RingSession {
@@ -724,6 +750,7 @@ class RingController @Inject constructor(
         val s = store.current ?: return
         val now = time.elapsedMillis()
         if (s.silencedUntil in 1..now) store.update { it.copy(silencedUntil = 0, muteStartedAt = 0) }
+        if (s.missionQuietUntil in 1..now) store.update { it.copy(missionQuietUntil = 0) }
         // A mute is for doing the mission in peace: without progress it ends early, and touching the screen does not count.
         if (s.silencedUntil > now && s.muteStartedAt > 0 && now - maxOf(s.muteStartedAt, s.lastProgressAt) >= RingPolicy.MUTE_IDLE_MS) {
             store.update { it.copy(silencedUntil = 0, muteStartedAt = 0) }
@@ -826,6 +853,16 @@ class RingController @Inject constructor(
         }
         endSession(s, AlarmOutcome.EMERGENCY_STOPPED)
         diagnostics.warn("Ring", "alarm ${s.alarm.id} ended by emergency stop")
+        true
+    }
+
+    /** Immediate 1-tap exit available exclusively during Test/Preview alarms; never counts as a finished rehearsal. */
+    suspend fun exitTestAlarm(target: RingTarget? = null): Boolean = mutex.withLock {
+        val s = store.current ?: return@withLock false
+        if (!s.isTest) return@withLock false
+        if (target != null && !target.matches(s)) return@withLock false
+        endSession(s, AlarmOutcome.EMERGENCY_STOPPED)
+        diagnostics.info("Ring", "test alarm ${s.alarm.id} exited immediately by user")
         true
     }
 

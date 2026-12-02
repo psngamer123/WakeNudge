@@ -148,8 +148,10 @@ class RingActivity : ComponentActivity() {
                             onWayOutStep = controller::noteWayOutStep,
                             onEmergencyCall = { emergencyCall(this, controller, RingTarget.of(current)) },
                             onFallbackUsed = controller::noteFallbackUsed,
-                            onMissionInput = controller::noteProgress,
+                            onMissionInput = { controller.noteMissionProgress(s.autoMuteDuringMission) },
                             onMute = { controller.muteForMission(RingTarget.of(current), RingProof.Gesture) },
+                            onExitTest = { lifecycleScope.launch { controller.exitTestAlarm(RingTarget.of(current)) } },
+                            onEnterMissionMode = { controller.enterMissionAudioQuiet(s.autoMuteDuringMission) },
                         ),
                         missionContent = { missions, onInteraction, onProgress, onComplete, first ->
                             RingMissionContent(missions, onInteraction, onProgress, onComplete, first)

@@ -202,4 +202,198 @@
     <string name="compat_export_ok">Horario exportado</string>
     <string name="compat_export_err">No se pudo exportar el archivo</string>
     <string name="compat_copied">Horario copiado</string>
+
+    <!-- v1.5 Voz, presión de tiempo, autosilencio y salida rápida -->
+    <string name="voice_time_pressure_spoken">Han pasado %1$d minutos desde tu alarma</string>
+    <string name="ring_exit_test">Salir de prueba</string>
+    <string name="ring_time_pressure_badge">+%1$d min</string>
+    <string name="ring_auto_muted_solving">Silenciado mientras resuelves · %1$ds</string>
+
+    <!-- v1.5 Antitrampas (Pasos, Sentadillas, Postura y Cámara) -->
+    <string name="mission_anticheat_step_burst">Pico del sensor filtrado — da pasos reales y constantes</string>
+    <string name="mission_anticheat_flat_in_bed">Sostén el celular vertical y levántate de la cama para contar</string>
+    <string name="mission_anticheat_covered_blanket">Destapa el celular (se detectó cobija o bolsillo)</string>
+    <string name="mission_anticheat_camera_static">Muévete en un cuarto iluminado para validar con cámara</string>
+    <string name="mission_anticheat_posture_ok">Postura de pie verificada</string>
+    <string name="mission_anticheat_standard_mode">Modo de sensor estándar</string>
+    <string name="mission_anticheat_camera_chip">Validar cámara</string>
+    <string name="mission_anticheat_camera_active_hint">La cámara verifica luz y movimiento real</string>
+
+    <!-- v1.5 Pistas de rango en Matemáticas -->
+    <string name="mission_math_hint_action">Pista de rango</string>
+    <string name="mission_math_hint_more">Más detalle</string>
+    <string name="mission_math_hint_shown">Pista activa</string>
+    <string name="mission_math_hint_even">par</string>
+    <string name="mission_math_hint_odd">impar</string>
+    <string name="mission_math_hint_range">Pista: el resultado está entre %1$d y %2$d</string>
+    <string name="mission_math_hint_detail">Entre %1$d y %2$d · termina en %3$d (%4$s)</string>
+
+    <!-- v1.5 Solución pasos 5 y 6 de Protección -->
+    <string name="protection_rehearsal_starting_now">Iniciando alarma de prueba…</string>
+    <string name="protection_quick_rehearsal_label">Prueba rápida</string>
+    <string name="protection_rehearsal_quick_hint">¿Aún no tienes una alarma con misión? Haz una prueba rápida en 1 toque para activar los pasos 5 y 6.</string>
+    <string name="protection_rehearsal_quick_action">Hacer prueba rápida</string>
+    <string name="protection_admin_unlock_action">Completar paso 5 ahora</string>
+
+    <!-- v1.5 Fondos de alarma y personalización -->
+    <string name="wallpaper_aurora">Pulso Aurora</string>
+    <string name="wallpaper_sunrise">Horizonte Alba</string>
+    <string name="wallpaper_ocean">Océano Profundo</string>
+    <string name="wallpaper_neon">Onda Neón</string>
+    <string name="wallpaper_forest">Niebla Bosque</string>
+    <string name="wallpaper_gold">Oro Nocturno</string>
+    <string name="wallpaper_cyber">Red Ciber</string>
+    <string name="wallpaper_custom_photo">Mi foto</string>
+    <string name="section_alarm_wallpapers">Fondos de alarma y posponer</string>
+    <string name="section_mission_experience">Misiones, audio y antitrampas</string>
+    <string name="opt_alarm_wallpaper">Fondo de alarma</string>
+    <string name="opt_alarm_wallpaper_hint">Fondo animado expresivo o una foto de tu galería al sonar la alarma.</string>
+    <string name="opt_snooze_wallpaper">Fondo en inicio y posponer</string>
+    <string name="opt_snooze_wallpaper_hint">Muestra tu fondo elegido en la tarjeta principal y en alarmas pospuestas.</string>
+    <string name="opt_backup_sound">Sonido de respaldo</string>
+    <string name="opt_backup_sound_hint">Tono distinto para alarmas de respaldo y capas de refuerzo.</string>
+    <string name="opt_auto_mute_mission">Silenciar mientras resuelves</string>
+    <string name="opt_auto_mute_mission_hint">Silencia sonido y voz mientras avanzas en la prueba; se reanuda si te detienes 15 s.</string>
+    <string name="opt_math_hints">Pistas de rango en cálculo</string>
+    <string name="opt_math_hints_hint">Muestra un botón de pista con el rango aproximado del resultado.</string>
+    <string name="opt_strict_bed_anticheat">Antitrampas estricto fuera de cama</string>
+    <string name="opt_strict_bed_anticheat_hint">Bloquea pasos o sentadillas acostado o bajo la cobija y filtra picos falsos del sensor.</string>
+    <string name="opt_camera_assist_anticheat">Asistencia visual con cámara</string>
+    <string name="opt_camera_assist_anticheat_hint">Verifica movimiento real y luz ambiental con la cámara en Pasos y Sentadillas.</string>
+    <string name="opt_time_pressure">Presión de hora</string>
+    <string name="opt_time_pressure_hint">Muestra y anuncia cuántos minutos han pasado desde tu hora programada.</string>
+    <string name="opt_custom_voice_reminder">Recordatorio de etiqueta en voz</string>
+    <string name="opt_custom_voice_reminder_hint">Ej. Toma agua y estira al levantarte</string>
+    <string name="edit_badge_auto_mute">Autosilencio</string>
+    <string name="edit_badge_anticheat">Antitrampas</string>
+    <string name="edit_badge_time_pressure">Presión de hora</string>
+
+    <!-- v1.6 Nuevas misiones (Ordenar palabra, El intruso, Verdadero/Falso, Equilibrio) -->
+    <string name="mission_title_word">Ordenar palabra</string>
+    <string name="mission_desc_word">Ordena las letras de palabras matutinas para activar tu mente.</string>
+    <string name="mission_title_odd">El intruso</string>
+    <string name="mission_desc_odd">Encuentra el único símbolo diferente en la cuadrícula para enfocar la vista.</string>
+    <string name="mission_title_equation">Cálculo verdadero o falso</string>
+    <string name="mission_desc_equation">Verifica ecuaciones rápido; cada fallo añade una ronda extra.</string>
+    <string name="mission_title_balance">Mantener equilibrio</string>
+    <string name="mission_desc_balance">Mantén la burbuja de nivel estable dentro del aro objetivo.</string>
+
+    <string-array name="mission_word_scramble_words">
+        <item>ALBA</item>
+        <item>VIDA</item>
+        <item>META</item>
+        <item>PASO</item>
+        <item>SOLAR</item>
+        <item>RITMO</item>
+        <item>PULSO</item>
+        <item>CALMA</item>
+        <item>BRISA</item>
+        <item>ACTIVO</item>
+        <item>BRILLO</item>
+        <item>AVANZA</item>
+        <item>MAÑANA</item>
+        <item>ENERGIA</item>
+        <item>ENFOQUE</item>
+        <item>SONRISA</item>
+        <item>CAMINAR</item>
+        <item>AMANECER</item>
+    </string-array>
+    <string name="mission_word_progress">Palabra %1$d de %2$d</string>
+    <string name="mission_word_prompt">Ordena la palabra</string>
+    <string name="mission_word_hint">Empieza con «%1$s»</string>
+    <string name="mission_word_shuffle">Mezclar letras</string>
+
+    <string name="mission_odd_progress">Ronda %1$d de %2$d</string>
+    <string name="mission_odd_prompt">Encuentra el símbolo diferente</string>
+    <string name="mission_odd_hint">Toca la única ficha distinta al resto</string>
+    <string name="mission_odd_tile_unique">Símbolo único</string>
+    <string name="mission_odd_tile_same">Símbolo repetido</string>
+
+    <string name="mission_equation_progress">Verificación %1$d de %2$d</string>
+    <string name="mission_equation_prompt">¿Es correcta esta ecuación?</string>
+    <string name="mission_equation_hint">Decide rápido sin adivinar</string>
+    <string name="mission_equation_wrong_penalty">Incorrecto — se añadió una ronda extra</string>
+    <string name="mission_equation_true">Verdadero</string>
+    <string name="mission_equation_false">Falso</string>
+
+    <string name="mission_balance_progress">Objetivo %1$d de %2$d</string>
+    <string name="mission_balance_prompt">Mantén quieta la burbuja</string>
+    <string name="mission_balance_hint_tilt">Inclina el teléfono suavemente hasta fijar la burbuja en el aro</string>
+    <string name="mission_balance_hint_touch">Arrastra la burbuja y mantenla dentro del aro objetivo</string>
+    <string name="mission_balance_steady">Mantén estable… %1$d%%</string>
+    <string name="mission_balance_move">Centra la burbuja · %1$d%%</string>
+
+    <!-- v1.6 Temporizador y Cronómetro mejorados -->
+    <string name="timer_ms_chip">.000</string>
+    <string name="timer_customize_title">Estilo del temporizador</string>
+    <string name="timer_empty_headline">Temporizadores de precisión</string>
+    <string name="timer_empty_hint">Inicia un acceso rápido abajo o crea un temporizador personalizado con milisegundos.</string>
+    <string name="timer_ends_at">Termina a las %1$s</string>
+    <string name="timer_show_ms_title">Mostrar milisegundos (.000)</string>
+    <string name="timer_show_ms_hint">Muestra precisión de tres dígitos en los temporizadores activos.</string>
+    <string name="timer_style_section">Estilo visual</string>
+    <string name="timer_accent_section">Color de acento</string>
+    <string name="timer_style_wavy">Anillo ondulado</string>
+    <string name="timer_style_dial">Dial segmentado</string>
+    <string name="timer_style_neon">Neón digital</string>
+    <string name="timer_style_minimal">Tarjeta minimal</string>
+    <string name="timer_accent_theme">Tema de la app</string>
+    <string name="timer_accent_cyan">Cian eléctrico</string>
+    <string name="timer_accent_amber">Ámbar solar</string>
+    <string name="timer_accent_emerald">Esmeralda</string>
+    <string name="timer_accent_crimson">Carmesí</string>
+    <string name="stopwatch_average">Promedio</string>
+    <string name="stopwatch_laps_total">Vueltas</string>
+
+    <!-- v1.6 Reloj mundial mejorado -->
+    <string name="clock_style_analog">Analógico + Digital</string>
+    <string name="clock_style_digital">Digital</string>
+    <string name="clock_style_compact">Compacto</string>
+    <string name="clock_phase_dawn">Amanecer</string>
+    <string name="clock_phase_day">Día</string>
+    <string name="clock_phase_dusk">Atardecer</string>
+    <string name="clock_phase_night">Noche</string>
+    <string name="clock_region_america">América</string>
+    <string name="clock_region_europe">Europa</string>
+    <string name="clock_region_asia">Asia</string>
+    <string name="clock_region_pacific">Pacífico</string>
+    <string name="clock_region_africa">África</string>
+
+    <!-- v1.6 Informes matutinos sin temporizadores -->
+    <string name="report_alarms_only_badge">Solo alarmas · sin temporizadores</string>
+    <string name="report_filter_all">Todas</string>
+    <string name="report_filter_clean">Limpias</string>
+    <string name="report_filter_snoozed">Pospuestas</string>
+    <string name="report_filter_missed">Perdidas</string>
+    <string name="report_metric_clean_rate">Tasa limpia</string>
+    <string name="report_metric_clean_wakes">Limpias</string>
+    <string name="report_metric_snoozed">Pospuestas</string>
+    <string name="report_metric_missed">Perdidas</string>
+
+    <!-- v1.6 Calibración de cámara de detección -->
+    <string name="cam_cal_title">Calibración de cámara</string>
+    <string name="cam_cal_subtitle">Mide la luz de tu habitación y ajusta la detección de movimiento y coincidencia de foto.</string>
+    <string name="cam_cal_open_btn">Calibrar cámara de detección</string>
+    <string name="cam_cal_card_hint">Umbral de luz %1$d · Sensibilidad de movimiento %2$.1f</string>
+    <string name="cam_cal_quick_live">Luz %1$d · Contraste %2$d</string>
+    <string name="cam_cal_photo_offset_value">Tolerancia de coincidencia: %1$+d%%</string>
+    <string name="cam_cal_sensor_telemetry">Luz %1$d · Movimiento %2$.1f</string>
+    <string name="cam_cal_quality_dark">Muy oscuro</string>
+    <string name="cam_cal_quality_dim">Luz tenue</string>
+    <string name="cam_cal_quality_optimal">Luz óptima</string>
+    <string name="cam_cal_quality_bright">Luz intensa</string>
+    <string name="cam_cal_meter_luma">Luz ambiental (Luma)</string>
+    <string name="cam_cal_meter_contrast">Contraste de escena</string>
+    <string name="cam_cal_meter_motion">Movimiento en vivo</string>
+    <string name="cam_cal_auto_btn">Autocalibrar habitación</string>
+    <string name="cam_cal_auto_running">Midiendo luz ambiental…</string>
+    <string name="cam_cal_auto_done">Habitación calibrada</string>
+    <string name="cam_cal_permission_hint">Concede acceso a la cámara para ver luz, contraste y movimiento en tiempo real.</string>
+    <string name="cam_cal_enable_preview">Activar vista previa</string>
+    <string name="cam_cal_light_threshold">Umbral mínimo de luz</string>
+    <string name="cam_cal_motion_threshold">Sensibilidad de movimiento</string>
+    <string name="cam_cal_photo_tolerance">Tolerancia de foto</string>
+    <string name="cam_cal_auto_torch">Linterna automática en oscuridad</string>
+    <string name="cam_cal_auto_torch_hint">Enciende la linterna automáticamente si la luz ambiental es demasiado baja.</string>
+    <string name="cam_cal_reset">Restablecer calibración</string>
 </resources>

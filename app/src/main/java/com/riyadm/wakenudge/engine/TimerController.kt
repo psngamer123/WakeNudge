@@ -70,21 +70,27 @@ class TimerController @Inject constructor(
         surfaces.refreshAll()
     }
 
-    suspend fun addMinute(id: Long) = lock.withLock { addMinuteLocked(id) }
+    suspend fun addMinute(id: Long) = addDuration(id, 60_000L)
 
-    private suspend fun addMinuteLocked(id: Long) {
+    suspend fun addDuration(id: Long, deltaMs: Long) = lock.withLock { addDurationLocked(id, deltaMs) }
+
+    private suspend fun addDurationLocked(id: Long, deltaMs: Long) {
+        if (deltaMs <= 0L) return
         val timer = timers.getTimer(id) ?: return
         when (timer.state) {
             TimerState.RUNNING -> {
-                val endsAt = timer.endsAtMillis + 60_000
-                val updated = timer.copy(endsAtMillis = endsAt, durationMs = timer.durationMs + 60_000)
+                val endsAt = timer.endsAtMillis + deltaMs
+                val newDuration = (timer.durationMs + deltaMs).coerceAtMost(MAX_MS)
+                val updated = timer.copy(endsAtMillis = endsAt, durationMs = newDuration)
                 timers.save(updated)
                 pending.setExact(TriggerKind.TIMER, id, endsAt)
                 notifier.showTimerRunning(updated)
             }
-            TimerState.PAUSED, TimerState.IDLE -> timers.save(
-                timer.copy(remainingMs = timer.remainingMs + 60_000, durationMs = timer.durationMs + 60_000),
-            )
+            TimerState.PAUSED, TimerState.IDLE -> {
+                val newRemaining = (timer.remainingMs + deltaMs).coerceAtMost(MAX_MS)
+                val newDuration = (timer.durationMs + deltaMs).coerceAtMost(MAX_MS)
+                timers.save(timer.copy(remainingMs = newRemaining, durationMs = newDuration))
+            }
             TimerState.RINGING -> Unit
         }
         surfaces.refreshAll()

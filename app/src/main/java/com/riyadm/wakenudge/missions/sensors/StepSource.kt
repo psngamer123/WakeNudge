@@ -39,6 +39,13 @@ class StepCounterTracker(carried: Int = 0, baseline: Float? = null, last: Float?
     var last: Float? = last
         private set
 
+    /** True when the last hardware counter update jumped faster than human walking and was clamped. */
+    var burstClamped: Boolean = false
+        private set
+
+    private var lastCounterMs: Long = -1L
+    private var lastDetectorMs: Long = -1L
+
     val steps: Int get() = carried + ((last ?: 0f) - (baseline ?: 0f)).toInt().coerceAtLeast(0)
 
     fun onCounter(total: Float): Int {
@@ -53,8 +60,68 @@ class StepCounterTracker(carried: Int = 0, baseline: Float? = null, last: Float?
         return steps
     }
 
+    /**
+     * Hardware `TYPE_STEP_COUNTER` frequently flushes buffered pre-mission steps in a sudden jump
+     * (e.g., +15 steps in 1 second). This rate-limited overload clamps each update to realistic
+     * human cadence (max ~3.2 steps/s, max 4 steps per batch) and rebases any phantom excess.
+     */
+    fun onCounter(total: Float, elapsedMs: Long, allowCredit: Boolean = true): Int {
+        burstClamped = false
+        val base = baseline
+        val prev = last
+        if (base == null || prev == null) {
+            baseline = total
+            last = total
+            lastCounterMs = elapsedMs
+            return steps
+        }
+        if (total < prev) {
+            // Sensor rebooted or reset mid-mission: bank credited steps and re-base.
+            carried += (prev - base).toInt().coerceAtLeast(0)
+            baseline = total
+            last = total
+            lastCounterMs = elapsedMs
+            return steps
+        }
+        val rawDelta = (total - prev).toInt().coerceAtLeast(0)
+        if (rawDelta == 0) {
+            last = total
+            return steps
+        }
+        if (!allowCredit) {
+            // Posture invalid (e.g. lying flat in bed): absorb hardware delta into baseline so it never credits.
+            baseline = base + rawDelta
+            last = total
+            lastCounterMs = elapsedMs
+            return steps
+        }
+        val dtMs = if (lastCounterMs >= 0L) (elapsedMs - lastCounterMs).coerceAtLeast(100L) else 1_000L
+        val maxRealistic = ((dtMs / 1_000.0) * MAX_HUMAN_STEPS_PER_SEC).toInt().coerceIn(1, MAX_BATCH_STEPS)
+        if (rawDelta > maxRealistic) {
+            val excess = rawDelta - maxRealistic
+            baseline = base + excess
+            burstClamped = true
+        }
+        last = total
+        lastCounterMs = elapsedMs
+        return steps
+    }
+
     /** Each step-detector event is exactly one step. */
     fun onDetectorStep(): Int {
+        carried += 1
+        return steps
+    }
+
+    /** Debounced step-detector event preventing rapid vibration/bed-bounce double counts. */
+    fun onDetectorStep(elapsedMs: Long, allowCredit: Boolean = true): Int {
+        if (!allowCredit) return steps
+        if (lastDetectorMs >= 0L && elapsedMs - lastDetectorMs < MIN_STEP_INTERVAL_MS) {
+            burstClamped = true
+            return steps
+        }
+        burstClamped = false
+        lastDetectorMs = elapsedMs
         carried += 1
         return steps
     }
@@ -68,6 +135,10 @@ class StepCounterTracker(carried: Int = 0, baseline: Float? = null, last: Float?
     fun toSaved(): List<Float> = listOf(carried.toFloat(), baseline ?: Float.NaN, last ?: Float.NaN)
 
     companion object {
+        private const val MAX_HUMAN_STEPS_PER_SEC = 3.2
+        private const val MAX_BATCH_STEPS = 4
+        private const val MIN_STEP_INTERVAL_MS = 280L
+
         fun restore(saved: List<Float>): StepCounterTracker =
             StepCounterTracker(saved[0].toInt(), saved[1].takeUnless { it.isNaN() }, saved[2].takeUnless { it.isNaN() })
     }

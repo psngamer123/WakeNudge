@@ -199,4 +199,198 @@
     <string name="compat_export_ok">Файл сохранён</string>
     <string name="compat_export_err">Ошибка сохранения</string>
     <string name="compat_copied">Скопировано</string>
+
+    <!-- v1.5 Голос, давление времени, автотишина и выход из теста -->
+    <string name="voice_time_pressure_spoken">Прошло %1$d мин. после времени будильника</string>
+    <string name="ring_exit_test">Выйти из теста</string>
+    <string name="ring_time_pressure_badge">+%1$d мин</string>
+    <string name="ring_auto_muted_solving">Тишина при решении · %1$dс</string>
+
+    <!-- v1.5 Античит (Шаги, Приседания, Поза и Камера) -->
+    <string name="mission_anticheat_step_burst">Скачок датчика отфильтрован — идите ровно</string>
+    <string name="mission_anticheat_flat_in_bed">Держите телефон вертикально и встаньте с кровати</string>
+    <string name="mission_anticheat_covered_blanket">Откройте телефон (одеяло или карман)</string>
+    <string name="mission_anticheat_camera_static">Двигайтесь в освещённой комнате для проверки камерой</string>
+    <string name="mission_anticheat_posture_ok">Вертикальная поза подтверждена</string>
+    <string name="mission_anticheat_standard_mode">Стандартный режим датчика</string>
+    <string name="mission_anticheat_camera_chip">Проверка камерой</string>
+    <string name="mission_anticheat_camera_active_hint">Камера проверяет движение и свет в комнате</string>
+
+    <!-- v1.5 Подсказки диапазона в Математике -->
+    <string name="mission_math_hint_action">Подсказка диапазона</string>
+    <string name="mission_math_hint_more">Подробнее</string>
+    <string name="mission_math_hint_shown">Подсказка открыта</string>
+    <string name="mission_math_hint_even">чётное</string>
+    <string name="mission_math_hint_odd">нечётное</string>
+    <string name="mission_math_hint_range">Подсказка: ответ между %1$d и %2$d</string>
+    <string name="mission_math_hint_detail">Между %1$d и %2$d · оканчивается на %3$d (%4$s)</string>
+
+    <!-- v1.5 Защита шаги 5 и 6 -->
+    <string name="protection_rehearsal_starting_now">Запуск тестового будильника…</string>
+    <string name="protection_quick_rehearsal_label">Быстрая проверка</string>
+    <string name="protection_rehearsal_quick_hint">Нет будильника с миссией? Запустите быстрый тест в 1 касание, чтобы открыть шаги 5 и 6.</string>
+    <string name="protection_rehearsal_quick_action">Запустить быстрый тест</string>
+    <string name="protection_admin_unlock_action">Выполнить шаг 5</string>
+
+    <!-- v1.5 Обои будильника и настройка -->
+    <string name="wallpaper_aurora">Сияние</string>
+    <string name="wallpaper_sunrise">Горизонт рассвета</string>
+    <string name="wallpaper_ocean">Глубокий океан</string>
+    <string name="wallpaper_neon">Неоновая волна</string>
+    <string name="wallpaper_forest">Лесной туман</string>
+    <string name="wallpaper_gold">Ночное золото</string>
+    <string name="wallpaper_cyber">Киберсетка</string>
+    <string name="wallpaper_custom_photo">Моё фото</string>
+    <string name="section_alarm_wallpapers">Обои будильника и повтора</string>
+    <string name="section_mission_experience">Миссии, звук и античит</string>
+    <string name="opt_alarm_wallpaper">Обои будильника</string>
+    <string name="opt_alarm_wallpaper_hint">Анимированный фон или фото из галереи во время звонка.</string>
+    <string name="opt_snooze_wallpaper">Обои на главном экране и при повторе</string>
+    <string name="opt_snooze_wallpaper_hint">Показывать выбранные обои на карточке и при отложенных звонках.</string>
+    <string name="opt_backup_sound">Резервный звук</string>
+    <string name="opt_backup_sound_hint">Отдельный сигнал для резервного будильника и усиления.</string>
+    <string name="opt_auto_mute_mission">Тишина во время миссии</string>
+    <string name="opt_auto_mute_mission_hint">Отключает звук и голос, пока вы решаете; возобновляется через 15 с паузы.</string>
+    <string name="opt_math_hints">Подсказки диапазона</string>
+    <string name="opt_math_hints_hint">Показывает кнопку подсказки с диапазоном ответа в математике.</string>
+    <string name="opt_strict_bed_anticheat">Строгий античит вне кровати</string>
+    <string name="opt_strict_bed_anticheat_hint">Не засчитывает шаги и приседания лёжа или под одеялом и фильтрует скачки.</string>
+    <string name="opt_camera_assist_anticheat">Помощь камеры</string>
+    <string name="opt_camera_assist_anticheat_hint">Проверяет реальное движение и освещение в Шагах и Приседаниях.</string>
+    <string name="opt_time_pressure">Давление времени</string>
+    <string name="opt_time_pressure_hint">Показывает и озвучивает минуты после времени будильника.</string>
+    <string name="opt_custom_voice_reminder">Голосовая заметка</string>
+    <string name="opt_custom_voice_reminder_hint">Напр.: Выпей воды и сделай разминку</string>
+    <string name="edit_badge_auto_mute">Автотишина</string>
+    <string name="edit_badge_anticheat">Античит</string>
+    <string name="edit_badge_time_pressure">Давление времени</string>
+
+    <!-- v1.6 Новые миссии -->
+    <string name="mission_title_word">Анаграмма</string>
+    <string name="mission_desc_word">Соберите утренние слова из букв, чтобы разбудить мозг.</string>
+    <string name="mission_title_odd">Найди лишнее</string>
+    <string name="mission_desc_odd">Найдите единственный отличающийся символ в сетке.</string>
+    <string name="mission_title_equation">Верно или неверно</string>
+    <string name="mission_desc_equation">Быстро проверяйте равенства; ошибка добавляет раунд.</string>
+    <string name="mission_title_balance">Баланс</string>
+    <string name="mission_desc_balance">Удерживайте пузырёк уровня внутри целевого кольца.</string>
+
+    <string-array name="mission_word_scramble_words">
+        <item>УТРО</item>
+        <item>СВЕТ</item>
+        <item>ЗАРЯ</item>
+        <item>РИТМ</item>
+        <item>ШАГИ</item>
+        <item>СИЛА</item>
+        <item>ФОКУС</item>
+        <item>СТАРТ</item>
+        <item>ИСКРА</item>
+        <item>БОДРЫЙ</item>
+        <item>СОЛНЦЕ</item>
+        <item>ВОСХОД</item>
+        <item>УЛЫБКА</item>
+        <item>ЭНЕРГИЯ</item>
+        <item>РАССВЕТ</item>
+        <item>ДЫХАНИЕ</item>
+        <item>ЗАРЯДКА</item>
+        <item>ДВИЖЕНИЕ</item>
+    </string-array>
+    <string name="mission_word_progress">Слово %1$d из %2$d</string>
+    <string name="mission_word_prompt">Соберите слово</string>
+    <string name="mission_word_hint">Начинается на «%1$s»</string>
+    <string name="mission_word_shuffle">Перемешать буквы</string>
+
+    <string name="mission_odd_progress">Раунд %1$d из %2$d</string>
+    <string name="mission_odd_prompt">Найдите другой символ</string>
+    <string name="mission_odd_hint">Нажмите на единственную отличающуюся плитку</string>
+    <string name="mission_odd_tile_unique">Уникальный символ</string>
+    <string name="mission_odd_tile_same">Повторяющийся символ</string>
+
+    <string name="mission_equation_progress">Проверка %1$d из %2$d</string>
+    <string name="mission_equation_prompt">Это равенство верно?</string>
+    <string name="mission_equation_hint">Отвечайте быстро и внимательно</string>
+    <string name="mission_equation_wrong_penalty">Ошибка — добавлена ещё одна проверка</string>
+    <string name="mission_equation_true">Верно</string>
+    <string name="mission_equation_false">Неверно</string>
+
+    <string name="mission_balance_progress">Цель %1$d из %2$d</string>
+    <string name="mission_balance_prompt">Удерживайте пузырёк</string>
+    <string name="mission_balance_hint_tilt">Плавно наклоняйте телефон, чтобы удержать пузырёк в кольце</string>
+    <string name="mission_balance_hint_touch">Перетащите пузырёк и удерживайте его внутри кольца</string>
+    <string name="mission_balance_steady">Держите ровно… %1$d%%</string>
+    <string name="mission_balance_move">Совместите пузырёк · %1$d%%</string>
+
+    <!-- v1.6 Таймер и секундомер -->
+    <string name="timer_ms_chip">.000</string>
+    <string name="timer_customize_title">Стиль таймера</string>
+    <string name="timer_empty_headline">Точные таймеры</string>
+    <string name="timer_empty_hint">Запустите быстрый пресет ниже или создайте таймер с миллисекундами.</string>
+    <string name="timer_ends_at">Завершится в %1$s</string>
+    <string name="timer_show_ms_title">Показывать миллисекунды (.000)</string>
+    <string name="timer_show_ms_hint">Отображает три знака миллисекунд на активных таймерах.</string>
+    <string name="timer_style_section">Визуальный стиль</string>
+    <string name="timer_accent_section">Акцентный цвет</string>
+    <string name="timer_style_wavy">Волнистое кольцо</string>
+    <string name="timer_style_dial">Сегментный циферблат</string>
+    <string name="timer_style_neon">Неон</string>
+    <string name="timer_style_minimal">Минимал</string>
+    <string name="timer_accent_theme">Тема приложения</string>
+    <string name="timer_accent_cyan">Циан</string>
+    <string name="timer_accent_amber">Янтарь</string>
+    <string name="timer_accent_emerald">Изумруд</string>
+    <string name="timer_accent_crimson">Алый</string>
+    <string name="stopwatch_average">Средний</string>
+    <string name="stopwatch_laps_total">Круги</string>
+
+    <!-- v1.6 Мировые часы -->
+    <string name="clock_style_analog">Аналоговые + Цифровые</string>
+    <string name="clock_style_digital">Цифровые</string>
+    <string name="clock_style_compact">Компактные</string>
+    <string name="clock_phase_dawn">Рассвет</string>
+    <string name="clock_phase_day">День</string>
+    <string name="clock_phase_dusk">Закат</string>
+    <string name="clock_phase_night">Ночь</string>
+    <string name="clock_region_america">Америка</string>
+    <string name="clock_region_europe">Европа</string>
+    <string name="clock_region_asia">Азия</string>
+    <string name="clock_region_pacific">Тихий океан</string>
+    <string name="clock_region_africa">Африка</string>
+
+    <!-- v1.6 Отчёты без таймеров -->
+    <string name="report_alarms_only_badge">Только будильники · без таймеров</string>
+    <string name="report_filter_all">Все</string>
+    <string name="report_filter_clean">Чистые</string>
+    <string name="report_filter_snoozed">Отложенные</string>
+    <string name="report_filter_missed">Пропущенные</string>
+    <string name="report_metric_clean_rate">Чистые %</string>
+    <string name="report_metric_clean_wakes">Чистые</string>
+    <string name="report_metric_snoozed">Отложенные</string>
+    <string name="report_metric_missed">Пропущенные</string>
+
+    <!-- v1.6 Калибровка камеры -->
+    <string name="cam_cal_title">Калибровка камеры</string>
+    <string name="cam_cal_subtitle">Измерьте освещённость комнаты и настройте чувствительность движения и фото.</string>
+    <string name="cam_cal_open_btn">Калибровать камеру</string>
+    <string name="cam_cal_card_hint">Порог света %1$d · Чувствительность движения %2$.1f</string>
+    <string name="cam_cal_quick_live">Свет %1$d · Контраст %2$d</string>
+    <string name="cam_cal_photo_offset_value">Допуск совпадения: %1$+d%%</string>
+    <string name="cam_cal_sensor_telemetry">Свет %1$d · Движение %2$.1f</string>
+    <string name="cam_cal_quality_dark">Слишком темно</string>
+    <string name="cam_cal_quality_dim">Тусклый свет</string>
+    <string name="cam_cal_quality_optimal">Оптимальный свет</string>
+    <string name="cam_cal_quality_bright">Яркая комната</string>
+    <string name="cam_cal_meter_luma">Освещённость (Luma)</string>
+    <string name="cam_cal_meter_contrast">Контраст сцены</string>
+    <string name="cam_cal_meter_motion">Движение в кадре</string>
+    <string name="cam_cal_auto_btn">Автокалибровка комнаты</string>
+    <string name="cam_cal_auto_running">Измерение света…</string>
+    <string name="cam_cal_auto_done">Комната откалибрована</string>
+    <string name="cam_cal_permission_hint">Разрешите доступ к камере для телеметрии света, контраста и движения.</string>
+    <string name="cam_cal_enable_preview">Включить предпросмотр</string>
+    <string name="cam_cal_light_threshold">Минимальный порог света</string>
+    <string name="cam_cal_motion_threshold">Порог движения</string>
+    <string name="cam_cal_photo_tolerance">Допуск совпадения фото</string>
+    <string name="cam_cal_auto_torch">Автофонарик в темноте</string>
+    <string name="cam_cal_auto_torch_hint">Автоматически включает вспышку при слишком низкой освещённости.</string>
+    <string name="cam_cal_reset">Сбросить калибровку</string>
 </resources>

@@ -199,4 +199,198 @@
     <string name="compat_export_ok">Planning exporté</string>
     <string name="compat_export_err">Échec de l\'export</string>
     <string name="compat_copied">Planning copié</string>
+
+    <!-- v1.5 Voix, pression temporelle, silence auto et sortie test -->
+    <string name="voice_time_pressure_spoken">%1$d minutes écoulées depuis l\'alarme</string>
+    <string name="ring_exit_test">Quitter le test</string>
+    <string name="ring_time_pressure_badge">+%1$d min</string>
+    <string name="ring_auto_muted_solving">Silence pendant la mission · %1$ds</string>
+
+    <!-- v1.5 Anti-triche (Pas, Squats, Posture et Caméra) -->
+    <string name="mission_anticheat_step_burst">Pic capteur filtré — marchez régulièrement</string>
+    <string name="mission_anticheat_flat_in_bed">Tenez le téléphone droit et sortez du lit pour compter</string>
+    <string name="mission_anticheat_covered_blanket">Découvrez le téléphone (couverture ou poche détectée)</string>
+    <string name="mission_anticheat_camera_static">Bougez dans une pièce éclairée pour la caméra</string>
+    <string name="mission_anticheat_posture_ok">Posture debout vérifiée</string>
+    <string name="mission_anticheat_standard_mode">Mode capteur standard</string>
+    <string name="mission_anticheat_camera_chip">Vérif. caméra</string>
+    <string name="mission_anticheat_camera_active_hint">La caméra vérifie le mouvement et la lumière</string>
+
+    <!-- v1.5 Indices de plage en Maths -->
+    <string name="mission_math_hint_action">Indice de plage</string>
+    <string name="mission_math_hint_more">Plus de détails</string>
+    <string name="mission_math_hint_shown">Indice affiché</string>
+    <string name="mission_math_hint_even">pair</string>
+    <string name="mission_math_hint_odd">impair</string>
+    <string name="mission_math_hint_range">Indice : entre %1$d et %2$d</string>
+    <string name="mission_math_hint_detail">Entre %1$d et %2$d · finit par %3$d (%4$s)</string>
+
+    <!-- v1.5 Protection étapes 5 et 6 -->
+    <string name="protection_rehearsal_starting_now">Lancement de l\'alarme de test…</string>
+    <string name="protection_quick_rehearsal_label">Test rapide</string>
+    <string name="protection_rehearsal_quick_hint">Aucune alarme avec mission ? Lancez un test rapide pour débloquer les étapes 5 et 6.</string>
+    <string name="protection_rehearsal_quick_action">Lancer le test rapide</string>
+    <string name="protection_admin_unlock_action">Compléter l\'étape 5</string>
+
+    <!-- v1.5 Fonds d'alarme et personnalisation -->
+    <string name="wallpaper_aurora">Aurore Pulsée</string>
+    <string name="wallpaper_sunrise">Horizon Aube</string>
+    <string name="wallpaper_ocean">Océan Profond</string>
+    <string name="wallpaper_neon">Onde Néon</string>
+    <string name="wallpaper_forest">Brume Forêt</string>
+    <string name="wallpaper_gold">Or Minuit</string>
+    <string name="wallpaper_cyber">Grille Cyber</string>
+    <string name="wallpaper_custom_photo">Ma photo</string>
+    <string name="section_alarm_wallpapers">Fonds d\'alarme et rappel</string>
+    <string name="section_mission_experience">Missions, audio et anti-triche</string>
+    <string name="opt_alarm_wallpaper">Fond d\'alarme</string>
+    <string name="opt_alarm_wallpaper_hint">Fond animé expressif ou photo de galerie pendant la sonnerie.</string>
+    <string name="opt_snooze_wallpaper">Fond d\'accueil et rappel</string>
+    <string name="opt_snooze_wallpaper_hint">Affiche votre fond choisi sur la carte d\'accueil et lors des rappels.</string>
+    <string name="opt_backup_sound">Son de secours</string>
+    <string name="opt_backup_sound_hint">Son distinct pour les alarmes de secours et le renforcement.</string>
+    <string name="opt_auto_mute_mission">Silence pendant la mission</string>
+    <string name="opt_auto_mute_mission_hint">Coupe le son et la voix pendant que vous résolvez ; reprend après 15 s d\'inactivité.</string>
+    <string name="opt_math_hints">Indices de plage en calcul</string>
+    <string name="opt_math_hints_hint">Ajoute un bouton d\'indice donnant l\'intervalle du résultat.</string>
+    <string name="opt_strict_bed_anticheat">Anti-triche strict hors du lit</string>
+    <string name="opt_strict_bed_anticheat_hint">Bloque le comptage allongé ou sous la couette et filtre les pics du podomètre.</string>
+    <string name="opt_camera_assist_anticheat">Assistance caméra</string>
+    <string name="opt_camera_assist_anticheat_hint">Vérifie en option le mouvement et la lumière en Pas et Squats.</string>
+    <string name="opt_time_pressure">Pression temporelle</string>
+    <string name="opt_time_pressure_hint">Affiche et annonce les minutes écoulées depuis l\'heure prévue.</string>
+    <string name="opt_custom_voice_reminder">Note vocale personnalisée</string>
+    <string name="opt_custom_voice_reminder_hint">Ex. Bois de l\'eau et étire-toi</string>
+    <string name="edit_badge_auto_mute">Silence auto</string>
+    <string name="edit_badge_anticheat">Anti-triche</string>
+    <string name="edit_badge_time_pressure">Pression horaire</string>
+
+    <!-- v1.6 Nouvelles missions -->
+    <string name="mission_title_word">Mot mélangé</string>
+    <string name="mission_desc_word">Remettez les lettres dans l\'ordre pour réveiller votre esprit.</string>
+    <string name="mission_title_odd">L\'intrus</string>
+    <string name="mission_desc_odd">Repérez l\'unique symbole différent dans la grille pour affûter votre vue.</string>
+    <string name="mission_title_equation">Vrai ou Faux</string>
+    <string name="mission_desc_equation">Vérifiez les équations vite ; chaque erreur ajoute une manche.</string>
+    <string name="mission_title_balance">Équilibre</string>
+    <string name="mission_desc_balance">Maintenez la bulle stable à l\'intérieur du cercle cible.</string>
+
+    <string-array name="mission_word_scramble_words">
+        <item>AUBE</item>
+        <item>JOUR</item>
+        <item>ELAN</item>
+        <item>SOIN</item>
+        <item>MATIN</item>
+        <item>CLAIR</item>
+        <item>ACTIF</item>
+        <item>CALME</item>
+        <item>LUEUR</item>
+        <item>REVEIL</item>
+        <item>SOLEIL</item>
+        <item>RYTHME</item>
+        <item>ENERGIE</item>
+        <item>SOURIRE</item>
+        <item>MARCHER</item>
+        <item>COURAGE</item>
+        <item>HORIZON</item>
+        <item>LUMIERE</item>
+    </string-array>
+    <string name="mission_word_progress">Mot %1$d sur %2$d</string>
+    <string name="mission_word_prompt">Reconstituez le mot</string>
+    <string name="mission_word_hint">Commence par « %1$s »</string>
+    <string name="mission_word_shuffle">Mélanger les lettres</string>
+
+    <string name="mission_odd_progress">Manche %1$d sur %2$d</string>
+    <string name="mission_odd_prompt">Trouvez l\'intrus</string>
+    <string name="mission_odd_hint">Touchez l\'unique case différente des autres</string>
+    <string name="mission_odd_tile_unique">Symbole unique</string>
+    <string name="mission_odd_tile_same">Symbole identique</string>
+
+    <string name="mission_equation_progress">Vérification %1$d sur %2$d</string>
+    <string name="mission_equation_prompt">Cette équation est-elle vraie ?</string>
+    <string name="mission_equation_hint">Décidez vite sans deviner</string>
+    <string name="mission_equation_wrong_penalty">Erreur — une vérification ajoutée</string>
+    <string name="mission_equation_true">Vrai</string>
+    <string name="mission_equation_false">Faux</string>
+
+    <string name="mission_balance_progress">Cible %1$d sur %2$d</string>
+    <string name="mission_balance_prompt">Stabilisez la bulle</string>
+    <string name="mission_balance_hint_tilt">Inclinez doucement le téléphone pour centrer la bulle</string>
+    <string name="mission_balance_hint_touch">Glissez la bulle et maintenez-la dans le cercle cible</string>
+    <string name="mission_balance_steady">Restez stable… %1$d%%</string>
+    <string name="mission_balance_move">Centrez la bulle · %1$d%%</string>
+
+    <!-- v1.6 Minuteur & Chronomètre -->
+    <string name="timer_ms_chip">.000</string>
+    <string name="timer_customize_title">Style du minuteur</string>
+    <string name="timer_empty_headline">Minuteurs de précision</string>
+    <string name="timer_empty_hint">Lancez un préréglage rapide ou créez un minuteur précis à la milliseconde.</string>
+    <string name="timer_ends_at">Fin à %1$s</string>
+    <string name="timer_show_ms_title">Afficher les millisecondes (.000)</string>
+    <string name="timer_show_ms_hint">Affiche trois chiffres de millisecondes sur les minuteurs actifs.</string>
+    <string name="timer_style_section">Style visuel</string>
+    <string name="timer_accent_section">Couleur d\'accent</string>
+    <string name="timer_style_wavy">Anneau ondulé</string>
+    <string name="timer_style_dial">Cadran segmenté</string>
+    <string name="timer_style_neon">Néon numérique</string>
+    <string name="timer_style_minimal">Carte minimaliste</string>
+    <string name="timer_accent_theme">Thème de l\'app</string>
+    <string name="timer_accent_cyan">Cyan électrique</string>
+    <string name="timer_accent_amber">Ambre solaire</string>
+    <string name="timer_accent_emerald">Émeraude</string>
+    <string name="timer_accent_crimson">Cramoisi</string>
+    <string name="stopwatch_average">Moyenne</string>
+    <string name="stopwatch_laps_total">Tours</string>
+
+    <!-- v1.6 Horloge mondiale -->
+    <string name="clock_style_analog">Analogique + Numérique</string>
+    <string name="clock_style_digital">Numérique</string>
+    <string name="clock_style_compact">Compact</string>
+    <string name="clock_phase_dawn">Aube</string>
+    <string name="clock_phase_day">Jour</string>
+    <string name="clock_phase_dusk">Crépuscule</string>
+    <string name="clock_phase_night">Nuit</string>
+    <string name="clock_region_america">Amériques</string>
+    <string name="clock_region_europe">Europe</string>
+    <string name="clock_region_asia">Asie</string>
+    <string name="clock_region_pacific">Pacifique</string>
+    <string name="clock_region_africa">Afrique</string>
+
+    <!-- v1.6 Rapports sans minuteurs -->
+    <string name="report_alarms_only_badge">Alarmes seules · minuteurs exclus</string>
+    <string name="report_filter_all">Toutes</string>
+    <string name="report_filter_clean">Nets</string>
+    <string name="report_filter_snoozed">Rappelés</string>
+    <string name="report_filter_missed">Manqués</string>
+    <string name="report_metric_clean_rate">Taux net</string>
+    <string name="report_metric_clean_wakes">Nets</string>
+    <string name="report_metric_snoozed">Rappelés</string>
+    <string name="report_metric_missed">Manqués</string>
+
+    <!-- v1.6 Calibration de la caméra -->
+    <string name="cam_cal_title">Calibration de la caméra</string>
+    <string name="cam_cal_subtitle">Mesurez la lumière de votre chambre et ajustez la détection de mouvement et de photo.</string>
+    <string name="cam_cal_open_btn">Calibrer la détection caméra</string>
+    <string name="cam_cal_card_hint">Seuil lumière %1$d · Sensibilité mouvement %2$.1f</string>
+    <string name="cam_cal_quick_live">Lumière %1$d · Contraste %2$d</string>
+    <string name="cam_cal_photo_offset_value">Tolérance photo : %1$+d%%</string>
+    <string name="cam_cal_sensor_telemetry">Lumière %1$d · Mouvement %2$.1f</string>
+    <string name="cam_cal_quality_dark">Trop sombre</string>
+    <string name="cam_cal_quality_dim">Lumière faible</string>
+    <string name="cam_cal_quality_optimal">Lumière optimale</string>
+    <string name="cam_cal_quality_bright">Pièce lumineuse</string>
+    <string name="cam_cal_meter_luma">Lumière ambiante (Luma)</string>
+    <string name="cam_cal_meter_contrast">Contraste de scène</string>
+    <string name="cam_cal_meter_motion">Mouvement en direct</string>
+    <string name="cam_cal_auto_btn">Auto-calibrer la pièce</string>
+    <string name="cam_cal_auto_running">Mesure de la lumière…</string>
+    <string name="cam_cal_auto_done">Pièce calibrée</string>
+    <string name="cam_cal_permission_hint">Autorisez la caméra pour afficher la télémétrie en direct.</string>
+    <string name="cam_cal_enable_preview">Activer l\'aperçu en direct</string>
+    <string name="cam_cal_light_threshold">Seuil minimal de lumière</string>
+    <string name="cam_cal_motion_threshold">Seuil de mouvement</string>
+    <string name="cam_cal_photo_tolerance">Tolérance de correspondance photo</string>
+    <string name="cam_cal_auto_torch">Torche auto dans le noir</string>
+    <string name="cam_cal_auto_torch_hint">Allume automatiquement le flash si la pièce est trop sombre.</string>
+    <string name="cam_cal_reset">Réinitialiser la calibration</string>
 </resources>

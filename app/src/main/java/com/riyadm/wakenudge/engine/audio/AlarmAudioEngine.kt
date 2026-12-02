@@ -231,6 +231,10 @@ class AlarmAudioEngine @Inject constructor(
     }
 
     private fun fallbackCandidates(): List<ResolvedSound> = buildList {
+        val customBackupId = config?.settings?.backupToneId
+        if (!customBackupId.isNullOrBlank() && BundledTones.byId(customBackupId) != null && customBackupId != SoundSettings.DEFAULT_TONE_ID) {
+            add(ResolvedSound(customBackupId, null, loop = true))
+        }
         add(SoundResolver.fallback())
         systemAlarmSound()?.let(::add)
     }
@@ -656,7 +660,11 @@ class AlarmAudioEngine @Inject constructor(
         if (layer != null) return
         val cfg = config ?: return
         val gen = generation
-        val tone = if (cfg.kind == RingKind.BACKUP) BundledTones.BACKUP else BundledTones.INTENSIFY
+        val tone = if (cfg.kind == RingKind.BACKUP) {
+            BundledTones.byId(cfg.settings.backupToneId) ?: BundledTones.BACKUP
+        } else {
+            BundledTones.INTENSIFY
+        }
         val mp = MediaPlayer()
         try {
             mp.setAudioAttributes(attributes)

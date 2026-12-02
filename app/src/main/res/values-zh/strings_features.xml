@@ -199,4 +199,198 @@
     <string name="compat_export_ok">日程已导出</string>
     <string name="compat_export_err">无法导出文件</string>
     <string name="compat_copied">日程已复制</string>
+
+    <!-- v1.5 语音、时间紧迫感、做题自动静音与测试快捷退出 -->
+    <string name="voice_time_pressure_spoken">已超过闹钟时间 %1$d 分钟</string>
+    <string name="ring_exit_test">退出测试</string>
+    <string name="ring_time_pressure_badge">+%1$d 分钟</string>
+    <string name="ring_auto_muted_solving">解题静音中 · %1$d秒</string>
+
+    <!-- v1.5 防作弊（步数、深蹲、起身姿态与相机辅助） -->
+    <string name="mission_anticheat_step_burst">已过滤传感器跳变 — 请平稳真实走动</string>
+    <string name="mission_anticheat_flat_in_bed">请竖持手机并离开床铺后再计数</string>
+    <string name="mission_anticheat_covered_blanket">请移开遮挡物（检测到被子或口袋）</string>
+    <string name="mission_anticheat_camera_static">请在有光线的房间移动以便相机验证</string>
+    <string name="mission_anticheat_posture_ok">直立起身姿态已验证</string>
+    <string name="mission_anticheat_standard_mode">标准传感器模式</string>
+    <string name="mission_anticheat_camera_chip">相机校验</string>
+    <string name="mission_anticheat_camera_active_hint">相机实时校验室内光线与位移</string>
+
+    <!-- v1.5 数学范围提示 -->
+    <string name="mission_math_hint_action">范围提示</string>
+    <string name="mission_math_hint_more">更多线索</string>
+    <string name="mission_math_hint_shown">已显示提示</string>
+    <string name="mission_math_hint_even">偶数</string>
+    <string name="mission_math_hint_odd">奇数</string>
+    <string name="mission_math_hint_range">提示：答案介于 %1$d 与 %2$d 之间</string>
+    <string name="mission_math_hint_detail">介于 %1$d 与 %2$d 之间 · 尾数 %3$d（%4$s）</string>
+
+    <!-- v1.5 防护第 5 与第 6 步修复 -->
+    <string name="protection_rehearsal_starting_now">正在启动测试闹钟…</string>
+    <string name="protection_quick_rehearsal_label">快速演练</string>
+    <string name="protection_rehearsal_quick_hint">尚未设置任务闹钟？一键运行快速演练即可解锁第 5 步和第 6 步。</string>
+    <string name="protection_rehearsal_quick_action">立即快速演练</string>
+    <string name="protection_admin_unlock_action">先完成第 5 步</string>
+
+    <!-- v1.5 闹钟壁纸与个性化 -->
+    <string name="wallpaper_aurora">极光脉冲</string>
+    <string name="wallpaper_sunrise">破晓地平线</string>
+    <string name="wallpaper_ocean">深海微光</string>
+    <string name="wallpaper_neon">霓虹波纹</string>
+    <string name="wallpaper_forest">森林晨雾</string>
+    <string name="wallpaper_gold">暗夜流金</string>
+    <string name="wallpaper_cyber">赛博网格</string>
+    <string name="wallpaper_custom_photo">我的照片</string>
+    <string name="section_alarm_wallpapers">闹钟与小睡壁纸</string>
+    <string name="section_mission_experience">任务、音频与防作弊</string>
+    <string name="opt_alarm_wallpaper">闹钟壁纸</string>
+    <string name="opt_alarm_wallpaper_hint">响铃时显示动态表达壁纸或自定义相册照片。</string>
+    <string name="opt_snooze_wallpaper">主页与小睡壁纸</string>
+    <string name="opt_snooze_wallpaper_hint">在首页卡片和小睡再次响铃时保持所选壁纸。</string>
+    <string name="opt_backup_sound">备用铃声</string>
+    <string name="opt_backup_sound_hint">用于备用闹钟与渐强叠加层的独立铃声。</string>
+    <string name="opt_auto_mute_mission">做题时自动静音</string>
+    <string name="opt_auto_mute_mission_hint">专心完成任务时自动静音闹钟与语音；停顿 15 秒自动恢复。</string>
+    <string name="opt_math_hints">算术范围提示</string>
+    <string name="opt_math_hints_hint">在数学任务中提供可选的范围提示按钮。</string>
+    <string name="opt_strict_bed_anticheat">严格离床防作弊</string>
+    <string name="opt_strict_bed_anticheat_hint">阻止躺床或蒙被刷步数/深蹲，并过滤计步传感器突变。</string>
+    <string name="opt_camera_assist_anticheat">相机运动辅助验证</string>
+    <string name="opt_camera_assist_anticheat_hint">在步数与深蹲任务中可选启用相机光线与位移校验。</string>
+    <string name="opt_time_pressure">时间紧迫提醒</string>
+    <string name="opt_time_pressure_hint">显示并播报已超过预定闹钟的分钟数。</string>
+    <string name="opt_custom_voice_reminder">语音标签提醒</string>
+    <string name="opt_custom_voice_reminder_hint">例如：先喝杯温水再拉伸</string>
+    <string name="edit_badge_auto_mute">自动静音</string>
+    <string name="edit_badge_anticheat">防作弊</string>
+    <string name="edit_badge_time_pressure">时间紧迫</string>
+
+    <!-- v1.6 新增任务 -->
+    <string name="mission_title_word">词语重组</string>
+    <string name="mission_desc_word">按正确顺序拼出晨间短语，迅速唤醒大脑。</string>
+    <string name="mission_title_odd">找出不同</string>
+    <string name="mission_desc_odd">在网格中找出唯一不同的符号，提升视觉专注力。</string>
+    <string name="mission_title_equation">算式对错</string>
+    <string name="mission_desc_equation">快速判断算式真假；答错将额外增加一题。</string>
+    <string name="mission_title_balance">平衡稳住</string>
+    <string name="mission_desc_balance">将水平气泡稳定保持在移动目标圈内。</string>
+
+    <string-array name="mission_word_scramble_words">
+        <item>清晨醒来</item>
+        <item>阳光灿烂</item>
+        <item>精神饱满</item>
+        <item>早起打卡</item>
+        <item>迎接朝阳</item>
+        <item>活力四射</item>
+        <item>神清气爽</item>
+        <item>专注当下</item>
+        <item>唤醒大脑</item>
+        <item>晨光微亮</item>
+        <item>深呼一口气</item>
+        <item>美好的一天</item>
+        <item>起床伸懒腰</item>
+        <item>迈出第一步</item>
+        <item>保持好节奏</item>
+        <item>开启高效清晨</item>
+        <item>告别赖床习惯</item>
+        <item>迎接全新开始</item>
+    </string-array>
+    <string name="mission_word_progress">第 %1$d / %2$d 组</string>
+    <string name="mission_word_prompt">按顺序拼出短语</string>
+    <string name="mission_word_hint">开头是“%1$s”</string>
+    <string name="mission_word_shuffle">打乱顺序</string>
+
+    <string name="mission_odd_progress">第 %1$d / %2$d 轮</string>
+    <string name="mission_odd_prompt">找出唯一不同的符号</string>
+    <string name="mission_odd_hint">点击与其他格子不同的那一个</string>
+    <string name="mission_odd_tile_unique">不同符号</string>
+    <string name="mission_odd_tile_same">相同符号</string>
+
+    <string name="mission_equation_progress">第 %1$d / %2$d 题</string>
+    <string name="mission_equation_prompt">这个算式正确吗？</string>
+    <string name="mission_equation_hint">仔细看清再快速判断</string>
+    <string name="mission_equation_wrong_penalty">判断错误 — 已加一题</string>
+    <string name="mission_equation_true">正确</string>
+    <string name="mission_equation_false">错误</string>
+
+    <string name="mission_balance_progress">目标 %1$d / %2$d</string>
+    <string name="mission_balance_prompt">稳住水平气泡</string>
+    <string name="mission_balance_hint_tilt">轻柔倾斜手机，使气泡稳稳停在目标圈中</string>
+    <string name="mission_balance_hint_touch">按住拖动气泡，稳稳保持在目标圈中</string>
+    <string name="mission_balance_steady">保持稳定… %1$d%%</string>
+    <string name="mission_balance_move">移入目标圈 · %1$d%%</string>
+
+    <!-- v1.6 计时器与秒表升级 -->
+    <string name="timer_ms_chip">.000</string>
+    <string name="timer_customize_title">计时器外观</string>
+    <string name="timer_empty_headline">高精度计时器</string>
+    <string name="timer_empty_hint">点击下方快捷预设，或创建精确到毫秒的自定义计时器。</string>
+    <string name="timer_ends_at">预计 %1$s 结束</string>
+    <string name="timer_show_ms_title">显示毫秒 (.000)</string>
+    <string name="timer_show_ms_hint">在运行中的计时器上显示三位毫秒精度。</string>
+    <string name="timer_style_section">视觉样式</string>
+    <string name="timer_accent_section">强调色</string>
+    <string name="timer_style_wavy">波浪环</string>
+    <string name="timer_style_dial">分段表盘</string>
+    <string name="timer_style_neon">霓虹数字</string>
+    <string name="timer_style_minimal">极简卡片</string>
+    <string name="timer_accent_theme">跟随主题</string>
+    <string name="timer_accent_cyan">电光青</string>
+    <string name="timer_accent_amber">日照琥珀</string>
+    <string name="timer_accent_emerald">祖母绿</string>
+    <string name="timer_accent_crimson">绯红</string>
+    <string name="stopwatch_average">平均</string>
+    <string name="stopwatch_laps_total">计次</string>
+
+    <!-- v1.6 世界时钟升级 -->
+    <string name="clock_style_analog">指针 + 数字</string>
+    <string name="clock_style_digital">数字</string>
+    <string name="clock_style_compact">紧凑</string>
+    <string name="clock_phase_dawn">黎明</string>
+    <string name="clock_phase_day">白天</string>
+    <string name="clock_phase_dusk">黄昏</string>
+    <string name="clock_phase_night">夜晚</string>
+    <string name="clock_region_america">美洲</string>
+    <string name="clock_region_europe">欧洲</string>
+    <string name="clock_region_asia">亚洲</string>
+    <string name="clock_region_pacific">大洋洲</string>
+    <string name="clock_region_africa">非洲</string>
+
+    <!-- v1.6 仅限闹钟的晨间报告 -->
+    <string name="report_alarms_only_badge">仅统计闹钟 · 已排除计时器</string>
+    <string name="report_filter_all">全部</string>
+    <string name="report_filter_clean">准时醒</string>
+    <string name="report_filter_snoozed">已小睡</string>
+    <string name="report_filter_missed">已错过</string>
+    <string name="report_metric_clean_rate">准时率</string>
+    <string name="report_metric_clean_wakes">准时</string>
+    <string name="report_metric_snoozed">小睡</string>
+    <string name="report_metric_missed">错过</string>
+
+    <!-- v1.6 相机检测校准 -->
+    <string name="cam_cal_title">相机检测校准</string>
+    <string name="cam_cal_subtitle">测量卧室环境光线，微调动作防作弊与拍照匹配灵敏度。</string>
+    <string name="cam_cal_open_btn">校准相机检测</string>
+    <string name="cam_cal_card_hint">光线阈值 %1$d · 运动灵敏度 %2$.1f</string>
+    <string name="cam_cal_quick_live">亮度 %1$d · 对比度 %2$d</string>
+    <string name="cam_cal_photo_offset_value">匹配容差：%1$+d%%</string>
+    <string name="cam_cal_sensor_telemetry">亮度 %1$d · 运动 %2$.1f</string>
+    <string name="cam_cal_quality_dark">光线过暗</string>
+    <string name="cam_cal_quality_dim">光线偏暗</string>
+    <string name="cam_cal_quality_optimal">光线理想</string>
+    <string name="cam_cal_quality_bright">光线明亮</string>
+    <string name="cam_cal_meter_luma">环境亮度 (Luma)</string>
+    <string name="cam_cal_meter_contrast">画面对比度</string>
+    <string name="cam_cal_meter_motion">实时画面运动</string>
+    <string name="cam_cal_auto_btn">一键自动校准房间</string>
+    <string name="cam_cal_auto_running">正在测量环境光…</string>
+    <string name="cam_cal_auto_done">房间已校准</string>
+    <string name="cam_cal_permission_hint">授予相机权限即可实时查看亮度、对比度与运动读数。</string>
+    <string name="cam_cal_enable_preview">开启实时预览</string>
+    <string name="cam_cal_light_threshold">最低亮度阈值</string>
+    <string name="cam_cal_motion_threshold">运动灵敏度阈值</string>
+    <string name="cam_cal_photo_tolerance">拍照匹配容差</string>
+    <string name="cam_cal_auto_torch">暗光自动开手电筒</string>
+    <string name="cam_cal_auto_torch_hint">房间光线过暗时自动开启闪光灯辅助识别。</string>
+    <string name="cam_cal_reset">恢复默认校准</string>
 </resources>

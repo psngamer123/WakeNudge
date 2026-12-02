@@ -21,6 +21,10 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Abc
+import androidx.compose.material.icons.filled.Adjust
+import androidx.compose.material.icons.filled.FactCheck
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Vibration
@@ -55,6 +59,10 @@ object MissionInfo {
         MissionType.REACTION -> R.string.mission_title_reaction
         MissionType.STROOP_COLOR -> R.string.mission_title_stroop
         MissionType.SEQUENCE_SORT -> R.string.mission_title_sort
+        MissionType.WORD_SCRAMBLE -> R.string.mission_title_word
+        MissionType.ODD_ONE_OUT -> R.string.mission_title_odd
+        MissionType.EQUATION_TRUE_FALSE -> R.string.mission_title_equation
+        MissionType.BALANCE_HOLD -> R.string.mission_title_balance
     }
 
     @StringRes
@@ -75,6 +83,10 @@ object MissionInfo {
         MissionType.REACTION -> R.string.mission_desc_reaction
         MissionType.STROOP_COLOR -> R.string.mission_desc_stroop
         MissionType.SEQUENCE_SORT -> R.string.mission_desc_sort
+        MissionType.WORD_SCRAMBLE -> R.string.mission_desc_word
+        MissionType.ODD_ONE_OUT -> R.string.mission_desc_odd
+        MissionType.EQUATION_TRUE_FALSE -> R.string.mission_desc_equation
+        MissionType.BALANCE_HOLD -> R.string.mission_desc_balance
     }
 
     fun icon(type: MissionType): ImageVector = when (type) {
@@ -94,6 +106,10 @@ object MissionInfo {
         MissionType.REACTION -> Icons.Filled.Bolt
         MissionType.STROOP_COLOR -> Icons.Filled.Palette
         MissionType.SEQUENCE_SORT -> Icons.Filled.SwapVert
+        MissionType.WORD_SCRAMBLE -> Icons.Filled.Abc
+        MissionType.ODD_ONE_OUT -> Icons.Filled.GridView
+        MissionType.EQUATION_TRUE_FALSE -> Icons.Filled.FactCheck
+        MissionType.BALANCE_HOLD -> Icons.Filled.Adjust
     }
 
     /**
@@ -110,7 +126,9 @@ object MissionInfo {
     fun isSupported(context: Context, type: MissionType): Boolean = when (type) {
         MissionType.MATH, MissionType.MEMORY, MissionType.TYPING, MissionType.PUZZLE,
         MissionType.FOCUS_TAP, MissionType.RHYTHM, MissionType.BREATHE, MissionType.REACTION,
-        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT -> true
+        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT,
+        MissionType.WORD_SCRAMBLE, MissionType.ODD_ONE_OUT, MissionType.EQUATION_TRUE_FALSE,
+        MissionType.BALANCE_HOLD -> true
         MissionType.QR_BARCODE, MissionType.PHOTO -> context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
         MissionType.NFC -> NfcAdapter.getDefaultAdapter(context) != null
         MissionType.SHAKE, MissionType.SQUATS -> context.hasSensor(Sensor.TYPE_ACCELEROMETER)
@@ -124,7 +142,8 @@ object MissionInfo {
      */
     val pickerOrder: List<MissionType> = listOf(
         MissionType.QR_BARCODE, MissionType.NFC, MissionType.FOCUS_TAP, MissionType.RHYTHM, MissionType.REACTION,
-        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT, MissionType.MEMORY, MissionType.PUZZLE,
+        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT, MissionType.WORD_SCRAMBLE, MissionType.ODD_ONE_OUT,
+        MissionType.EQUATION_TRUE_FALSE, MissionType.BALANCE_HOLD, MissionType.MEMORY, MissionType.PUZZLE,
         MissionType.TYPING, MissionType.BREATHE, MissionType.MATH, MissionType.PHOTO, MissionType.STEPS,
         MissionType.SQUATS, MissionType.SHAKE,
     )
@@ -133,7 +152,8 @@ object MissionInfo {
     val UNIVERSAL_NO_SENSOR: Set<MissionType> = setOf(
         MissionType.MATH, MissionType.MEMORY, MissionType.TYPING, MissionType.PUZZLE,
         MissionType.FOCUS_TAP, MissionType.RHYTHM, MissionType.BREATHE, MissionType.REACTION,
-        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT,
+        MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT, MissionType.WORD_SCRAMBLE,
+        MissionType.ODD_ONE_OUT, MissionType.EQUATION_TRUE_FALSE, MissionType.BALANCE_HOLD,
     )
 
     fun isUniversal(type: MissionType): Boolean = type in UNIVERSAL_NO_SENSOR

@@ -43,7 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,6 +65,7 @@ class ProtectionActions(
     val rehearse: (Alarm) -> Unit,
     val turnOnAdmin: () -> Unit,
     val turnOffAdmin: () -> Unit,
+    val quickRehearse: () -> Unit = {},
 )
 
 @Composable
@@ -76,6 +77,7 @@ fun ProtectionScreen(onBack: () -> Unit, viewModel: ProtectionViewModel = hiltVi
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
     val adminLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { viewModel.refresh() }
     val explanation = stringResource(R.string.protection_admin_explanation)
+    val quickLabel = stringResource(R.string.protection_quick_rehearsal_label)
     state.notice?.let { notice ->
         LaunchedEffect(notice) {
             android.widget.Toast.makeText(context, resources.getString(notice), android.widget.Toast.LENGTH_LONG).show()
@@ -93,11 +95,16 @@ fun ProtectionScreen(onBack: () -> Unit, viewModel: ProtectionViewModel = hiltVi
         turnOnAdmin = {
             try {
                 adminLauncher.launch(viewModel.adminIntent(explanation))
-            } catch (_: android.content.ActivityNotFoundException) {
-                open(HealthFixKind.APP_DETAILS)
+            } catch (_: Throwable) {
+                runCatching {
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                }.onFailure {
+                    open(HealthFixKind.APP_DETAILS)
+                }
             }
         },
         turnOffAdmin = { viewModel.turnOffAdmin() },
+        quickRehearse = { viewModel.quickRehearse(quickLabel) },
     )
     SettingsPage(stringResource(R.string.protection_title), onBack, intro = stringResource(R.string.protection_intro)) {
         protectionContent(state, actions)
@@ -198,7 +205,9 @@ fun LazyListScope.protectionContent(state: ProtectionUiState, actions: Protectio
     item(key = "rehearsal") {
         StepCard(R.string.protection_rehearsal_title, steps.getValue(StepId.REHEARSAL).state, "step_rehearsal") {
             Text(stringResource(R.string.protection_rehearsal_body))
-            if (state.rehearsals.isEmpty()) Text(stringResource(R.string.protection_rehearsal_none))
+            if (state.rehearsals.isEmpty()) {
+                Text(stringResource(R.string.protection_rehearsal_quick_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             val is24 = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
             for (choice in state.rehearsals) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -209,6 +218,12 @@ fun LazyListScope.protectionContent(state: ProtectionUiState, actions: Protectio
                         Text(stringResource(R.string.protection_rehearsal_try))
                     }
                 }
+            }
+            Button(
+                onClick = actions.quickRehearse,
+                modifier = Modifier.fillMaxWidth().testTag("protection_quick_rehearsal_btn"),
+            ) {
+                Text(stringResource(R.string.protection_rehearsal_quick_action))
             }
         }
     }
@@ -281,8 +296,17 @@ private fun AdminCard(inputs: ProtectionInputs, state: StepState, actions: Prote
             }
             if (!row.canTurnOff) Text(stringResource(R.string.protection_admin_wait))
         } else {
-            if (state == StepState.LOCKED) Text(stringResource(R.string.protection_admin_locked))
-            else if (inputs.sdkInt >= ProtectionPolicy.RESTRICTED_SETTINGS_SDK) Text(stringResource(R.string.protection_admin_restricted), style = MaterialTheme.typography.bodySmall)
+            if (state == StepState.LOCKED) {
+                Text(stringResource(R.string.protection_admin_locked))
+                FilledTonalButton(
+                    onClick = actions.quickRehearse,
+                    modifier = Modifier.testTag("admin_unlock_rehearsal_btn"),
+                ) {
+                    Text(stringResource(R.string.protection_admin_unlock_action))
+                }
+            } else if (inputs.sdkInt >= ProtectionPolicy.RESTRICTED_SETTINGS_SDK) {
+                Text(stringResource(R.string.protection_admin_restricted), style = MaterialTheme.typography.bodySmall)
+            }
             Button(onClick = actions.turnOnAdmin, enabled = row.canTurnOn, modifier = Modifier.testTag("admin_turn_on")) {
                 Text(stringResource(R.string.protection_admin_turn_on))
             }

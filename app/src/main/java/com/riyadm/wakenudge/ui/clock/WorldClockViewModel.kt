@@ -19,11 +19,11 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class WorldClockViewModel @Inject constructor(
     private val repo: WorldClockRepository,
-    settings: SettingsRepository,
+    private val settingsRepo: SettingsRepository,
 ) : ViewModel() {
     val cities: StateFlow<List<WorldClockCity>?> = repo.observeCities().map<List<WorldClockCity>, List<WorldClockCity>?> { it }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-    val settings: StateFlow<AppSettings> = settings.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    val settings: StateFlow<AppSettings> = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
 
     /** Every zone the device knows, in "Region/City" form, as pickable candidates (offline, from the JDK tz database). */
     val allZones: List<String> by lazy {
@@ -32,11 +32,15 @@ class WorldClockViewModel @Inject constructor(
 
     fun add(zoneId: String) = viewModelScope.launch { repo.add(WorldClockCity(zoneId, Formatters.cityName(zoneId))) }
     fun remove(zoneId: String) = viewModelScope.launch { repo.remove(zoneId) }
+    fun updateSettings(block: (AppSettings) -> AppSettings) = viewModelScope.launch { settingsRepo.update(block) }
 
     companion object {
         val Popular = listOf(
-            "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Asia/Dubai",
-            "Asia/Dhaka", "Asia/Kolkata", "Asia/Singapore", "Australia/Sydney", "Europe/Paris",
+            "Europe/Madrid", "America/Bogota", "America/Mexico_City", "America/New_York",
+            "America/Los_Angeles", "America/Argentina/Buenos_Aires", "Europe/London",
+            "Europe/Paris", "Europe/Rome", "Europe/Moscow", "Asia/Dubai",
+            "Asia/Kolkata", "Asia/Singapore", "Asia/Shanghai", "Asia/Tokyo",
+            "Asia/Seoul", "Australia/Sydney",
         )
     }
 }

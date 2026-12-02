@@ -64,6 +64,10 @@ internal fun QuickAlarmsCard(
         listOf<MissionType?>(
             null,
             MissionType.MATH,
+            MissionType.WORD_SCRAMBLE,
+            MissionType.ODD_ONE_OUT,
+            MissionType.EQUATION_TRUE_FALSE,
+            MissionType.BALANCE_HOLD,
             MissionType.STROOP_COLOR,
             MissionType.SEQUENCE_SORT,
             MissionType.RHYTHM,

@@ -29,6 +29,14 @@ enum class MissionType(val defaultCount: Int, val needsSetup: Boolean) {
     STROOP_COLOR(defaultCount = 5, needsSetup = false),
     /** Ascending number sequence challenge: tap every value from lowest to highest. */
     SEQUENCE_SORT(defaultCount = 3, needsSetup = false),
+    /** Letter-tile anagram puzzle: unscramble morning wake-up words in order. */
+    WORD_SCRAMBLE(defaultCount = 3, needsSetup = false),
+    /** Visual cortex perception grid: spot the single mismatched symbol. */
+    ODD_ONE_OUT(defaultCount = 4, needsSetup = false),
+    /** Rapid mental verification: decide if an arithmetic equation is True or False. */
+    EQUATION_TRUE_FALSE(defaultCount = 5, needsSetup = false),
+    /** Bubble-level tilt balance challenge with touch fallback for universal devices. */
+    BALANCE_HOLD(defaultCount = 3, needsSetup = false),
 }
 
 /** Sub-games of the puzzle mission, stored in [MissionConfig.params] under [MissionConfig.PARAM_PUZZLE]. */

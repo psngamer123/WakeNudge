@@ -18,19 +18,21 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class TimerViewModel @Inject constructor(
     repo: TimerRepository,
-    settings: SettingsRepository,
+    private val settingsRepo: SettingsRepository,
     private val controller: TimerController,
 ) : ViewModel() {
     /** Null until the first read, so the screen can avoid flashing its empty state. */
     val timers: StateFlow<List<CountdownTimer>?> =
         repo.observeTimers().map<List<CountdownTimer>, List<CountdownTimer>?> { it }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-    val settings: StateFlow<AppSettings> = settings.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    val settings: StateFlow<AppSettings> = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
 
     fun create(durationMs: Long, label: String, start: Boolean) = viewModelScope.launch { controller.create(durationMs, label, start) }
     fun start(id: Long) = viewModelScope.launch { controller.start(id) }
     fun pause(id: Long) = viewModelScope.launch { controller.pause(id) }
     fun reset(id: Long) = viewModelScope.launch { controller.reset(id) }
     fun addMinute(id: Long) = viewModelScope.launch { controller.addMinute(id) }
+    fun addDuration(id: Long, deltaMs: Long) = viewModelScope.launch { controller.addDuration(id, deltaMs) }
     fun delete(id: Long) = viewModelScope.launch { controller.delete(id) }
+    fun updateSettings(block: (AppSettings) -> AppSettings) = viewModelScope.launch { settingsRepo.update(block) }
 }

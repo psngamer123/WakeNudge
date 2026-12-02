@@ -77,9 +77,13 @@ import com.riyadm.wakenudge.missions.scan.QrSetup
 import com.riyadm.wakenudge.missions.sensors.ShakeMission
 import com.riyadm.wakenudge.missions.sensors.SquatsMission
 import com.riyadm.wakenudge.missions.sensors.StepsMission
+import com.riyadm.wakenudge.missions.balance.BalanceHoldMission
+import com.riyadm.wakenudge.missions.logic.EquationCheckMission
+import com.riyadm.wakenudge.missions.odd.OddOneOutMission
 import com.riyadm.wakenudge.missions.sort.SequenceSortMission
 import com.riyadm.wakenudge.missions.stroop.StroopMission
 import com.riyadm.wakenudge.missions.typing.TypingMission
+import com.riyadm.wakenudge.missions.word.WordScrambleMission
 import com.riyadm.wakenudge.missions.ui.MissionButton
 import com.riyadm.wakenudge.missions.ui.MissionButtonKind
 import com.riyadm.wakenudge.missions.ui.MissionNotice
@@ -198,10 +202,20 @@ fun MissionPreview(config: MissionConfig, onClose: () -> Unit) {
     val haptics = LocalWakeHaptics.current
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
                 IconButton(onClick = { haptics.click(); onClose() }, modifier = Modifier.size(TouchTarget)) {
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.mission_close_preview))
                 }
+                MissionButton(
+                    text = stringResource(R.string.ring_exit_test),
+                    onClick = onClose,
+                    kind = MissionButtonKind.Tonal,
+                    icon = Icons.Filled.Close,
+                )
             }
             MissionHost(listOf(config), Modifier.weight(1f), previewMode = true, onComplete = onClose)
         }
@@ -333,6 +347,10 @@ private fun MissionContent(config: MissionConfig, onInteraction: () -> Unit, onD
             MissionType.REACTION -> ReactionMission(config, onInteraction, onDone)
             MissionType.STROOP_COLOR -> StroopMission(config, onInteraction, onDone)
             MissionType.SEQUENCE_SORT -> SequenceSortMission(config, onInteraction, onDone)
+            MissionType.WORD_SCRAMBLE -> WordScrambleMission(config, onInteraction, onDone)
+            MissionType.ODD_ONE_OUT -> OddOneOutMission(config, onInteraction, onDone)
+            MissionType.EQUATION_TRUE_FALSE -> EquationCheckMission(config, onInteraction, onDone)
+            MissionType.BALANCE_HOLD -> BalanceHoldMission(config, onInteraction, onDone)
     }
 }
 

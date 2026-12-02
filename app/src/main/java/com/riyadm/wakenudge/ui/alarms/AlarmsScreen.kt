@@ -84,7 +84,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.TimeText
@@ -98,6 +98,7 @@ import com.riyadm.wakenudge.ui.theme.PolygonShape
 import com.riyadm.wakenudge.ui.theme.WakeMotion
 import com.riyadm.wakenudge.ui.theme.pressScale
 import com.riyadm.wakenudge.ui.theme.rememberInteractionSource
+import com.riyadm.wakenudge.ui.ring.AlarmWallpaperBackdrop
 import com.riyadm.wakenudge.ui.util.Formatters
 import com.riyadm.wakenudge.ui.util.rememberIs24Hour
 
@@ -300,33 +301,46 @@ private fun NextAlarmHero(state: AlarmsUiState, readiness: NextReadiness?, onRes
         0f, 360f, infiniteRepeatable(tween(60_000, easing = LinearEasing), RepeatMode.Restart), label = "spin",
     )
 
-    HeroCard(
+    val useWallpaperHero = state.settings.snoozeWallpaperEnabled && !vacation.enabled && state.next != null
+    val heroTextColor = if (useWallpaperHero) Color.White else scheme.onPrimaryContainer
+
+    Surface(
+        modifier = Modifier.fillMaxWidth().animateContentSize(WakeMotion.defaultSpatial()),
         color = if (vacation.enabled) scheme.tertiaryContainer else scheme.primaryContainer,
-        modifier = Modifier.animateContentSize(WakeMotion.defaultSpatial()),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(36.dp),
     ) {
         Box(Modifier.fillMaxWidth()) {
-            Canvas(Modifier.matchParentSize()) {
-                val glowColor = if (vacation.enabled) scheme.tertiary else scheme.primary
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(glowColor.copy(alpha = 0.22f), Color.Transparent),
+            if (useWallpaperHero) {
+                AlarmWallpaperBackdrop(
+                    wallpaper = state.settings.alarmWallpaper,
+                    customPhotoUri = state.settings.customWallpaperUri,
+                    modifier = Modifier.matchParentSize(),
+                    scrimAlpha = 0.42f,
+                )
+            } else {
+                Canvas(Modifier.matchParentSize()) {
+                    val glowColor = if (vacation.enabled) scheme.tertiary else scheme.primary
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(glowColor.copy(alpha = 0.22f), Color.Transparent),
+                            center = Offset(size.width * 0.88f, size.height * 0.16f),
+                            radius = size.maxDimension * 0.72f,
+                        ),
                         center = Offset(size.width * 0.88f, size.height * 0.16f),
                         radius = size.maxDimension * 0.72f,
-                    ),
-                    center = Offset(size.width * 0.88f, size.height * 0.16f),
-                    radius = size.maxDimension * 0.72f,
+                    )
+                }
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 56.dp, y = (-56).dp)
+                        .size(190.dp)
+                        .rotate(if (reduce) 0f else spin)
+                        .clip(PolygonShape(Blobs.Cookie))
+                        .background((if (vacation.enabled) scheme.tertiary else scheme.primary).copy(alpha = 0.14f)),
                 )
             }
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 56.dp, y = (-56).dp)
-                    .size(190.dp)
-                    .rotate(if (reduce) 0f else spin)
-                    .clip(PolygonShape(Blobs.Cookie))
-                    .background((if (vacation.enabled) scheme.tertiary else scheme.primary).copy(alpha = 0.14f)),
-            )
-            Column {
+            Column(Modifier.padding(24.dp)) {
                 val next = state.next
                 when {
                     vacation.enabled -> {
@@ -359,22 +373,22 @@ private fun NextAlarmHero(state: AlarmsUiState, readiness: NextReadiness?, onRes
                     else -> {
                         val at = next.nextAt!!
                         val (digits, suffix) = TimeText.parts(at.toLocalTime(), is24)
-                        Text(stringResource(R.string.alarms_next_title), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer)
+                        Text(stringResource(R.string.alarms_next_title), style = MaterialTheme.typography.labelLarge, color = heroTextColor.copy(alpha = 0.9f))
                         Row(verticalAlignment = Alignment.Bottom) {
-                            AnimatedClockText(digits, ClockType.Card.copy(fontSize = androidx.compose.ui.unit.TextUnit(64f, androidx.compose.ui.unit.TextUnitType.Sp)), color = scheme.onPrimaryContainer)
+                            AnimatedClockText(digits, ClockType.Card.copy(fontSize = androidx.compose.ui.unit.TextUnit(64f, androidx.compose.ui.unit.TextUnitType.Sp)), color = heroTextColor)
                             if (suffix.isNotEmpty()) {
-                                Text(suffix, style = ClockType.CardSuffix, color = scheme.onPrimaryContainer, modifier = Modifier.padding(start = 6.dp, bottom = 12.dp))
+                                Text(suffix, style = ClockType.CardSuffix, color = heroTextColor, modifier = Modifier.padding(start = 6.dp, bottom = 12.dp))
                             }
                         }
                         Text(
                             Formatters.untilText(context, state.now.toInstant().toEpochMilli(), at.toInstant().toEpochMilli()) +
                                 "  ·  " + Formatters.relativeDay(context, at, state.now),
-                            style = MaterialTheme.typography.titleMedium, color = scheme.onPrimaryContainer,
+                            style = MaterialTheme.typography.titleMedium, color = heroTextColor,
                         )
                         if (next.alarm.label.isNotBlank()) {
                             Text(
                                 next.alarm.label, style = MaterialTheme.typography.bodyLarge,
-                                color = scheme.onPrimaryContainer.copy(alpha = 0.8f), modifier = Modifier.padding(top = 2.dp),
+                                color = heroTextColor.copy(alpha = 0.86f), modifier = Modifier.padding(top = 2.dp),
                             )
                         }
                         // The evening check's answer for this alarm, at any time of day: "Ready", or what to fix.
@@ -383,13 +397,13 @@ private fun NextAlarmHero(state: AlarmsUiState, readiness: NextReadiness?, onRes
                             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     if (problem == null) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null,
-                                    tint = if (problem == null) scheme.onPrimaryContainer else scheme.error, modifier = Modifier.size(20.dp),
+                                    tint = if (problem == null) heroTextColor else if (useWallpaperHero) Color(0xFFFFB4AB) else scheme.error, modifier = Modifier.size(20.dp),
                                 )
                                 Text(
                                     if (problem == null) stringResource(R.string.alarms_ready)
                                     else stringResource(R.string.alarms_problem, com.riyadm.wakenudge.engine.notify.tonightProblemLine(context, problem)),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = if (problem == null) scheme.onPrimaryContainer else scheme.error,
+                                    color = if (problem == null) heroTextColor else if (useWallpaperHero) Color(0xFFFFB4AB) else scheme.error,
                                     modifier = Modifier.padding(start = 8.dp),
                                 )
                             }
@@ -397,7 +411,11 @@ private fun NextAlarmHero(state: AlarmsUiState, readiness: NextReadiness?, onRes
                     }
                 }
                 if (!vacation.enabled) {
-                    TextButton(onClick = onStartVacation, modifier = Modifier.padding(top = 8.dp)) {
+                    TextButton(
+                        onClick = onStartVacation,
+                        colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = heroTextColor),
+                        modifier = Modifier.padding(top = 8.dp),
+                    ) {
                         Icon(Icons.Outlined.BeachAccess, null, Modifier.size(18.dp))
                         Text(stringResource(R.string.alarms_pause_all), Modifier.padding(start = 8.dp))
                     }

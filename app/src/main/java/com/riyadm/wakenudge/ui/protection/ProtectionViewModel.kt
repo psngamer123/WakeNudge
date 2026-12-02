@@ -47,6 +47,7 @@ class ProtectionViewModel @Inject constructor(
     private val history: HistoryRepository,
     private val sessions: RingSessionStore,
     private val time: TimeSource,
+    private val starter: com.riyadm.wakenudge.engine.RingStarter,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ProtectionUiState())
     val state: StateFlow<ProtectionUiState> = _state.asStateFlow()
@@ -98,7 +99,26 @@ class ProtectionViewModel @Inject constructor(
 
     fun rehearse(alarm: Alarm) {
         val at = guarded(null) { rehearsals.start(alarm) }
-        _state.value = _state.value.copy(notice = if (at != null) com.riyadm.wakenudge.R.string.protection_rehearsal_armed else com.riyadm.wakenudge.R.string.protection_rehearsal_failed)
+        if (at != null) {
+            _state.value = _state.value.copy(notice = com.riyadm.wakenudge.R.string.protection_rehearsal_armed)
+        } else {
+            // Fallback when Android blocks exact-alarm scheduling: start the test ring directly from the foreground.
+            val launched = runCatching { starter.start(rehearsals.prepareDirect(alarm)) }.isSuccess
+            _state.value = _state.value.copy(
+                notice = if (launched) com.riyadm.wakenudge.R.string.protection_rehearsal_starting_now else com.riyadm.wakenudge.R.string.protection_rehearsal_failed,
+            )
+        }
+    }
+
+    /** Starts a built-in 1-question rehearsal so Step 5 can be completed even with no mission alarms yet. */
+    fun quickRehearse(label: String) {
+        val demo = Rehearsals.quickDemoAlarm(label)
+        val launched = runCatching { starter.start(rehearsals.prepareDirect(demo)) }.isSuccess
+        if (!launched) {
+            rehearse(demo)
+        } else {
+            _state.value = _state.value.copy(notice = com.riyadm.wakenudge.R.string.protection_rehearsal_starting_now)
+        }
     }
 
     fun adminIntent(explanation: String): Intent = admin.activationIntent(explanation)

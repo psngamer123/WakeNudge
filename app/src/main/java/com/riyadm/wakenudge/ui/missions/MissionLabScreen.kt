@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -58,6 +59,7 @@ import com.riyadm.wakenudge.domain.model.MissionType
 import com.riyadm.wakenudge.missions.MissionInfo
 import com.riyadm.wakenudge.missions.MissionPreview
 import com.riyadm.wakenudge.missions.MissionSetup
+import com.riyadm.wakenudge.ui.settings.CameraCalibrationSheet
 import com.riyadm.wakenudge.ui.theme.Blobs
 import com.riyadm.wakenudge.ui.theme.PolygonShape
 
@@ -69,7 +71,7 @@ private enum class LabCategory(val labelRes: Int, val icon: ImageVector) {
 }
 
 private fun MissionType.labCategory(): LabCategory = when (this) {
-    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE -> LabCategory.BODY
+    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE, MissionType.BALANCE_HOLD -> LabCategory.BODY
     MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> LabCategory.CAMERA
     else -> LabCategory.BRAIN
 }
@@ -86,6 +88,7 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var setupConfig by remember { mutableStateOf<MissionConfig?>(null) }
     var previewConfig by remember { mutableStateOf<MissionConfig?>(null) }
     var sessionPracticed by remember { mutableIntStateOf(0) }
+    var showCameraCalibration by remember { mutableStateOf(false) }
 
     val missions = remember(category) {
         MissionInfo.pickerOrder.filter { category == LabCategory.ALL || it.labCategory() == category }
@@ -102,6 +105,14 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("mission_lab_back")) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back))
+                    }
+                },
+                actions = {
+                    IconButton(
+                        onClick = { showCameraCalibration = true },
+                        modifier = Modifier.testTag("lab_camera_cal_action"),
+                    ) {
+                        Icon(Icons.Outlined.Tune, contentDescription = stringResource(R.string.cam_cal_title))
                     }
                 },
             )
@@ -168,6 +179,14 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                             Icon(Icons.Outlined.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.mission_lab_roulette_action))
+                        }
+                        FilledTonalButton(
+                            onClick = { showCameraCalibration = true },
+                            modifier = Modifier.fillMaxWidth().testTag("lab_camera_cal_button"),
+                        ) {
+                            Icon(Icons.Outlined.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.size(8.dp))
+                            Text(stringResource(R.string.cam_cal_open_btn))
                         }
                     }
                 }
@@ -288,6 +307,10 @@ fun MissionLabScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 },
             )
         }
+    }
+
+    if (showCameraCalibration) {
+        CameraCalibrationSheet(onDismiss = { showCameraCalibration = false })
     }
 }
 

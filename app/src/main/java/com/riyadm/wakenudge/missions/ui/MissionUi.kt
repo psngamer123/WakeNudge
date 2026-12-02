@@ -480,6 +480,15 @@ internal fun SetupFrame(
 object MissionAccessibility {
     val noTimedMissions = kotlinx.coroutines.flow.MutableStateFlow(false)
     val universalOnly = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val strictBedAntiCheat = kotlinx.coroutines.flow.MutableStateFlow(true)
+    val cameraAssistAntiCheat = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val mathHintsEnabled = kotlinx.coroutines.flow.MutableStateFlow(true)
+    val cameraLightThreshold = kotlinx.coroutines.flow.MutableStateFlow(12)
+    val cameraMotionThreshold = kotlinx.coroutines.flow.MutableStateFlow(2.4f)
+    val photoMatchOffset = kotlinx.coroutines.flow.MutableStateFlow(0f)
+    val cameraAutoTorch = kotlinx.coroutines.flow.MutableStateFlow(true)
+    @Volatile
+    var onSaveCalibration: ((light: Int, motion: Float, photoOffset: Float, autoTorch: Boolean, ambientLuma: Int) -> Unit)? = null
 
     /** Switch Access and Voice Access, by package; neither gives spoken feedback, so the feedback type cannot find them. */
     private val STEP_BY_STEP_PACKAGES = setOf(

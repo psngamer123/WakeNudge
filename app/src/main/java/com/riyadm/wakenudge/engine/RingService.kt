@@ -297,7 +297,11 @@ class RingService : Service() {
      */
     private fun applyQuiet(s: RingSession, now: Long) {
         val paused = (s.pausedAt(now) && s.pauseSilences) || runCatching { calls.keepsQuiet(s.startedAt * 31 + s.alarm.id) }.getOrDefault(false)
-        guard("silencing") { audio.setSilenced(paused || s.silencedUntil > now) }
+        val audioSilenced = paused || s.silencedUntil > now || s.missionQuietUntil > now
+        guard("silencing") { audio.setSilenced(audioSilenced) }
+        if (audioSilenced) {
+            guard("silencing voice") { voice?.stopSpeaking() }
+        }
         if (paused == quiet) return
         quiet = paused
         guard("vibration") {
@@ -338,6 +342,8 @@ class RingService : Service() {
         store.current.let { it != null && it.alarm.id == s.alarm.id && it.eventId == s.eventId }
 
     private fun startVoice(s: RingSession) {
+        voiceJob?.cancel()
+        voice?.shutdown()
         voice = VoiceAnnouncer(
             context = this,
             onSpeaking = { speaking -> audio.setDucked(speaking) },
@@ -348,13 +354,19 @@ class RingService : Service() {
             val is24 = TimeText.is24Hour(this@RingService, appSettings.timeFormat)
             delay(VOICE_FIRST_DELAY_MS)
             while (isActive) {
-                voice?.speak(announcementFor(s, is24))
-                delay(s.alarm.voice.repeatSeconds.coerceAtLeast(10) * 1_000L)
+                val current = store.current
+                if (current == null || !stillOn(s) || !current.alarm.voice.enabled) break
+                val elapsed = time.elapsedMillis()
+                val silencedNow = quiet || current.silencedUntil > elapsed || current.missionQuietUntil > elapsed
+                if (!silencedNow) {
+                    voice?.speak(announcementFor(current, appSettings, is24))
+                }
+                delay(current.alarm.voice.repeatSeconds.coerceAtLeast(10) * 1_000L)
             }
         }
     }
 
-    private fun announcementFor(s: RingSession, is24: Boolean): String {
+    private fun announcementFor(s: RingSession, appSettings: AppSettings, is24: Boolean): String {
         val v = s.alarm.voice
         val parts = mutableListOf<String>()
         if (v.announceTime) {
@@ -362,7 +374,15 @@ class RingService : Service() {
             parts += getString(R.string.tts_announce_time, TimeText.spoken(now, is24))
         }
         if (v.announceLabel && s.alarm.label.isNotBlank()) parts += getString(R.string.tts_announce_label, s.alarm.label)
-        return parts.joinToString(" ").ifBlank { getString(R.string.tts_announce_default) }
+        val reminder = appSettings.customVoiceReminder.trim()
+        if (reminder.isNotEmpty()) parts += reminder
+        if (appSettings.voiceTimePressure && s.scheduledAt > 0L) {
+            val lateMinutes = ((time.nowMillis() - s.scheduledAt) / 60_000L).toInt()
+            if (lateMinutes >= 1) {
+                parts += getString(R.string.voice_time_pressure_spoken, lateMinutes)
+            }
+        }
+        return parts.joinToString(". ").ifBlank { getString(R.string.tts_announce_default) }
     }
 
     /**

@@ -42,10 +42,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.LocaleHelper
+import com.riyadm.wakenudge.domain.model.AlarmWallpaper
 import com.riyadm.wakenudge.domain.model.AudioRoute
 import com.riyadm.wakenudge.domain.model.ExpressiveTheme
 import com.riyadm.wakenudge.domain.model.ThemeMode
@@ -57,6 +58,8 @@ import com.riyadm.wakenudge.ui.components.SettingsGroup
 import com.riyadm.wakenudge.ui.components.SliderRow
 import com.riyadm.wakenudge.ui.components.SwitchRow
 import com.riyadm.wakenudge.ui.components.ValueRow
+import com.riyadm.wakenudge.ui.edit.AlarmWallpaperPickerRow
+import com.riyadm.wakenudge.ui.edit.BackupSoundPickerRow
 import com.riyadm.wakenudge.ui.edit.SoundPickerSheet
 import com.riyadm.wakenudge.ui.edit.rememberSoundTitle
 import kotlin.math.roundToInt
@@ -155,6 +158,30 @@ fun AppearanceSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, 
                     SwitchRow(
                         title = stringResource(R.string.settings_haptics), subtitle = stringResource(R.string.settings_haptics_hint),
                         checked = s.haptics, onCheckedChange = { on -> viewModel.update { it.copy(haptics = on) } }, shape = shape,
+                    )
+                }
+            }
+        }
+        item {
+            SectionTitle(stringResource(R.string.section_alarm_wallpapers))
+            SettingsGroup {
+                item { shape ->
+                    AlarmWallpaperPickerRow(
+                        selected = s.alarmWallpaper,
+                        customPhotoUri = s.customWallpaperUri,
+                        enabled = true,
+                        shape = shape,
+                        onSelectWallpaper = { wp -> viewModel.update { it.copy(alarmWallpaper = wp) } },
+                        onPickCustomPhoto = { uri -> viewModel.update { it.copy(alarmWallpaper = AlarmWallpaper.CUSTOM_PHOTO, customWallpaperUri = uri) } },
+                    )
+                }
+                item { shape ->
+                    SwitchRow(
+                        title = stringResource(R.string.opt_snooze_wallpaper),
+                        subtitle = stringResource(R.string.opt_snooze_wallpaper_hint),
+                        checked = s.snoozeWallpaperEnabled,
+                        onCheckedChange = { on -> viewModel.update { it.copy(snoozeWallpaperEnabled = on) } },
+                        shape = shape,
                     )
                 }
             }
@@ -271,6 +298,29 @@ fun AudioSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier, viewM
                             valueRange = 20f..100f, steps = 15, shape = shape,
                         )
                     }
+                }
+            }
+        }
+        item {
+            SectionTitle(stringResource(R.string.section_mission_experience))
+            SettingsGroup {
+                item { shape ->
+                    SwitchRow(
+                        title = stringResource(R.string.opt_auto_mute_mission),
+                        subtitle = stringResource(R.string.opt_auto_mute_mission_hint),
+                        checked = s.autoMuteDuringMission,
+                        onCheckedChange = { on -> viewModel.update { it.copy(autoMuteDuringMission = on) } },
+                        shape = shape,
+                    )
+                }
+                item { shape ->
+                    BackupSoundPickerRow(
+                        selectedToneId = s.backupToneId,
+                        enabled = true,
+                        shape = shape,
+                        previewer = viewModel.soundPreviewer,
+                        onSelect = { id -> viewModel.update { it.copy(backupToneId = id) } },
+                    )
                 }
             }
         }

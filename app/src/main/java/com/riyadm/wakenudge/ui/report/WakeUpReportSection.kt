@@ -13,10 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.DeleteSweep
@@ -26,6 +29,7 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,7 +56,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.core.TimeText
@@ -63,8 +67,10 @@ import com.riyadm.wakenudge.domain.model.WakeCheck
 import com.riyadm.wakenudge.domain.stats.AlarmOptimizer
 import com.riyadm.wakenudge.domain.stats.HowItWent
 import com.riyadm.wakenudge.domain.stats.MorningBriefing
+import com.riyadm.wakenudge.domain.stats.MorningClockHighlights
 import com.riyadm.wakenudge.domain.stats.MotivationTone
 import com.riyadm.wakenudge.domain.stats.OptimizationKind
+import com.riyadm.wakenudge.domain.stats.ReportOutcomeFilter
 import com.riyadm.wakenudge.domain.stats.WakeGrade
 import com.riyadm.wakenudge.ui.components.ConfirmDialog
 import com.riyadm.wakenudge.ui.theme.WakeMotion
@@ -101,6 +107,48 @@ fun WakeUpReportSection(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        item(key = "alarms-only-filter-bar") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                    modifier = Modifier.fillMaxWidth().testTag("report_no_timers_banner"),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            Icons.Outlined.Alarm,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.report_alarms_only_badge),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(ReportOutcomeFilter.entries, key = { it.name }) { filter ->
+                        FilterChip(
+                            selected = state.outcomeFilter == filter,
+                            onClick = { viewModel.setOutcomeFilter(filter) },
+                            label = { Text(stringResource(outcomeFilterLabel(filter))) },
+                            modifier = Modifier.testTag("report_filter_${filter.name.lowercase()}"),
+                        )
+                    }
+                }
+            }
+        }
+        if (state.highlights.totalAlarms > 0) {
+            item(key = "morning-highlights-strip") {
+                MorningHighlightsStrip(state.highlights)
+            }
+        }
         item {
             Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -582,4 +630,39 @@ private fun escapeOutcomeLabel(outcome: EscapeOutcome): Int = when (outcome) {
     EscapeOutcome.RE_RANG -> R.string.escape_outcome_rerang
     EscapeOutcome.PULLED_BACK -> R.string.escape_outcome_pulled
     EscapeOutcome.BYPASSED -> R.string.escape_outcome_bypassed
+}
+
+private fun outcomeFilterLabel(filter: ReportOutcomeFilter): Int = when (filter) {
+    ReportOutcomeFilter.ALL -> R.string.report_filter_all
+    ReportOutcomeFilter.CLEAN_WAKES -> R.string.report_filter_clean
+    ReportOutcomeFilter.SNOOZED -> R.string.report_filter_snoozed
+    ReportOutcomeFilter.MISSED -> R.string.report_filter_missed
+}
+
+@Composable
+private fun MorningHighlightsStrip(h: MorningClockHighlights) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = scheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth().testTag("report_highlights_strip"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
+            HighlightMetric("${h.cleanRatePercent}%", stringResource(R.string.report_metric_clean_rate), scheme.primary)
+            HighlightMetric("${h.cleanWakes}", stringResource(R.string.report_metric_clean_wakes), scheme.tertiary)
+            HighlightMetric("${h.snoozedCount}", stringResource(R.string.report_metric_snoozed), scheme.secondary)
+            HighlightMetric("${h.missedCount}", stringResource(R.string.report_metric_missed), scheme.error)
+        }
+    }
+}
+
+@Composable
+private fun HighlightMetric(value: String, label: String, color: androidx.compose.ui.graphics.Color) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = color)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }

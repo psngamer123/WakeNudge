@@ -56,7 +56,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.domain.model.Alarm
+import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.engine.audio.AlarmVibrator
+import com.riyadm.wakenudge.engine.audio.SoundPreviewer
 import com.riyadm.wakenudge.domain.model.AntiOversleepSettings
 import com.riyadm.wakenudge.ui.util.LockText
 import com.riyadm.wakenudge.ui.theme.Blobs
@@ -110,6 +112,9 @@ class CategoryOptions(
     val groups: List<com.riyadm.wakenudge.domain.model.AlarmGroup> = emptyList(),
     val wakeCheckFailOnExit: Boolean = true,
     val onWakeCheckFailOnExitChange: ((Boolean) -> Unit)? = null,
+    val settings: AppSettings = AppSettings(),
+    val onUpdateSettings: (((AppSettings) -> AppSettings) -> Unit)? = null,
+    val soundPreviewer: SoundPreviewer? = null,
 )
 
 /** [rehearsed]: this alarm, with the missions it has now, had a finished rehearsal, which removing its way out needs. */
@@ -147,7 +152,14 @@ fun LazyListScope.alarmCategories(
             ) {
                 when (category) {
                     AlarmCategory.VOLUME -> {
-                        VolumeSection(alarm, enabled, onChange)
+                        VolumeSection(
+                            alarm = alarm,
+                            enabled = enabled,
+                            onChange = onChange,
+                            settings = options.settings,
+                            onUpdateSettings = options.onUpdateSettings,
+                            soundPreviewer = options.soundPreviewer,
+                        )
                         VibrationSection(alarm, enabled, vibrator, onChange)
                     }
                     AlarmCategory.SNOOZE -> SnoozeSection(
@@ -155,9 +167,22 @@ fun LazyListScope.alarmCategories(
                         snoozeMissions = { options.missionSlots?.snoozeMissions?.invoke(alarm, enabled, onChange) },
                         showTitle = false,
                     )
-                    AlarmCategory.STOPPING -> StoppingSection(alarm, enabled, onChange, options.protection)
+                    AlarmCategory.STOPPING -> StoppingSection(
+                        alarm = alarm,
+                        enabled = enabled,
+                        onChange = onChange,
+                        protection = options.protection,
+                        settings = options.settings,
+                        onUpdateSettings = options.onUpdateSettings,
+                    )
                     AlarmCategory.LEAVING -> LeavingSection(alarm, enabled, onChange, options.protection)
-                    AlarmCategory.LIGHT -> LightSection(alarm, enabled, onChange)
+                    AlarmCategory.LIGHT -> LightSection(
+                        alarm = alarm,
+                        enabled = enabled,
+                        onChange = onChange,
+                        settings = options.settings,
+                        onUpdateSettings = options.onUpdateSettings,
+                    )
                     AlarmCategory.STILL_UP -> StillUpSection(
                         alarm = alarm,
                         enabled = enabled,

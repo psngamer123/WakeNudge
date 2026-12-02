@@ -55,4 +55,21 @@ object TimeText {
         val base = if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
         return if (withHundredths) base + ".%02d".format((total % 1000) / 10) else base
     }
+
+    /** "05:09.042" / "1:05:09.042" clock style with 3-digit millisecond precision. */
+    fun clockDurationMillis(millis: Long): String {
+        val (main, sub) = clockDurationParts(millis, threeDigitMillis = true)
+        return "$main$sub"
+    }
+
+    /** Splits a clock duration into ("05:09", ".042") or ("05:09", ".04") so the fractional part can be styled distinctly. */
+    fun clockDurationParts(millis: Long, threeDigitMillis: Boolean): Pair<String, String> {
+        val total = millis.coerceAtLeast(0)
+        val h = total / 3_600_000
+        val m = (total / 60_000) % 60
+        val s = (total / 1000) % 60
+        val base = if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
+        val frac = if (threeDigitMillis) ".%03d".format(total % 1000) else ".%02d".format((total % 1000) / 10)
+        return base to frac
+    }
 }

@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +27,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SlowMotionVideo
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -37,7 +40,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,7 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -90,6 +95,7 @@ fun DeviceCompatScreen(
     val s = viewModel.settings.collectAsStateWithLifecycle().value ?: return
     val alarms by viewModel.alarms.collectAsStateWithLifecycle()
     val profile = remember(context) { DeviceCompat.inspect(context) }
+    var showCameraCalibration by remember { mutableStateOf(false) }
 
     val exportIcsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("text/calendar"),
@@ -197,6 +203,38 @@ fun DeviceCompatScreen(
                         HardwareCapabilityRow(stringResource(R.string.compat_hw_accel), profile.hasAccelerometer)
                         HardwareCapabilityRow(stringResource(R.string.compat_hw_steps), profile.hasStepSensor)
                         HardwareCapabilityRow(stringResource(R.string.compat_hw_vibrator), profile.hasVibrator)
+                        if (profile.hasCamera) {
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                            ) {
+                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(
+                                        text = stringResource(R.string.cam_cal_title),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            R.string.cam_cal_card_hint,
+                                            s.cameraLightThreshold,
+                                            s.cameraMotionThreshold,
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    FilledTonalButton(
+                                        onClick = { showCameraCalibration = true },
+                                        modifier = Modifier.fillMaxWidth().testTag("compat_camera_cal_btn"),
+                                    ) {
+                                        Icon(Icons.Outlined.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.size(8.dp))
+                                        Text(stringResource(R.string.cam_cal_open_btn))
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -280,6 +318,10 @@ fun DeviceCompatScreen(
                 }
             }
         }
+    }
+
+    if (showCameraCalibration) {
+        CameraCalibrationSheet(onDismiss = { showCameraCalibration = false })
     }
 }
 

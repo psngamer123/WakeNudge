@@ -21,6 +21,42 @@ enum class ExpressiveTheme {
 }
 
 @Serializable
+enum class AlarmWallpaper {
+    AURORA_PULSE,
+    SUNRISE_HORIZON,
+    DEEP_OCEAN,
+    NEON_WAVE,
+    FOREST_MIST,
+    MIDNIGHT_GOLD,
+    CYBER_GRID,
+    CUSTOM_PHOTO,
+}
+
+@Serializable
+enum class TimerVisualStyle {
+    WAVY_RING,
+    SEGMENTED_DIAL,
+    NEON_DIGITAL,
+    MINIMAL_CARD,
+}
+
+@Serializable
+enum class TimerAccent {
+    THEME_PRIMARY,
+    ELECTRIC_CYAN,
+    SUNSET_AMBER,
+    EMERALD_PULSE,
+    CRIMSON_FOCUS,
+}
+
+@Serializable
+enum class ClockFaceStyle {
+    ANALOG_DIGITAL,
+    DIGITAL,
+    COMPACT,
+}
+
+@Serializable
 data class SmartBulbSettings(
     val enabled: Boolean = false,
     /** HTTPS webhook endpoint (Home Assistant, IFTTT, Tuya/Cosy Life bridge). */
@@ -173,6 +209,46 @@ data class AppSettings(
     val universalNoSensorMode: Boolean = false,
     /** Counts leaving or closing the "Still awake?" verification screen before proving awake as a failed alarm and triggers re-ring. */
     val wakeCheckFailOnExit: Boolean = true,
+    /** Animated Expressive wallpaper or custom photo behind the ringing and snooze screens. */
+    val alarmWallpaper: AlarmWallpaper = AlarmWallpaper.AURORA_PULSE,
+    /** Content URI chosen via zero-permission Android Photo Picker when [alarmWallpaper] is [AlarmWallpaper.CUSTOM_PHOTO]. */
+    val customWallpaperUri: String? = null,
+    /** Applies the chosen alarm wallpaper style to the active snooze banner and countdown surface. */
+    val snoozeWallpaperEnabled: Boolean = true,
+    /** Automatically silences alarm audio and TTS while actively solving a mission, resuming if idle. */
+    val autoMuteDuringMission: Boolean = true,
+    /** Bundled tone ID played for backup alarms, escalation layers, and fallback recovery. */
+    val backupToneId: String = "backup",
+    /** Announces elapsed minutes since scheduled time and displays a live time-pressure urgency ticker. */
+    val voiceTimePressure: Boolean = true,
+    /** Optional custom motivational phrase or label reminder spoken aloud and shown while ringing. */
+    val customVoiceReminder: String = "",
+    /** Rejects flat-in-bed posture and covered-phone readings during Steps and Squats missions. */
+    val strictBedAntiCheat: Boolean = true,
+    /** Enables optional CameraX scene/light movement verification during Steps and Squats missions. */
+    val cameraAssistAntiCheat: Boolean = false,
+    /** Shows progressive calculator-style range hints in the Math mission. */
+    val mathHintsEnabled: Boolean = true,
+    /** Displays 3-digit millisecond precision on running countdown timers. */
+    val timerShowMilliseconds: Boolean = false,
+    /** Visual rendering style of timer cards on the Timer tab. */
+    val timerVisualStyle: TimerVisualStyle = TimerVisualStyle.WAVY_RING,
+    /** Accent color palette for timer rings, dials, and readouts. */
+    val timerAccent: TimerAccent = TimerAccent.THEME_PRIMARY,
+    /** Display style for World Clock cards (Analog + Digital, Digital only, or Compact). */
+    val worldClockStyle: ClockFaceStyle = ClockFaceStyle.ANALOG_DIGITAL,
+    /** Displays 3-digit milliseconds (.000) instead of hundredths (.00) on the Stopwatch tab. */
+    val stopwatchShowMillis: Boolean = false,
+    /** Minimum mean luminance (0..255) before camera anti-cheat flags the lens as dark/covered. */
+    val cameraLightThreshold: Int = 12,
+    /** Minimum average frame-to-frame luma delta required to confirm live room motion. */
+    val cameraMotionThreshold: Float = 2.4f,
+    /** Photo mission match threshold offset (-0.12..+0.10) calibrated for the user's room lighting. */
+    val photoMatchOffset: Float = 0f,
+    /** Allows automatic torch activation when the camera detects an overly dim scene. */
+    val cameraAutoTorch: Boolean = true,
+    /** Ambient room luminance recorded by the last 1-tap auto-calibration (-1 when never calibrated). */
+    val cameraCalibratedAmbientLuma: Int = -1,
 ) {
     /**
      * The three update fields describe this installation, not the user's alarm setup, so a backup neither carries

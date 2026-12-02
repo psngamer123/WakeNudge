@@ -226,6 +226,11 @@ class AlarmEditViewModel @Inject constructor(
         viewModelScope.launch { runCatching { settingsRepo.update { it.copy(wakeCheckFailOnExit = enabled) } } }
     }
 
+    /** Updates shared v1.5 alarm experience preferences (wallpaper, auto-mute, backup tone, voice reminder, anti-cheat). */
+    fun updateSettings(transform: (AppSettings) -> AppSettings) {
+        viewModelScope.launch { runCatching { settingsRepo.update(transform) } }
+    }
+
     private val notices = Channel<EditNotice>(Channel.BUFFERED)
 
     /** What the level rules did or refused, to be said on screen. */

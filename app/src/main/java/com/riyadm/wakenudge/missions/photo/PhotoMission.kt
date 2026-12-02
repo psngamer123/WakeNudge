@@ -20,12 +20,15 @@ import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.NoPhotography
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -52,8 +55,12 @@ import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.domain.model.MissionConfig
 import com.riyadm.wakenudge.missions.MissionParams
 import com.riyadm.wakenudge.missions.camera.CameraAnalysisView
+import com.riyadm.wakenudge.missions.camera.CameraCalibration
+import com.riyadm.wakenudge.missions.camera.CameraCalibrationProfile
 import com.riyadm.wakenudge.missions.camera.FrameSampling
 import com.riyadm.wakenudge.missions.camera.Thumbnails
+import com.riyadm.wakenudge.missions.sensors.CameraMotionSampler
+import com.riyadm.wakenudge.missions.ui.MissionAccessibility
 import com.riyadm.wakenudge.missions.ui.MissionButton
 import com.riyadm.wakenudge.missions.ui.MissionButtonKind
 import com.riyadm.wakenudge.missions.ui.MissionNotice
@@ -97,7 +104,13 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
         }
         return
     }
-    val threshold = remember(config.difficulty) { PhotoMatcher.thresholdFor(config.difficulty) }
+    val photoOffset by MissionAccessibility.photoMatchOffset.collectAsState()
+    val lightThreshold by MissionAccessibility.cameraLightThreshold.collectAsState()
+    val motionThreshold by MissionAccessibility.cameraMotionThreshold.collectAsState()
+    val autoTorch by MissionAccessibility.cameraAutoTorch.collectAsState()
+    val threshold = remember(config.difficulty, photoOffset) {
+        CameraCalibration.adjustedPhotoThreshold(config.difficulty, photoOffset)
+    }
     val thumbnail = remember(config.params[MissionParams.THUMB]) { Thumbnails.decode(config.params[MissionParams.THUMB]) }
     val total = config.count.coerceAtLeast(1)
     val latestOnInteraction by rememberUpdatedState(onInteraction)
@@ -110,6 +123,11 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
     var cameraFailed by remember { mutableStateOf(false) }
     var lowContrast by remember { mutableStateOf(false) }
     var cameraProblem by remember { mutableStateOf<FallbackReason?>(null) }
+    var showCalibratePanel by remember { mutableStateOf(false) }
+    var liveLuma by remember { mutableIntStateOf(0) }
+    var liveStdDev by remember { mutableIntStateOf(0) }
+    var liveMotion by remember { mutableFloatStateOf(0f) }
+    val telemetrySampler = remember { CameraMotionSampler() }
     val hold = remember(threshold) { MatchHold(threshold) }
     val passing = remember { AtomicBoolean(false) }
     val lastInteractionNs = remember { java.util.concurrent.atomic.AtomicLong(0L) }
@@ -154,11 +172,16 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
                         modifier = Modifier.fillMaxSize(),
                         analysisSize = Size(640, 480),
                         torchOn = torchOn,
+                        autoTorch = autoTorch,
                         onTorchAvailable = { torchAvailable = it },
                         onUnavailable = { cameraFailed = true },
                         onDark = { cameraProblem = FallbackReason.CAMERA_DARK; cameraFailed = true },
                         onLowContrast = { lowContrast = it },
                     ) { image ->
+                        val sample = telemetrySampler.analyze(image)
+                        liveLuma = sample.meanLuma.roundToInt()
+                        liveStdDev = sample.stdDev.roundToInt()
+                        liveMotion = sample.frameDiff.toFloat()
                         if (passing.get()) return@CameraAnalysisView
                         val now = SystemClock.elapsedRealtimeNanos()
                         val frame = PhotoSignatureBuilder.build(FrameSampling.rgb(image, SIGNATURE_SAMPLE, SIGNATURE_SAMPLE))
@@ -198,13 +221,94 @@ internal fun PhotoMission(config: MissionConfig, onInteraction: () -> Unit, onCo
                                 .border(2.dp, Color.White, RoundedCornerShape(16.dp)),
                         )
                     }
-                    if (torchAvailable) {
-                        IconButton(onClick = { torchOn = !torchOn }, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(TouchTarget)) {
+                    Row(
+                        modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        IconButton(
+                            onClick = { showCalibratePanel = !showCalibratePanel; latestOnInteraction() },
+                            modifier = Modifier.size(TouchTarget),
+                        ) {
                             Icon(
-                                if (torchOn) Icons.Filled.FlashlightOn else Icons.Filled.FlashlightOff,
-                                contentDescription = stringResource(if (torchOn) R.string.mission_torch_off else R.string.mission_torch_on),
-                                tint = Color.White,
+                                Icons.Outlined.Tune,
+                                contentDescription = stringResource(R.string.cam_cal_title),
+                                tint = if (showCalibratePanel) MaterialTheme.colorScheme.tertiary else Color.White,
                             )
+                        }
+                        if (torchAvailable) {
+                            IconButton(onClick = { torchOn = !torchOn }, modifier = Modifier.size(TouchTarget)) {
+                                Icon(
+                                    if (torchOn) Icons.Filled.FlashlightOn else Icons.Filled.FlashlightOff,
+                                    contentDescription = stringResource(if (torchOn) R.string.mission_torch_off else R.string.mission_torch_on),
+                                    tint = Color.White,
+                                )
+                            }
+                        }
+                    }
+                    if (showCalibratePanel && !finished) {
+                        androidx.compose.material3.Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = Color.Black.copy(alpha = 0.78f),
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.cam_cal_quick_live, liveLuma, liveStdDev),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                )
+                                Text(
+                                    text = stringResource(R.string.cam_cal_photo_offset_value, (photoOffset * 100).roundToInt()),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White.copy(alpha = 0.85f),
+                                )
+                                Slider(
+                                    value = photoOffset,
+                                    onValueChange = { next ->
+                                        MissionAccessibility.onSaveCalibration?.invoke(
+                                            lightThreshold,
+                                            motionThreshold,
+                                            next,
+                                            autoTorch,
+                                            liveLuma,
+                                        )
+                                    },
+                                    valueRange = CameraCalibrationProfile.MIN_PHOTO_OFFSET..CameraCalibrationProfile.MAX_PHOTO_OFFSET,
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    androidx.compose.material3.TextButton(
+                                        onClick = {
+                                            val auto = CameraCalibration.autoCalibrateFromRoom(
+                                                ambientLuma = liveLuma.toDouble(),
+                                                ambientStdDev = liveStdDev.toDouble(),
+                                                baselineNoiseDiff = liveMotion.toDouble(),
+                                            )
+                                            haptics.confirm()
+                                            MissionAccessibility.onSaveCalibration?.invoke(
+                                                auto.lightThreshold,
+                                                auto.motionThreshold,
+                                                auto.photoMatchOffset,
+                                                auto.autoTorch,
+                                                auto.ambientLuma,
+                                            )
+                                        },
+                                    ) {
+                                        Text(stringResource(R.string.cam_cal_auto_btn), color = MaterialTheme.colorScheme.inversePrimary)
+                                    }
+                                    androidx.compose.material3.TextButton(onClick = { showCalibratePanel = false }) {
+                                        Text(stringResource(R.string.action_ok), color = Color.White)
+                                    }
+                                }
+                            }
                         }
                     }
                     if (suggestTorch && !torchOn && !finished) {

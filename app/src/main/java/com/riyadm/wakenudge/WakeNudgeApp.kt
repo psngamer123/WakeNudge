@@ -45,12 +45,38 @@ class WakeNudgeApp : Application() {
         torch.start(appScope)
         // Drives smart-bulb lighting automation across sunrise, ringing, drowsy alert, and wake completion.
         smartBulb.start(appScope)
+        MissionAccessibility.onSaveCalibration = { light, motion, photoOffset, autoTorch, ambientLuma ->
+            MissionAccessibility.cameraLightThreshold.value = light
+            MissionAccessibility.cameraMotionThreshold.value = motion
+            MissionAccessibility.photoMatchOffset.value = photoOffset
+            MissionAccessibility.cameraAutoTorch.value = autoTorch
+            appScope.launch {
+                runCatching {
+                    settings.update {
+                        it.copy(
+                            cameraLightThreshold = light.coerceIn(4, 40),
+                            cameraMotionThreshold = motion.coerceIn(0.8f, 6.0f),
+                            photoMatchOffset = photoOffset.coerceIn(-0.12f, 0.10f),
+                            cameraAutoTorch = autoTorch,
+                            cameraCalibratedAmbientLuma = ambientLuma,
+                        )
+                    }
+                }
+            }
+        }
         // Missions read this without the settings at hand: the ring screen, the still-awake screen, the editor.
         appScope.launch {
             runCatching {
                 settings.settings.collect {
                     MissionAccessibility.noTimedMissions.value = it.noTimedMissions
                     MissionAccessibility.universalOnly.value = it.universalNoSensorMode
+                    MissionAccessibility.strictBedAntiCheat.value = it.strictBedAntiCheat
+                    MissionAccessibility.cameraAssistAntiCheat.value = it.cameraAssistAntiCheat
+                    MissionAccessibility.mathHintsEnabled.value = it.mathHintsEnabled
+                    MissionAccessibility.cameraLightThreshold.value = it.cameraLightThreshold
+                    MissionAccessibility.cameraMotionThreshold.value = it.cameraMotionThreshold
+                    MissionAccessibility.photoMatchOffset.value = it.photoMatchOffset
+                    MissionAccessibility.cameraAutoTorch.value = it.cameraAutoTorch
                     LocaleHelper.save(this@WakeNudgeApp, it.languageTag)
                 }
             }

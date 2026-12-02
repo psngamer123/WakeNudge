@@ -404,7 +404,7 @@ private enum class PickerCategory(val labelRes: Int) {
 }
 
 private fun MissionType.pickerCategory(): PickerCategory = when (this) {
-    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE -> PickerCategory.BODY
+    MissionType.SHAKE, MissionType.STEPS, MissionType.SQUATS, MissionType.BREATHE, MissionType.BALANCE_HOLD -> PickerCategory.BODY
     MissionType.QR_BARCODE, MissionType.NFC, MissionType.PHOTO -> PickerCategory.CAMERA
     else -> PickerCategory.BRAIN
 }
@@ -534,6 +534,10 @@ private fun countRange(type: MissionType) = when (type) {
     MissionType.REACTION -> CountRange(3, 12, 1)
     MissionType.STROOP_COLOR -> CountRange(3, 15, 1)
     MissionType.SEQUENCE_SORT -> CountRange(1, 6, 1)
+    MissionType.WORD_SCRAMBLE -> CountRange(1, 8, 1)
+    MissionType.ODD_ONE_OUT -> CountRange(2, 10, 1)
+    MissionType.EQUATION_TRUE_FALSE -> CountRange(3, 15, 1)
+    MissionType.BALANCE_HOLD -> CountRange(1, 8, 1)
 }
 
 private fun countLabel(type: MissionType) = when (type) {
@@ -543,7 +547,9 @@ private fun countLabel(type: MissionType) = when (type) {
     MissionType.SHAKE -> R.string.edit_missions_count_shake
     MissionType.STEPS -> R.string.edit_missions_count_steps
     MissionType.SQUATS -> R.string.edit_missions_count_squats
-    MissionType.FOCUS_TAP, MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT -> R.string.edit_missions_count_rounds
+    MissionType.FOCUS_TAP, MissionType.STROOP_COLOR, MissionType.SEQUENCE_SORT,
+    MissionType.WORD_SCRAMBLE, MissionType.ODD_ONE_OUT, MissionType.EQUATION_TRUE_FALSE,
+    MissionType.BALANCE_HOLD -> R.string.edit_missions_count_rounds
     MissionType.RHYTHM -> R.string.edit_missions_count_rhythm
     MissionType.BREATHE -> R.string.edit_missions_count_breathe
     MissionType.REACTION -> R.string.edit_missions_count_reaction

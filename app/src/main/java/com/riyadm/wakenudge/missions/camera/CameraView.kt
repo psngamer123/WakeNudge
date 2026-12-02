@@ -55,6 +55,7 @@ internal fun CameraAnalysisView(
     modifier: Modifier = Modifier,
     analysisSize: Size = Size(640, 480),
     torchOn: Boolean = false,
+    autoTorch: Boolean = true,
     onTorchAvailable: (Boolean) -> Unit = {},
     onUnavailable: () -> Unit = {},
     onDark: () -> Unit = {},
@@ -108,13 +109,13 @@ internal fun CameraAnalysisView(
             lastFrameAt.set(now)
             try {
                 val stdDev = FrameSampling.lumaStdDev(image)
-                val verdict = darkWatch.onFrame(now, stdDev, hasTorch.get())
+                val verdict = darkWatch.onFrame(now, stdDev, hasTorch.get() && autoTorch)
                 ContextCompat.getMainExecutor(context).execute {
                     latestLowContrast(stdDev < DarkFrameWatch.FLAT_STDDEV)
                 }
                 when (verdict) {
                     DarkFrameWatch.Verdict.FINE -> Unit
-                    DarkFrameWatch.Verdict.TRY_TORCH -> ContextCompat.getMainExecutor(context).execute { torchForced = true }
+                    DarkFrameWatch.Verdict.TRY_TORCH -> if (autoTorch) ContextCompat.getMainExecutor(context).execute { torchForced = true }
                     DarkFrameWatch.Verdict.DARK -> ContextCompat.getMainExecutor(context).execute {
                         if (!darkReported) {
                             darkReported = true

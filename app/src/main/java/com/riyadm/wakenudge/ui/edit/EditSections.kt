@@ -1,19 +1,27 @@
 package com.riyadm.wakenudge.ui.edit
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.FlashlightOn
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +35,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riyadm.wakenudge.R
 import com.riyadm.wakenudge.domain.model.Alarm
+import com.riyadm.wakenudge.domain.model.AlarmWallpaper
 import com.riyadm.wakenudge.domain.model.AntiOversleepSettings
+import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.domain.model.VibrationPattern
 import com.riyadm.wakenudge.domain.model.VolumeKeyAction
 import com.riyadm.wakenudge.domain.model.VolumeSettings
@@ -81,7 +91,14 @@ fun SoundRow(alarm: Alarm, enabled: Boolean, previewer: SoundPreviewer, onChange
  * slider's lowest position, so dragging an alarm quiet could land on it and ring at the phone's (loud) level instead.
  */
 @Composable
-fun VolumeSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -> Unit) {
+fun VolumeSection(
+    alarm: Alarm,
+    enabled: Boolean,
+    onChange: ((Alarm) -> Alarm) -> Unit,
+    settings: AppSettings = AppSettings(),
+    onUpdateSettings: (((AppSettings) -> AppSettings) -> Unit)? = null,
+    soundPreviewer: SoundPreviewer? = null,
+) {
     val v = alarm.volume
     val a = alarm.antiOversleep
     fun set(block: (VolumeSettings) -> VolumeSettings) = onChange { it.copy(volume = block(it.volume)) }
@@ -192,6 +209,17 @@ fun VolumeSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -
                 onCheckedChange = { on -> setAo { it.copy(forceSpeaker = on) } },
                 shape = shape, enabled = enabled,
             )
+        }
+        if (onUpdateSettings != null) {
+            item { shape ->
+                BackupSoundPickerRow(
+                    selectedToneId = settings.backupToneId,
+                    enabled = enabled,
+                    shape = shape,
+                    previewer = soundPreviewer,
+                    onSelect = { id -> onUpdateSettings { it.copy(backupToneId = id) } },
+                )
+            }
         }
     }
     Text(
@@ -474,7 +502,14 @@ private enum class WayOutChoice { HOLD, TASKS, NONE }
  * The way out can be removed only on an alarm with a mission that had a finished rehearsal ([protection]).
  */
 @Composable
-fun StoppingSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -> Unit, protection: ProtectionLink?) {
+fun StoppingSection(
+    alarm: Alarm,
+    enabled: Boolean,
+    onChange: ((Alarm) -> Alarm) -> Unit,
+    protection: ProtectionLink?,
+    settings: AppSettings = AppSettings(),
+    onUpdateSettings: (((AppSettings) -> AppSettings) -> Unit)? = null,
+) {
     val a = alarm.antiOversleep
     fun set(block: (AntiOversleepSettings) -> AntiOversleepSettings) = onChange { it.copy(antiOversleep = block(it.antiOversleep)) }
     var confirmNone by remember { mutableStateOf(false) }
@@ -620,6 +655,51 @@ fun StoppingSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm)
                     onMinus = { set { it.copy(backupCount = (a.backupCount - 1).coerceAtLeast(1)) } },
                     onPlus = { set { it.copy(backupCount = (a.backupCount + 1).coerceAtMost(3)) } },
                     canMinus = a.backupCount > 1, canPlus = a.backupCount < 3, shape = shape, enabled = enabled,
+                )
+            }
+        }
+    }
+    if (onUpdateSettings != null) {
+        SectionTitle(stringResource(R.string.section_mission_experience))
+        SettingsGroup {
+            item { shape ->
+                SwitchRow(
+                    title = stringResource(R.string.opt_auto_mute_mission),
+                    subtitle = stringResource(R.string.opt_auto_mute_mission_hint),
+                    icon = Icons.AutoMirrored.Outlined.VolumeOff,
+                    checked = settings.autoMuteDuringMission,
+                    onCheckedChange = { on -> onUpdateSettings { it.copy(autoMuteDuringMission = on) } },
+                    shape = shape, enabled = enabled,
+                )
+            }
+            item { shape ->
+                SwitchRow(
+                    title = stringResource(R.string.opt_math_hints),
+                    subtitle = stringResource(R.string.opt_math_hints_hint),
+                    icon = Icons.Outlined.Lightbulb,
+                    checked = settings.mathHintsEnabled,
+                    onCheckedChange = { on -> onUpdateSettings { it.copy(mathHintsEnabled = on) } },
+                    shape = shape, enabled = enabled,
+                )
+            }
+            item { shape ->
+                SwitchRow(
+                    title = stringResource(R.string.opt_strict_bed_anticheat),
+                    subtitle = stringResource(R.string.opt_strict_bed_anticheat_hint),
+                    icon = Icons.Outlined.Shield,
+                    checked = settings.strictBedAntiCheat,
+                    onCheckedChange = { on -> onUpdateSettings { it.copy(strictBedAntiCheat = on) } },
+                    shape = shape, enabled = enabled,
+                )
+            }
+            item { shape ->
+                SwitchRow(
+                    title = stringResource(R.string.opt_camera_assist_anticheat),
+                    subtitle = stringResource(R.string.opt_camera_assist_anticheat_hint),
+                    icon = Icons.Outlined.PhotoCamera,
+                    checked = settings.cameraAssistAntiCheat,
+                    onCheckedChange = { on -> onUpdateSettings { it.copy(cameraAssistAntiCheat = on) } },
+                    shape = shape, enabled = enabled,
                 )
             }
         }
@@ -789,7 +869,13 @@ internal fun volumeKeyLabel(a: VolumeKeyAction) = when (a) {
 
 /** Spoken time, the screen's glow before the alarm, the torch and the brightness while it rings. */
 @Composable
-fun LightSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) -> Unit) {
+fun LightSection(
+    alarm: Alarm,
+    enabled: Boolean,
+    onChange: ((Alarm) -> Alarm) -> Unit,
+    settings: AppSettings = AppSettings(),
+    onUpdateSettings: (((AppSettings) -> AppSettings) -> Unit)? = null,
+) {
     val voice = alarm.voice
     val s = alarm.sunrise
     SettingsGroup {
@@ -819,6 +905,31 @@ fun LightSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) ->
                     onCheckedChange = { on -> onChange { it.copy(voice = it.voice.copy(announceLabel = on)) } },
                     shape = shape, enabled = enabled,
                 )
+            }
+            if (onUpdateSettings != null) {
+                item { shape ->
+                    SwitchRow(
+                        title = stringResource(R.string.opt_time_pressure),
+                        subtitle = stringResource(R.string.opt_time_pressure_hint),
+                        icon = Icons.Outlined.Timer,
+                        checked = settings.voiceTimePressure,
+                        onCheckedChange = { on -> onUpdateSettings { it.copy(voiceTimePressure = on) } },
+                        shape = shape, enabled = enabled,
+                    )
+                }
+                item { shape ->
+                    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = settings.customVoiceReminder,
+                            onValueChange = { txt -> if (txt.length <= 80) onUpdateSettings { it.copy(customVoiceReminder = txt) } },
+                            label = { Text(stringResource(R.string.opt_custom_voice_reminder)) },
+                            placeholder = { Text(stringResource(R.string.opt_custom_voice_reminder_hint)) },
+                            singleLine = true,
+                            enabled = enabled,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                        )
+                    }
+                }
             }
             item { shape ->
                 val steps = listOf(15, 30, 45, 60, 90, 120)
@@ -875,6 +986,31 @@ fun LightSection(alarm: Alarm, enabled: Boolean, onChange: ((Alarm) -> Alarm) ->
                 onCheckedChange = { on -> onChange { it.copy(antiOversleep = it.antiOversleep.copy(fullBrightness = on)) } },
                 shape = shape, enabled = enabled,
             )
+        }
+    }
+    if (onUpdateSettings != null) {
+        SectionTitle(stringResource(R.string.section_alarm_wallpapers))
+        SettingsGroup {
+            item { shape ->
+                AlarmWallpaperPickerRow(
+                    selected = settings.alarmWallpaper,
+                    customPhotoUri = settings.customWallpaperUri,
+                    enabled = enabled,
+                    shape = shape,
+                    onSelectWallpaper = { wp -> onUpdateSettings { it.copy(alarmWallpaper = wp) } },
+                    onPickCustomPhoto = { uri -> onUpdateSettings { it.copy(alarmWallpaper = AlarmWallpaper.CUSTOM_PHOTO, customWallpaperUri = uri) } },
+                )
+            }
+            item { shape ->
+                SwitchRow(
+                    title = stringResource(R.string.opt_snooze_wallpaper),
+                    subtitle = stringResource(R.string.opt_snooze_wallpaper_hint),
+                    icon = Icons.Outlined.Wallpaper,
+                    checked = settings.snoozeWallpaperEnabled,
+                    onCheckedChange = { on -> onUpdateSettings { it.copy(snoozeWallpaperEnabled = on) } },
+                    shape = shape, enabled = enabled,
+                )
+            }
         }
     }
 }

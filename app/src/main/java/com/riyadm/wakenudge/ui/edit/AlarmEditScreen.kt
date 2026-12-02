@@ -57,11 +57,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.wakenudge.R
-import com.riyadm.wakenudge.ui.util.LockText
+import com.riyadm.wakenudge.core.TimeText
 import com.riyadm.wakenudge.domain.model.Alarm
+import com.riyadm.wakenudge.domain.model.AppSettings
 import com.riyadm.wakenudge.ui.components.AlarmTimePicker
 import com.riyadm.wakenudge.ui.components.ConfirmDialog
 import com.riyadm.wakenudge.ui.components.DayChip
@@ -69,8 +70,12 @@ import com.riyadm.wakenudge.ui.components.SectionTitle
 import com.riyadm.wakenudge.ui.components.SettingsGroup
 import com.riyadm.wakenudge.ui.components.TimeEntryDialog
 import com.riyadm.wakenudge.ui.components.ValueRow
+import com.riyadm.wakenudge.ui.ring.AlarmWallpaperBackdrop
+import com.riyadm.wakenudge.ui.ring.wallpaperLabelRes
+import com.riyadm.wakenudge.ui.theme.ClockType
 import com.riyadm.wakenudge.ui.theme.LocalWakeHaptics
 import com.riyadm.wakenudge.ui.util.Formatters
+import com.riyadm.wakenudge.ui.util.LockText
 import com.riyadm.wakenudge.ui.util.rememberIs24Hour
 import java.time.DayOfWeek
 import java.time.Instant
@@ -201,6 +206,9 @@ fun AlarmEditScreen(
             if (lock != null && !state.lockOverridden) {
                 item { LockBanner(lock, byMission = alarm.overridesLockByMission, onUnlock = { showOverride = true }) }
             }
+            item(key = "live-preview") {
+                AlarmPreviewHeroCard(alarm = alarm, settings = settings, is24 = is24)
+            }
             // The main editor, in order: label, time, repeat, how hard, mission, sound. Everything else is in More options.
             item {
                 OutlinedTextField(
@@ -210,7 +218,7 @@ fun AlarmEditScreen(
                     singleLine = true,
                     enabled = enabled,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
                 )
             }
             item { TimeCard(alarm, state.upcoming, is24, enabled, update) }
@@ -254,6 +262,9 @@ fun AlarmEditScreen(
                         groups = groups,
                         wakeCheckFailOnExit = settings.wakeCheckFailOnExit,
                         onWakeCheckFailOnExitChange = viewModel::setWakeCheckFailOnExit,
+                        settings = settings,
+                        onUpdateSettings = viewModel::updateSettings,
+                        soundPreviewer = viewModel.soundPreviewer,
                     ),
                     vibrator = viewModel.vibrator, onChange = update,
                 )
@@ -467,4 +478,88 @@ private fun ScheduleCard(alarm: Alarm, firstDay: DayOfWeek, enabled: Boolean, up
 private fun PresetChip(label: Int, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val haptics = LocalWakeHaptics.current
     FilterChip(selected = selected, enabled = enabled, onClick = { haptics.tick(); onClick() }, label = { Text(stringResource(label)) })
+}
+
+@Composable
+private fun AlarmPreviewHeroCard(alarm: Alarm, settings: AppSettings, is24: Boolean) {
+    val timeText = TimeText.format(java.time.LocalTime.of(alarm.hour, alarm.minute), is24)
+    Surface(
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+    ) {
+        Box(Modifier.fillMaxWidth()) {
+            AlarmWallpaperBackdrop(
+                wallpaper = settings.alarmWallpaper,
+                customPhotoUri = settings.customWallpaperUri,
+                modifier = Modifier.matchParentSize(),
+                scrimAlpha = 0.40f,
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = timeText,
+                        style = ClockType.Card,
+                        color = androidx.compose.ui.graphics.Color.White,
+                    )
+                    Surface(
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f),
+                        contentColor = androidx.compose.ui.graphics.Color.White,
+                    ) {
+                        Text(
+                            text = stringResource(wallpaperLabelRes(settings.alarmWallpaper)),
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
+                    }
+                }
+                if (alarm.label.isNotBlank()) {
+                    Text(
+                        text = alarm.label,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
+                }
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    if (settings.autoMuteDuringMission) {
+                        PreviewBadge(stringResource(R.string.edit_badge_auto_mute))
+                    }
+                    if (settings.strictBedAntiCheat) {
+                        PreviewBadge(stringResource(R.string.edit_badge_anticheat))
+                    }
+                    if (settings.voiceTimePressure && alarm.voice.enabled) {
+                        PreviewBadge(stringResource(R.string.edit_badge_time_pressure))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PreviewBadge(text: String) {
+    Surface(
+        shape = androidx.compose.foundation.shape.CircleShape,
+        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.20f),
+        contentColor = androidx.compose.ui.graphics.Color.White,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+    }
 }

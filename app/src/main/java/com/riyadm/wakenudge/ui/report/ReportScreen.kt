@@ -55,13 +55,18 @@ fun ReportScreen(nav: ReportNav, modifier: Modifier = Modifier) {
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            when (tab) {
-                ReportTab.WAKE_UP -> WakeUpReportSection(
-                    onOpenSleepSounds = nav.openSleepSounds,
-                    onOpenSmartBulb = nav.openSmartBulb,
-                )
-                ReportTab.SLEEP -> SleepReportSection(nav)
-                ReportTab.HABITS -> HabitReportSection(nav)
+            androidx.compose.animation.AnimatedContent(
+                targetState = tab,
+                label = "reportTabContent",
+            ) { activeTab ->
+                when (activeTab) {
+                    ReportTab.WAKE_UP -> WakeUpReportSection(
+                        onOpenSleepSounds = nav.openSleepSounds,
+                        onOpenSmartBulb = nav.openSmartBulb,
+                    )
+                    ReportTab.SLEEP -> SleepReportSection(nav)
+                    ReportTab.HABITS -> HabitReportSection(nav)
+                }
             }
         }
     }

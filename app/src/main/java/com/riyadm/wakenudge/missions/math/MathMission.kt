@@ -21,14 +21,19 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +41,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
+import com.riyadm.wakenudge.missions.ui.MissionAccessibility
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -89,8 +96,10 @@ internal fun MathMission(config: MissionConfig, onInteraction: () -> Unit, onCom
     var problem by rememberSaveable(stateSaver = ProblemSaver) { mutableStateOf(generator.next(config.difficulty)) }
     var input by rememberSaveable { mutableStateOf("") }
     // A wrong answer stays on screen (in the error colour) until the next key, so a typo can be seen and not just felt.
+    val hintsEnabled by MissionAccessibility.mathHintsEnabled.collectAsState()
     var wrong by rememberSaveable { mutableStateOf(false) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var hintLevel by rememberSaveable { mutableIntStateOf(0) }
 
     fun press(digit: Char) {
         if (wrong) {
@@ -121,6 +130,7 @@ internal fun MathMission(config: MissionConfig, onInteraction: () -> Unit, onCom
             haptics.confirm()
             solved++
             input = ""
+            hintLevel = 0
             if (solved >= total) {
                 finished = true
             } else {
@@ -197,6 +207,53 @@ internal fun MathMission(config: MissionConfig, onInteraction: () -> Unit, onCom
                     )
                     if (wrong) {
                         Text(stringResource(R.string.mission_math_wrong), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            }
+            if (hintsEnabled && !finished) {
+                val hint = remember(problem.answer) { MathHint.forAnswer(problem.answer) }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                ) {
+                    AssistChip(
+                        onClick = {
+                            haptics.tick()
+                            onInteraction()
+                            hintLevel = if (hintLevel < 2) hintLevel + 1 else 2
+                        },
+                        leadingIcon = { Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        label = {
+                            Text(
+                                stringResource(
+                                    if (hintLevel == 0) R.string.mission_math_hint_action
+                                    else if (hintLevel == 1) R.string.mission_math_hint_more
+                                    else R.string.mission_math_hint_shown,
+                                ),
+                            )
+                        },
+                        modifier = Modifier.testTag("math_hint_button"),
+                    )
+                    AnimatedVisibility(visible = hintLevel > 0) {
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                            modifier = Modifier.testTag("math_hint_banner"),
+                        ) {
+                            val parityText = stringResource(if (hint.isEven) R.string.mission_math_hint_even else R.string.mission_math_hint_odd)
+                            val hintText = if (hintLevel == 1) {
+                                stringResource(R.string.mission_math_hint_range, hint.rangeMin, hint.rangeMax)
+                            } else {
+                                stringResource(R.string.mission_math_hint_detail, hint.rangeMin, hint.rangeMax, hint.lastDigit, parityText)
+                            }
+                            Text(
+                                text = hintText,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            )
+                        }
                     }
                 }
             }
